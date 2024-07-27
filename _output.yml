@@ -1,0 +1,20 @@
+bookdown::pdf_book:
+  template: ehbio/ehbio.latex
+  latex_engine: xelatex
+  citation_package: natbib
+  keep_tex: yes
+  toc_unnumbered: no
+  toc_depth: 3
+bookdown::epub_book: default
+bookdown::gitbook:
+  keep_md: true
+  css: style.css
+  config:
+    download: [pdf]
+    toc:
+      after: |
+          <li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+    sharing: 
+      github: no
+      facebook: no
+      twitter: no

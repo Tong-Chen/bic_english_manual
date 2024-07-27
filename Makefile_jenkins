@@ -1,0 +1,30 @@
+back_deploy:
+	# /bin/cp -u -r API/* /var/www/html/ehbio_api/API/
+	# /bin/cp -rf ehbio_api/* /var/www/html/ehbio_api/ehbio_api/
+	/bin/rm -rf /var/www/html/Cloud_Platform/BICengdoc/*
+	/bin/cp -rf BICengdoc/* /var/www/html/Cloud_Platform/BICengdoc/
+	# rsync -azp --exclude public  -e 'ssh -p 53832' -r * xuepu@dc41686955.zicp.vip:/var/www/html/HybridRice/HybridRice/
+
+
+install: package.json
+	touch $@
+	CXXFLAGS="--std=c++14" cnpm install
+	
+
+build2:
+	/bin/rm -rf dist
+	npm run build
+	#echo 1
+
+
+
+front_deploy:
+	# ssh -s /bin/bash jenkin 先收到连一次，known_hosts
+	rsync -azp  -e 'ssh -p 53832' -r dist/index.html xuepu@dc41686955.zicp.vip:/var/www/html/HybridRice/index.html
+	# 权限问题
+	rsync -azp --delete -e 'ssh -p 53832' -r dist/static/* xuepu@dc41686955.zicp.vip:/var/www/html/HybridRice/static/
+	#/bin/rm -rf /var/www/html/ehbio_api/fore/index.html /var/www/html/ehbio_api/fore/static
+	#/bin/cp -rf dist/* /var/www/html/ehbio_api/fore/
+	
+	
+	

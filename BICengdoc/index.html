@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: https://www.bic.ac.cn/BIC/" />
+<meta name="author" content="New address (ImageGP): https://www.bic.ac.cn/ImageGP/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2024-07-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+
+<link rel="next" href="data-transform.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Overview of BIC</a></li>
+<li class="chapter" data-level="1" data-path="data-transform.html"><a href="data-transform.html"><i class="fa fa-check"></i><b>1</b> Data</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="data-transform.html"><a href="data-transform.html#introduction-of-the-common-data"><i class="fa fa-check"></i><b>1.1</b> Introduction of the common data</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="data-transform.html"><a href="data-transform.html#wide-matrix"><i class="fa fa-check"></i><b>1.1.1</b> Wide Matrix</a></li>
+<li class="chapter" data-level="1.1.2" data-path="data-transform.html"><a href="data-transform.html#long-matrix"><i class="fa fa-check"></i><b>1.1.2</b> Long Matrix</a></li>
+<li class="chapter" data-level="1.1.3" data-path="data-transform.html"><a href="data-transform.html#fasta"><i class="fa fa-check"></i><b>1.1.3</b> FASTA</a></li>
+<li class="chapter" data-level="1.1.4" data-path="data-transform.html"><a href="data-transform.html#fastq"><i class="fa fa-check"></i><b>1.1.4</b> FASTQ</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="data-transform.html"><a href="data-transform.html#long-to-wide-matrix"><i class="fa fa-check"></i><b>1.2</b> Long To Wide Matrix</a></li>
+<li class="chapter" data-level="1.3" data-path="data-transform.html"><a href="data-transform.html#merge-matrixes"><i class="fa fa-check"></i><b>1.3</b> Merge matrixes</a></li>
+<li class="chapter" data-level="1.4" data-path="data-transform.html"><a href="data-transform.html#wide-to-long-matrix"><i class="fa fa-check"></i><b>1.4</b> Wide To Long Matrix</a></li>
+<li class="chapter" data-level="1.5" data-path="data-transform.html"><a href="data-transform.html#reverse-complement-sequences"><i class="fa fa-check"></i><b>1.5</b> Reverse Complement Sequences</a></li>
+<li class="chapter" data-level="1.6" data-path="data-transform.html"><a href="data-transform.html#rna-translation"><i class="fa fa-check"></i><b>1.6</b> RNA translation</a></li>
+<li class="chapter" data-level="1.7" data-path="data-transform.html"><a href="data-transform.html#reverse-file-line"><i class="fa fa-check"></i><b>1.7</b> Reverse File Line</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="plot.html"><a href="plot.html"><i class="fa fa-check"></i><b>2</b> Plot</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="plot.html"><a href="plot.html#boxplot"><i class="fa fa-check"></i><b>2.1</b> Boxplot</a></li>
+<li class="chapter" data-level="2.2" data-path="plot.html"><a href="plot.html#flower"><i class="fa fa-check"></i><b>2.2</b> Flower</a></li>
+<li class="chapter" data-level="2.3" data-path="plot.html"><a href="plot.html#line-plot"><i class="fa fa-check"></i><b>2.3</b> Line plot</a></li>
+<li class="chapter" data-level="2.4" data-path="plot.html"><a href="plot.html#pretty-heatmap"><i class="fa fa-check"></i><b>2.4</b> Pretty heatmap</a></li>
+<li class="chapter" data-level="2.5" data-path="plot.html"><a href="plot.html#volcano-plot"><i class="fa fa-check"></i><b>2.5</b> Volcano plot</a></li>
+<li class="chapter" data-level="2.6" data-path="plot.html"><a href="plot.html#venndiagram-plot"><i class="fa fa-check"></i><b>2.6</b> VennDiagram plot</a></li>
+<li class="chapter" data-level="2.7" data-path="plot.html"><a href="plot.html#enrichment-plot"><i class="fa fa-check"></i><b>2.7</b> Enrichment plot</a></li>
+<li class="chapter" data-level="2.8" data-path="plot.html"><a href="plot.html#upsetview-plot"><i class="fa fa-check"></i><b>2.8</b> Upsetview plot</a></li>
+<li class="chapter" data-level="2.9" data-path="plot.html"><a href="plot.html#scatter-plot"><i class="fa fa-check"></i><b>2.9</b> Scatter plot</a></li>
+<li class="chapter" data-level="2.10" data-path="plot.html"><a href="plot.html#bar-plot"><i class="fa fa-check"></i><b>2.10</b> Bar plot</a></li>
+<li class="chapter" data-level="2.11" data-path="plot.html"><a href="plot.html#histogram"><i class="fa fa-check"></i><b>2.11</b> Histogram</a></li>
+<li class="chapter" data-level="2.12" data-path="plot.html"><a href="plot.html#eulerdiagrams-plot"><i class="fa fa-check"></i><b>2.12</b> EulerDiagrams plot</a></li>
+<li class="chapter" data-level="2.13" data-path="plot.html"><a href="plot.html#non-classical-venn"><i class="fa fa-check"></i><b>2.13</b> Non-classical venn</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analysis.html"><a href="analysis.html"><i class="fa fa-check"></i><b>3</b> Analysis</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analysis.html"><a href="analysis.html#wgcna"><i class="fa fa-check"></i><b>3.1</b> WGCNA</a></li>
+<li class="chapter" data-level="3.2" data-path="analysis.html"><a href="analysis.html#de-analysis-limma"><i class="fa fa-check"></i><b>3.2</b> DE analysis (limma)</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="header">
+<h1 class="title">BIC: Bioinformatics intelligent cloud-platform</h1>
+<p class="author"><em>Chen Tong</em></p>
+<p class="author"><em>New address: <a href="https://www.bic.ac.cn/BIC/" class="uri">https://www.bic.ac.cn/BIC/</a></em></p>
+<p class="author"><em>New address (ImageGP): <a href="https://www.bic.ac.cn/ImageGP/" class="uri">https://www.bic.ac.cn/ImageGP/</a></em></p>
+<p class="author"><em>Old address (ImageGP): <a href="http://www.ehbio.com/ImageGP/" class="uri">http://www.ehbio.com/ImageGP/</a></em></p>
+<p class="author"><em><a href="mailto:chent@nrc.ac.cn" class="email">chent@nrc.ac.cn</a></em></p>
+<p class="date"><em>2024-07-27</em></p>
+</div>
+<div id="overview-of-bic" class="section level1 unnumbered hasAnchor">
+<h1>Overview of BIC<a href="index.html#overview-of-bic" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Data visualization plays crucial roles in illustrating results and sharing knowledge among researchers. Though many types of visualization tools are widely used, most of which require enough coding experiences or designed for specialized usages. Here, we present ImageGP, a generalized visualization platform which has been running for nearly 4 years and serving 222,643 visits from all over the world. ImageGP supports generalized plots like lines, bars, scatters, boxes, sets, heatmaps and histograms with up to 40 parameters to meet versatile requirements. ImageGP also contains specialized plots like volcano plot, functional enrichment plot, ChIP-binding profiles and single-cell marker-genes plot for more quickly usages. Each tool of ImageGP contains 1 to 6 demos showing input data formats and parameter combinations. ImageGP is specially optimized for commonly used data matrix formats as inputs and could generate publish-ready plots in multiple formats like PDF, PPTX by just two-clicks.</p>
+<p>Input data would be first format checked and required information would be filled in drop-down menu for selection to avoid typo errors. Pasting data tables larger than 1 Mb to text-area of web pages normally would freeze the web browsers. Then the file uploading and management module is developed and uploaded files could be selected and part of contents could be previewed when plotting. The R codes used to generate each plot could be downloaded for reproducible research. Professional users could also tailor the codes for in-depth customization. ImageGP supports data visualization for wet-lab experiment results as well as various types of omics results like scRNA-seq, metagenome, RNA-seq, metabolome with a broad range of users.</p>
+<p>ImageGP is freely accessible at <a href="https://www.bic.ac.cn/ImageGP/" class="uri">https://www.bic.ac.cn/ImageGP/</a> or <a href="https://www.bic.ac.cn/BIC/#/" class="uri">https://www.bic.ac.cn/BIC/#/</a>. R package with all codes, documentations and demo files are also available in the GitHub repository (<a href="https://github.com/Tong-Chen/ImageGP" class="uri">https://github.com/Tong-Chen/ImageGP</a>).</p>
+<p><strong>How to cite?</strong></p>
+<p>ImagGP has served 406,076 individual visits since year 2017 (<a href="https://www.revolvermaps.com/livestats/5nn5d3nw217/" class="uri">https://www.revolvermaps.com/livestats/5nn5d3nw217/</a> ). Searching www.ehbio.com/ImageGP (old version web sites) in Google Scholar shows that ImageGP has been cited by 160 academic articles in biology fields, including 108 citations since 2020.</p>
+<p><img src="image/BIC_access.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><a href="https://doi.org/10.1002/imt2.5">ImageGP: An easy-to-use data visualization web server for scientific researchers. iMeta 1: e5.</a></p>
+<p>Download citation in <a href="http://www.ehbio.com/ImageGP/ImageGP.ris">RIS</a> format.</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-2"></span>
+<img src="image/imageGP_iMETA.png" alt="Published in iMETA." width="100%" />
+<p class="caption">
+Figure 0.1: Published in iMETA.
+</p>
+</div>
+
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+<a href="data-transform.html" class="navigation navigation-next navigation-unique" aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["BICengdoc.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

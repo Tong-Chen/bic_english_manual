@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>3 Analysis | BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="3 Analysis | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="3 Analysis | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="3 Analysis | BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: https://www.bic.ac.cn/BIC/" />
+<meta name="author" content="New address (ImageGP): https://www.bic.ac.cn/ImageGP/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2024-07-27" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="plot.html"/>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Overview of BIC</a></li>
+<li class="chapter" data-level="1" data-path="data-transform.html"><a href="data-transform.html"><i class="fa fa-check"></i><b>1</b> Data</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="data-transform.html"><a href="data-transform.html#introduction-of-the-common-data"><i class="fa fa-check"></i><b>1.1</b> Introduction of the common data</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="data-transform.html"><a href="data-transform.html#wide-matrix"><i class="fa fa-check"></i><b>1.1.1</b> Wide Matrix</a></li>
+<li class="chapter" data-level="1.1.2" data-path="data-transform.html"><a href="data-transform.html#long-matrix"><i class="fa fa-check"></i><b>1.1.2</b> Long Matrix</a></li>
+<li class="chapter" data-level="1.1.3" data-path="data-transform.html"><a href="data-transform.html#fasta"><i class="fa fa-check"></i><b>1.1.3</b> FASTA</a></li>
+<li class="chapter" data-level="1.1.4" data-path="data-transform.html"><a href="data-transform.html#fastq"><i class="fa fa-check"></i><b>1.1.4</b> FASTQ</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="data-transform.html"><a href="data-transform.html#long-to-wide-matrix"><i class="fa fa-check"></i><b>1.2</b> Long To Wide Matrix</a></li>
+<li class="chapter" data-level="1.3" data-path="data-transform.html"><a href="data-transform.html#merge-matrixes"><i class="fa fa-check"></i><b>1.3</b> Merge matrixes</a></li>
+<li class="chapter" data-level="1.4" data-path="data-transform.html"><a href="data-transform.html#wide-to-long-matrix"><i class="fa fa-check"></i><b>1.4</b> Wide To Long Matrix</a></li>
+<li class="chapter" data-level="1.5" data-path="data-transform.html"><a href="data-transform.html#reverse-complement-sequences"><i class="fa fa-check"></i><b>1.5</b> Reverse Complement Sequences</a></li>
+<li class="chapter" data-level="1.6" data-path="data-transform.html"><a href="data-transform.html#rna-translation"><i class="fa fa-check"></i><b>1.6</b> RNA translation</a></li>
+<li class="chapter" data-level="1.7" data-path="data-transform.html"><a href="data-transform.html#reverse-file-line"><i class="fa fa-check"></i><b>1.7</b> Reverse File Line</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="plot.html"><a href="plot.html"><i class="fa fa-check"></i><b>2</b> Plot</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="plot.html"><a href="plot.html#boxplot"><i class="fa fa-check"></i><b>2.1</b> Boxplot</a></li>
+<li class="chapter" data-level="2.2" data-path="plot.html"><a href="plot.html#flower"><i class="fa fa-check"></i><b>2.2</b> Flower</a></li>
+<li class="chapter" data-level="2.3" data-path="plot.html"><a href="plot.html#line-plot"><i class="fa fa-check"></i><b>2.3</b> Line plot</a></li>
+<li class="chapter" data-level="2.4" data-path="plot.html"><a href="plot.html#pretty-heatmap"><i class="fa fa-check"></i><b>2.4</b> Pretty heatmap</a></li>
+<li class="chapter" data-level="2.5" data-path="plot.html"><a href="plot.html#volcano-plot"><i class="fa fa-check"></i><b>2.5</b> Volcano plot</a></li>
+<li class="chapter" data-level="2.6" data-path="plot.html"><a href="plot.html#venndiagram-plot"><i class="fa fa-check"></i><b>2.6</b> VennDiagram plot</a></li>
+<li class="chapter" data-level="2.7" data-path="plot.html"><a href="plot.html#enrichment-plot"><i class="fa fa-check"></i><b>2.7</b> Enrichment plot</a></li>
+<li class="chapter" data-level="2.8" data-path="plot.html"><a href="plot.html#upsetview-plot"><i class="fa fa-check"></i><b>2.8</b> Upsetview plot</a></li>
+<li class="chapter" data-level="2.9" data-path="plot.html"><a href="plot.html#scatter-plot"><i class="fa fa-check"></i><b>2.9</b> Scatter plot</a></li>
+<li class="chapter" data-level="2.10" data-path="plot.html"><a href="plot.html#bar-plot"><i class="fa fa-check"></i><b>2.10</b> Bar plot</a></li>
+<li class="chapter" data-level="2.11" data-path="plot.html"><a href="plot.html#histogram"><i class="fa fa-check"></i><b>2.11</b> Histogram</a></li>
+<li class="chapter" data-level="2.12" data-path="plot.html"><a href="plot.html#eulerdiagrams-plot"><i class="fa fa-check"></i><b>2.12</b> EulerDiagrams plot</a></li>
+<li class="chapter" data-level="2.13" data-path="plot.html"><a href="plot.html#non-classical-venn"><i class="fa fa-check"></i><b>2.13</b> Non-classical venn</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analysis.html"><a href="analysis.html"><i class="fa fa-check"></i><b>3</b> Analysis</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analysis.html"><a href="analysis.html#wgcna"><i class="fa fa-check"></i><b>3.1</b> WGCNA</a></li>
+<li class="chapter" data-level="3.2" data-path="analysis.html"><a href="analysis.html#de-analysis-limma"><i class="fa fa-check"></i><b>3.2</b> DE analysis (limma)</a></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="analysis" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">3</span> Analysis<a href="analysis.html#analysis" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<div id="wgcna" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> <a href="http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27MTY%3D%27">WGCNA</a><a href="analysis.html#wgcna" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In the demo1, we used the gene expression table in different samples and the trait data of samples.</p>
+<p>In the analysis parameters:</p>
+<ul>
+<li><p>Specify Bicor to calculate the correlation by selecting the option <code>Bicor</code> in the <code>Aorrelation algorithms</code> parameter;</p></li>
+<li><p>Ahoose a type of network by selecting the option <code>Signed</code> in the <code>Network type</code> parameter;</p></li>
+<li><p>Specify 30 to check by inputting <code>30</code> in the textarea of <code>Specify maximum power to check</code> parameter;</p></li>
+<li><p>Pick the top 2000 genes with the biggest difference between samples to analyse by inputting <code>2000</code> in the textarea of <code>Only select top genes with maximum variances</code> parameter;</p></li>
+<li><p>Remove outlier samples by selecting <code>TRUE</code> in the textarea of <code>Remove outlier samples</code> parameter;</p></li>
+<li><p>Specify -2.5 as the threshold for judging abnormal samples by inputting <code>-2.5</code> in the textarea of <code>Outlier sample detection threshold</code> parameter;</p></li>
+<li><p>Specify 0.85 to define scale-free network by inputting <code>2</code> in the textarea of <code>R square cut</code> parameter;</p></li>
+<li><p>Detect the module whose size is lower than 25 by inputting <code>25</code> in the textarea of <code>Minimum module size for module detection</code> parameter;</p></li>
+<li><p>Specify 2 to split module by inputting <code>2</code> in the textarea of <code>Deep split</code> parameter;</p></li>
+<li><p>Set a random number to ensure that the result is repeatable by inputting <code>2020</code> in the <code>Seed for random number generator</code> parameter.</p></li>
+</ul>
+</div>
+<div id="de-analysis-limma" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> <a href="http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27MjU%3D%27">DE analysis (limma)</a><a href="analysis.html#de-analysis-limma" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>In the demo1, we used the raw reads count table in different samples and the metadata of samples.</p>
+<p>In the analysis parameters:</p>
+<ul>
+<li>Specify the type of input data by selecting the option <code>Raw reads count</code> in the <code>Expression data type</code> parameter;</li>
+<li>Specify the column containing group information by selecting the option <code>conditions</code> in the <code>Group</code> parameter;</li>
+<li>Remove outlier samples by selecting <code>TRUE</code> in the textarea of <code>Detect and remove outlier samples</code> parameter;</li>
+<li>Do not detect and remove batch effect by selecting <code>False</code> in the textarea of <code>Detect and remove outlier samples</code> parameter;</li>
+<li>The threshold is 1 and -1 of Log2 Fold change by inputting <code>1</code> in the textarea of <code>Log2 Fold change</code> parameter;</li>
+<li>The threshold is 0.05 of FDR by inputting <code>0.05</code> in the textarea of <code>False discovery rate</code> parameter.</li>
+</ul>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="plot.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["BICengdoc.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>
