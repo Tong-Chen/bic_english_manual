@@ -27,7 +27,7 @@
 <meta name="author" content="chent@nrc.ac.cn" />
 
 
-<meta name="date" content="2026-08-21" />
+<meta name="date" content="2026-08-24" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -58,6 +58,71 @@
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
 
 
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
 
 <style type="text/css">
   
@@ -115,59 +180,88 @@
 <li class="chapter" data-level="3.1" data-path="analysis.html"><a href="analysis.html#wgcna"><i class="fa fa-check"></i><b>3.1</b> WGCNA</a></li>
 <li class="chapter" data-level="3.2" data-path="analysis.html"><a href="analysis.html#de-analysis-limma"><i class="fa fa-check"></i><b>3.2</b> DE analysis (limma)</a></li>
 </ul></li>
-<li class="chapter" data-level="4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html"><i class="fa fa-check"></i><b>4</b> ImageGP Tool Catalog</a>
+<li class="chapter" data-level="4" data-path="imagegp-cli.html"><a href="imagegp-cli.html"><i class="fa fa-check"></i><b>4</b> ImageGP CLI</a>
 <ul>
-<li class="chapter" data-level="4.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#professional-plots-in-seconds"><i class="fa fa-check"></i><b>4.1</b> Professional plots in seconds</a>
+<li class="chapter" data-level="4.1" data-path="imagegp-cli.html"><a href="imagegp-cli.html#installation"><i class="fa fa-check"></i><b>4.1</b> Installation</a>
 <ul>
-<li class="chapter" data-level="4.1.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#boxplot-1"><i class="fa fa-check"></i><b>4.1.1</b> Boxplot</a></li>
-<li class="chapter" data-level="4.1.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#flower-plot"><i class="fa fa-check"></i><b>4.1.2</b> Flower plot</a></li>
-<li class="chapter" data-level="4.1.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#line-plot-1"><i class="fa fa-check"></i><b>4.1.3</b> Line plot</a></li>
-<li class="chapter" data-level="4.1.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pretty-heatmap-1"><i class="fa fa-check"></i><b>4.1.4</b> Pretty heatmap</a></li>
-<li class="chapter" data-level="4.1.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#volcano-plot-1"><i class="fa fa-check"></i><b>4.1.5</b> Volcano plot</a></li>
-<li class="chapter" data-level="4.1.6" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#venndiagram-plot-1"><i class="fa fa-check"></i><b>4.1.6</b> VennDiagram plot</a></li>
-<li class="chapter" data-level="4.1.7" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#enrichment-plot-1"><i class="fa fa-check"></i><b>4.1.7</b> Enrichment plot</a></li>
-<li class="chapter" data-level="4.1.8" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#upsetview-plot-1"><i class="fa fa-check"></i><b>4.1.8</b> Upsetview plot</a></li>
-<li class="chapter" data-level="4.1.9" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#scatter-plot-1"><i class="fa fa-check"></i><b>4.1.9</b> Scatter plot</a></li>
-<li class="chapter" data-level="4.1.10" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bar-plot-1"><i class="fa fa-check"></i><b>4.1.10</b> Bar plot</a></li>
-<li class="chapter" data-level="4.1.11" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#histogram-1"><i class="fa fa-check"></i><b>4.1.11</b> Histogram</a></li>
-<li class="chapter" data-level="4.1.12" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#eulerdiagrams-plot-1"><i class="fa fa-check"></i><b>4.1.12</b> EulerDiagrams plot</a></li>
-<li class="chapter" data-level="4.1.13" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#non-classical-venn-1"><i class="fa fa-check"></i><b>4.1.13</b> Non-classical venn</a></li>
-<li class="chapter" data-level="4.1.14" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pca-analysis"><i class="fa fa-check"></i><b>4.1.14</b> PCA analysis</a></li>
-<li class="chapter" data-level="4.1.15" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pcoa-analysis"><i class="fa fa-check"></i><b>4.1.15</b> PcOA analysis</a></li>
-<li class="chapter" data-level="4.1.16" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#cpcoa-analysis"><i class="fa fa-check"></i><b>4.1.16</b> cPcOA analysis</a></li>
+<li class="chapter" data-level="4.1.1" data-path="imagegp-cli.html"><a href="imagegp-cli.html#install-from-pypi"><i class="fa fa-check"></i><b>4.1.1</b> Install from PyPI</a></li>
+<li class="chapter" data-level="4.1.2" data-path="imagegp-cli.html"><a href="imagegp-cli.html#install-from-github"><i class="fa fa-check"></i><b>4.1.2</b> Install from GitHub</a></li>
+<li class="chapter" data-level="4.1.3" data-path="imagegp-cli.html"><a href="imagegp-cli.html#install-from-gitee"><i class="fa fa-check"></i><b>4.1.3</b> Install from Gitee</a></li>
+<li class="chapter" data-level="4.1.4" data-path="imagegp-cli.html"><a href="imagegp-cli.html#install-from-source"><i class="fa fa-check"></i><b>4.1.4</b> Install from source</a></li>
 </ul></li>
-<li class="chapter" data-level="4.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#data-transform-and-extraction"><i class="fa fa-check"></i><b>4.2</b> Data transform and extraction</a>
+<li class="chapter" data-level="4.2" data-path="imagegp-cli.html"><a href="imagegp-cli.html#cli-usage"><i class="fa fa-check"></i><b>4.2</b> CLI usage</a>
 <ul>
-<li class="chapter" data-level="4.2.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#long-to-wide-matrix-1"><i class="fa fa-check"></i><b>4.2.1</b> Long to wide matrix</a></li>
-<li class="chapter" data-level="4.2.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#merge-matrixes-1"><i class="fa fa-check"></i><b>4.2.2</b> Merge matrixes</a></li>
-<li class="chapter" data-level="4.2.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#wide-to-long-matrix-1"><i class="fa fa-check"></i><b>4.2.3</b> Wide to long matrix</a></li>
-<li class="chapter" data-level="4.2.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#explode-matrix"><i class="fa fa-check"></i><b>4.2.4</b> Explode matrix</a></li>
+<li class="chapter" data-level="4.2.1" data-path="imagegp-cli.html"><a href="imagegp-cli.html#basic-test"><i class="fa fa-check"></i><b>4.2.1</b> Basic test</a></li>
+<li class="chapter" data-level="4.2.2" data-path="imagegp-cli.html"><a href="imagegp-cli.html#standard-workflow"><i class="fa fa-check"></i><b>4.2.2</b> Standard workflow</a></li>
+<li class="chapter" data-level="4.2.3" data-path="imagegp-cli.html"><a href="imagegp-cli.html#check-the-cli-version"><i class="fa fa-check"></i><b>4.2.3</b> Check the CLI version</a></li>
+<li class="chapter" data-level="4.2.4" data-path="imagegp-cli.html"><a href="imagegp-cli.html#list-available-tools"><i class="fa fa-check"></i><b>4.2.4</b> List available tools</a></li>
+<li class="chapter" data-level="4.2.5" data-path="imagegp-cli.html"><a href="imagegp-cli.html#generate-a-configuration-template"><i class="fa fa-check"></i><b>4.2.5</b> Generate a configuration template</a></li>
+<li class="chapter" data-level="4.2.6" data-path="imagegp-cli.html"><a href="imagegp-cli.html#run-a-tool"><i class="fa fa-check"></i><b>4.2.6</b> Run a tool</a></li>
+<li class="chapter" data-level="4.2.7" data-path="imagegp-cli.html"><a href="imagegp-cli.html#run-a-tool-using-a-built-in-demo"><i class="fa fa-check"></i><b>4.2.7</b> Run a tool using a built-in demo</a></li>
+<li class="chapter" data-level="4.2.8" data-path="imagegp-cli.html"><a href="imagegp-cli.html#run-another-tool-using-a-demo"><i class="fa fa-check"></i><b>4.2.8</b> Run another tool using a demo</a></li>
 </ul></li>
-<li class="chapter" data-level="4.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bioinformatics-analysis"><i class="fa fa-check"></i><b>4.3</b> Bioinformatics analysis</a>
+<li class="chapter" data-level="4.3" data-path="imagegp-cli.html"><a href="imagegp-cli.html#configuration-templates"><i class="fa fa-check"></i><b>4.3</b> Configuration templates</a></li>
+<li class="chapter" data-level="4.4" data-path="imagegp-cli.html"><a href="imagegp-cli.html#machine-readable-output"><i class="fa fa-check"></i><b>4.4</b> Machine-readable output</a></li>
+<li class="chapter" data-level="4.5" data-path="imagegp-cli.html"><a href="imagegp-cli.html#chinese-language-support"><i class="fa fa-check"></i><b>4.5</b> Chinese language support</a></li>
+<li class="chapter" data-level="4.6" data-path="imagegp-cli.html"><a href="imagegp-cli.html#optional-configuration"><i class="fa fa-check"></i><b>4.6</b> Optional configuration</a>
 <ul>
-<li class="chapter" data-level="4.3.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#wgcna-1"><i class="fa fa-check"></i><b>4.3.1</b> WGCNA</a></li>
-<li class="chapter" data-level="4.3.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#limma-de-analysis"><i class="fa fa-check"></i><b>4.3.2</b> limma DE analysis</a></li>
-<li class="chapter" data-level="4.3.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#reverse-complement-fasta"><i class="fa fa-check"></i><b>4.3.3</b> Reverse Complement Fasta</a></li>
-<li class="chapter" data-level="4.3.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#motif-match-regular-expression-mode"><i class="fa fa-check"></i><b>4.3.4</b> Motif match regular expression mode</a></li>
-<li class="chapter" data-level="4.3.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#extract-fasta"><i class="fa fa-check"></i><b>4.3.5</b> Extract Fasta</a></li>
-<li class="chapter" data-level="4.3.6" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#rna-translation-1"><i class="fa fa-check"></i><b>4.3.6</b> RNA translation</a></li>
-<li class="chapter" data-level="4.3.7" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#lefse"><i class="fa fa-check"></i><b>4.3.7</b> LEfSe</a></li>
-<li class="chapter" data-level="4.3.8" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#faprotax"><i class="fa fa-check"></i><b>4.3.8</b> FAPROTAX</a></li>
-<li class="chapter" data-level="4.3.9" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bugbase"><i class="fa fa-check"></i><b>4.3.9</b> BugBase</a></li>
-<li class="chapter" data-level="4.3.10" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#picrust"><i class="fa fa-check"></i><b>4.3.10</b> PICRUST</a></li>
-<li class="chapter" data-level="4.3.11" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#detect-if-points-in-a-given-area"><i class="fa fa-check"></i><b>4.3.11</b> Detect if points in a given area</a></li>
-<li class="chapter" data-level="4.3.12" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#multiple-sequence-alignment"><i class="fa fa-check"></i><b>4.3.12</b> Multiple Sequence Alignment</a></li>
-<li class="chapter" data-level="4.3.13" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#convert-gtfgxf-file-into-bed-file"><i class="fa fa-check"></i><b>4.3.13</b> Convert GTF/GXF file into bed file</a></li>
-<li class="chapter" data-level="4.3.14" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#extract-sequences-from-genomegxf"><i class="fa fa-check"></i><b>4.3.14</b> Extract Sequences From Genome/GXF</a></li>
-<li class="chapter" data-level="4.3.15" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#alpha-diversity"><i class="fa fa-check"></i><b>4.3.15</b> Alpha diversity</a></li>
+<li class="chapter" data-level="4.6.1" data-path="imagegp-cli.html"><a href="imagegp-cli.html#authentication-token-and-server-url"><i class="fa fa-check"></i><b>4.6.1</b> Authentication token and server URL</a></li>
 </ul></li>
-<li class="chapter" data-level="4.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#interactive-visualization-tools"><i class="fa fa-check"></i><b>4.4</b> Interactive visualization tools</a>
+<li class="chapter" data-level="4.7" data-path="imagegp-cli.html"><a href="imagegp-cli.html#development-installation"><i class="fa fa-check"></i><b>4.7</b> Development installation</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html"><i class="fa fa-check"></i><b>5</b> ImageGP Tool Catalog</a>
 <ul>
-<li class="chapter" data-level="4.4.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#circle-phylogenetic-tree-view"><i class="fa fa-check"></i><b>4.4.1</b> Circle Phylogenetic tree view</a></li>
-<li class="chapter" data-level="4.4.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#horizontal-phylogenetic-tree-view"><i class="fa fa-check"></i><b>4.4.2</b> Horizontal Phylogenetic tree view</a></li>
-<li class="chapter" data-level="4.4.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#worldchina-map"><i class="fa fa-check"></i><b>4.4.3</b> World/China map</a></li>
-<li class="chapter" data-level="4.4.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#synteny-visualization"><i class="fa fa-check"></i><b>4.4.4</b> Synteny visualization</a></li>
-<li class="chapter" data-level="4.4.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#lolliplot"><i class="fa fa-check"></i><b>4.4.5</b> Lolliplot</a></li>
+<li class="chapter" data-level="5.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#professional-plots-in-seconds"><i class="fa fa-check"></i><b>5.1</b> Professional plots in seconds</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#boxplot-1"><i class="fa fa-check"></i><b>5.1.1</b> Boxplot</a></li>
+<li class="chapter" data-level="5.1.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#flower-plot"><i class="fa fa-check"></i><b>5.1.2</b> Flower plot</a></li>
+<li class="chapter" data-level="5.1.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#line-plot-1"><i class="fa fa-check"></i><b>5.1.3</b> Line plot</a></li>
+<li class="chapter" data-level="5.1.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pretty-heatmap-1"><i class="fa fa-check"></i><b>5.1.4</b> Pretty heatmap</a></li>
+<li class="chapter" data-level="5.1.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#volcano-plot-1"><i class="fa fa-check"></i><b>5.1.5</b> Volcano plot</a></li>
+<li class="chapter" data-level="5.1.6" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#venndiagram-plot-1"><i class="fa fa-check"></i><b>5.1.6</b> VennDiagram plot</a></li>
+<li class="chapter" data-level="5.1.7" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#enrichment-plot-1"><i class="fa fa-check"></i><b>5.1.7</b> Enrichment plot</a></li>
+<li class="chapter" data-level="5.1.8" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#upsetview-plot-1"><i class="fa fa-check"></i><b>5.1.8</b> Upsetview plot</a></li>
+<li class="chapter" data-level="5.1.9" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#scatter-plot-1"><i class="fa fa-check"></i><b>5.1.9</b> Scatter plot</a></li>
+<li class="chapter" data-level="5.1.10" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bar-plot-1"><i class="fa fa-check"></i><b>5.1.10</b> Bar plot</a></li>
+<li class="chapter" data-level="5.1.11" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#histogram-1"><i class="fa fa-check"></i><b>5.1.11</b> Histogram</a></li>
+<li class="chapter" data-level="5.1.12" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#eulerdiagrams-plot-1"><i class="fa fa-check"></i><b>5.1.12</b> EulerDiagrams plot</a></li>
+<li class="chapter" data-level="5.1.13" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#non-classical-venn-1"><i class="fa fa-check"></i><b>5.1.13</b> Non-classical venn</a></li>
+<li class="chapter" data-level="5.1.14" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pca-analysis"><i class="fa fa-check"></i><b>5.1.14</b> PCA analysis</a></li>
+<li class="chapter" data-level="5.1.15" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pcoa-analysis"><i class="fa fa-check"></i><b>5.1.15</b> PcOA analysis</a></li>
+<li class="chapter" data-level="5.1.16" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#cpcoa-analysis"><i class="fa fa-check"></i><b>5.1.16</b> cPcOA analysis</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#data-transform-and-extraction"><i class="fa fa-check"></i><b>5.2</b> Data transform and extraction</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#long-to-wide-matrix-1"><i class="fa fa-check"></i><b>5.2.1</b> Long to wide matrix</a></li>
+<li class="chapter" data-level="5.2.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#merge-matrixes-1"><i class="fa fa-check"></i><b>5.2.2</b> Merge matrixes</a></li>
+<li class="chapter" data-level="5.2.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#wide-to-long-matrix-1"><i class="fa fa-check"></i><b>5.2.3</b> Wide to long matrix</a></li>
+<li class="chapter" data-level="5.2.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#explode-matrix"><i class="fa fa-check"></i><b>5.2.4</b> Explode matrix</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bioinformatics-analysis"><i class="fa fa-check"></i><b>5.3</b> Bioinformatics analysis</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#wgcna-1"><i class="fa fa-check"></i><b>5.3.1</b> WGCNA</a></li>
+<li class="chapter" data-level="5.3.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#limma-de-analysis"><i class="fa fa-check"></i><b>5.3.2</b> limma DE analysis</a></li>
+<li class="chapter" data-level="5.3.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#reverse-complement-fasta"><i class="fa fa-check"></i><b>5.3.3</b> Reverse Complement Fasta</a></li>
+<li class="chapter" data-level="5.3.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#motif-match-regular-expression-mode"><i class="fa fa-check"></i><b>5.3.4</b> Motif match regular expression mode</a></li>
+<li class="chapter" data-level="5.3.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#extract-fasta"><i class="fa fa-check"></i><b>5.3.5</b> Extract Fasta</a></li>
+<li class="chapter" data-level="5.3.6" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#rna-translation-1"><i class="fa fa-check"></i><b>5.3.6</b> RNA translation</a></li>
+<li class="chapter" data-level="5.3.7" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#lefse"><i class="fa fa-check"></i><b>5.3.7</b> LEfSe</a></li>
+<li class="chapter" data-level="5.3.8" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#faprotax"><i class="fa fa-check"></i><b>5.3.8</b> FAPROTAX</a></li>
+<li class="chapter" data-level="5.3.9" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bugbase"><i class="fa fa-check"></i><b>5.3.9</b> BugBase</a></li>
+<li class="chapter" data-level="5.3.10" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#picrust"><i class="fa fa-check"></i><b>5.3.10</b> PICRUST</a></li>
+<li class="chapter" data-level="5.3.11" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#detect-if-points-in-a-given-area"><i class="fa fa-check"></i><b>5.3.11</b> Detect if points in a given area</a></li>
+<li class="chapter" data-level="5.3.12" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#multiple-sequence-alignment"><i class="fa fa-check"></i><b>5.3.12</b> Multiple Sequence Alignment</a></li>
+<li class="chapter" data-level="5.3.13" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#convert-gtfgxf-file-into-bed-file"><i class="fa fa-check"></i><b>5.3.13</b> Convert GTF/GXF file into bed file</a></li>
+<li class="chapter" data-level="5.3.14" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#extract-sequences-from-genomegxf"><i class="fa fa-check"></i><b>5.3.14</b> Extract Sequences From Genome/GXF</a></li>
+<li class="chapter" data-level="5.3.15" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#alpha-diversity"><i class="fa fa-check"></i><b>5.3.15</b> Alpha diversity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#interactive-visualization-tools"><i class="fa fa-check"></i><b>5.4</b> Interactive visualization tools</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#circle-phylogenetic-tree-view"><i class="fa fa-check"></i><b>5.4.1</b> Circle Phylogenetic tree view</a></li>
+<li class="chapter" data-level="5.4.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#horizontal-phylogenetic-tree-view"><i class="fa fa-check"></i><b>5.4.2</b> Horizontal Phylogenetic tree view</a></li>
+<li class="chapter" data-level="5.4.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#worldchina-map"><i class="fa fa-check"></i><b>5.4.3</b> World/China map</a></li>
+<li class="chapter" data-level="5.4.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#synteny-visualization"><i class="fa fa-check"></i><b>5.4.4</b> Synteny visualization</a></li>
+<li class="chapter" data-level="5.4.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#lolliplot"><i class="fa fa-check"></i><b>5.4.5</b> Lolliplot</a></li>
 </ul></li>
 </ul></li>
 <li class="divider"></li>
@@ -197,7 +291,7 @@
 <p class="author"><em>New address (ImageGP): <a href="https://www.bic.ac.cn/ImageGP/" class="uri">https://www.bic.ac.cn/ImageGP/</a></em></p>
 <p class="author"><em>Old address (ImageGP): <a href="http://www.ehbio.com/ImageGP/" class="uri">http://www.ehbio.com/ImageGP/</a></em></p>
 <p class="author"><em><a href="mailto:chent@nrc.ac.cn" class="email">chent@nrc.ac.cn</a></em></p>
-<p class="date"><em>2026-08-21</em></p>
+<p class="date"><em>2026-08-24</em></p>
 </div>
 <div id="overview-of-bic" class="section level1 unnumbered hasAnchor">
 <h1>Overview of BIC<a href="index.html#overview-of-bic" class="anchor-section" aria-label="Anchor link to header"></a></h1>

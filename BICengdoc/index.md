@@ -6,7 +6,7 @@ author:
 - "New address (ImageGP): https://www.bic.ac.cn/ImageGP/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2026-08-21"
+date: "2026-08-24"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -541,6 +541,333 @@ In the analysis parameters:
 
 
 <!--chapter:end:03.analysis.Rmd-->
+
+# ImageGP CLI
+
+`imagegp` is a cross-platform command-line client for ImageGP. It communicates with the ImageGP server through its HTTP API, allowing users to submit analyses and retrieve results directly from a local terminal.
+
+The `--server` option should specify the ImageGP API base URL rather than only the domain name. During a typical run, the CLI uploads local input files, submits the analysis task, monitors the asynchronous job status, downloads the resulting ZIP archive, and extracts the result files into a local output directory.
+
+The analysis itself is executed on the [ImageGP](https://www.bic.ac.cn/BIC/) server.
+
+## Installation
+
+Choose one of the following methods to install `imagegp`.
+
+### Install from PyPI
+
+```bash
+pip install imagegp-cli
+```
+
+### Install from GitHub
+
+```bash
+pip install "git+https://github.com/Tong-Chen/imagegp-cli.git"
+```
+
+### Install from Gitee
+
+```bash
+pip install "git+https://gitee.com/ct5869/imagegp-cli.git"
+```
+
+### Install from source
+
+```bash
+git clone https://github.com/Tong-Chen/imagegp-cli.git
+cd imagegp-cli
+python -m pip install .
+```
+
+## CLI usage
+
+### Basic test
+
+Verify that the CLI is installed correctly and can communicate with the ImageGP server:
+
+```bash
+imagegp --help
+imagegp tools list
+```
+
+### Standard workflow
+
+The current ImageGP server requires authentication for task submission, file upload, status queries, and result downloads.
+
+Register an account at [https://www.bic.ac.cn/BIC/#/userManage](https://www.bic.ac.cn/BIC/#/userManage). Registration is free and requires an email address.
+
+The server login API currently expects the password digest used by the ImageGP web client. By default, `imagegp login` converts the interactively entered password to an MD5 digest before authentication. If an already-generated digest is available, use `--password-digest`.
+
+```bash
+# Log in interactively and store the authentication token
+# in the system keychain
+imagegp login
+
+# Enter the registered email address and password when prompted
+
+# Log out when needed
+imagegp logout
+```
+
+### Check the CLI version
+
+```bash
+imagegp version
+```
+
+### List available tools
+
+```bash
+imagegp tools list
+```
+
+Example output is shown below. Only the first six tools are displayed here:
+
+```text
+1       tool    Boxplot
+2       tool    Flower plot
+3       tool    Line plot
+4       tool    Long to wide matrix
+5       tool    Merge matrixes
+6       tool    Pretty heatmap
+```
+
+### Generate a configuration template
+
+Use `config init` to generate an editable configuration file for a selected ImageGP tool:
+
+```bash
+# Double quotation marks are recommended, especially for
+# tool names containing spaces
+imagegp config init --tool "Boxplot" --output boxplot.yaml
+
+# Overwrite an existing configuration file
+imagegp config init --tool "Boxplot" --output boxplot.yaml --force
+```
+
+The `examples` directory also contains example YAML files that can be used as configuration templates with representative parameters and input files.
+
+### Run a tool
+
+Prepare the required input files, edit the generated configuration file as needed, and submit the analysis:
+
+```bash
+imagegp run \
+  --config boxplot.yaml \
+  --input-dir ./input \
+  --output-dir ./result
+```
+
+### Run a tool using a built-in demo
+
+For a simpler first test, initialize the configuration directly from a server-provided demo:
+
+```bash
+imagegp config init \
+  --tool "Boxplot" \
+  --demo Demo1 \
+  --output boxplot-demo1.yaml
+
+imagegp run \
+  --config boxplot-demo1.yaml \
+  --input-dir ./input \
+  --output-dir ./result
+```
+
+A successful run produces output similar to:
+
+```text
+status=SUCCESS
+output_dir=/Users/ct/github/imagegp-cli/examples/result/run/artifacts/Boxplot_20260805_143210_42
+```
+
+By default, only the downloaded analysis results are retained under:
+
+```text
+result/run/artifacts/
+```
+
+Each run is stored in a directory named according to the tool and execution timestamp. Any parent-directory structure contained in the server-generated ZIP archive is preserved. For example:
+
+```text
+result/run/artifacts/Boxplot_20260805_143210_42/
+└── plot/
+    └── result.png
+```
+
+If an analysis fails, the CLI automatically attempts to download the corresponding server log for diagnosis. For a successful run, use `--keep-log` if you also want to retain the server log locally.
+
+```bash
+imagegp run --config boxplot.yaml --keep-log
+```
+
+### Run another tool using a demo
+
+The same workflow can be used for other ImageGP modules. For example:
+
+```bash
+imagegp config init \
+  --tool "WGCNA" \
+  --demo Demo1 \
+  --output WGCNA-demo1.yaml
+
+imagegp run \
+  --config WGCNA-demo1.yaml \
+  --input-dir ./input \
+  --output-dir ./result
+```
+
+Example output:
+
+```text
+status=SUCCESS
+output_dir=/Users/ct/github/imagegp-cli/examples/result/run/artifacts/WGCNA_20260805_143210_43
+```
+
+## Configuration templates
+
+The CLI can query server-side tool metadata and use it to generate editable YAML or JSON configuration files.
+
+For example:
+
+```bash
+imagegp tools list --query boxplot
+imagegp config init --tool 1 --output boxplot.yaml
+```
+
+To initialize the configuration from a server-provided demo, including its predefined parameter values and example input files, use `--demo`:
+
+```bash
+imagegp config init \
+  --tool 1 \
+  --demo Demo1 \
+  --output boxplot-demo.yaml
+```
+
+Demo text inputs are written to the input directory associated with the generated configuration. Demo files referenced by the server are downloaded automatically. Use `--force` to overwrite existing demo files or an existing configuration file.
+
+The generated template includes:
+
+* tool ID;
+* required input slots;
+* default parameter values;
+* input and output directories;
+* runtime settings;
+* static parameter choices under `_template_help`.
+
+For parameters whose available choices depend on the uploaded data, `_template_help` indicates that the options are derived from column names or unique values in the selected input file.
+
+Parameters are organized into `required` and `optional` sections to make the configuration easier to inspect and edit:
+
+```yaml
+params:
+  required:
+    X_variable: ""
+  optional:
+    color_variable: ""
+```
+
+Before submitting a task, `imagegp run` automatically flattens these sections into the parameter structure expected by the ImageGP API.
+
+Existing configuration files using a flat `params` mapping remain supported.
+
+Before execution, users should review the generated configuration and replace empty required values and input paths where necessary:
+
+```bash
+imagegp run --config boxplot.yaml
+```
+
+Use `--force` to overwrite an existing configuration template.
+
+If the output file name ends in `.json`, the CLI generates a JSON configuration instead of YAML:
+
+```bash
+imagegp config init \
+  --tool 17 \
+  --output boxplot.json \
+  --force
+```
+
+## Machine-readable output
+
+For automated workflows, use `--json-output`:
+
+```bash
+imagegp run --config boxplot.yaml --json-output
+```
+
+This option writes a machine-readable run summary to standard output.
+
+It does not automatically create a local `result.json` file or copy the server-side `manifest.json`. The local file:
+
+```text
+result/run/manifest.json
+```
+
+contains the task status and run identifiers, but does not contain the submitted parameter values.
+
+## Chinese language support
+
+The command-line interface supports both English and Chinese. English is used by default.
+
+The language can be configured through an environment variable:
+
+```bash
+export IMAGEGP_LANGUAGE=zh
+imagegp --help
+```
+
+Alternatively, specify the language directly before the subcommand:
+
+```bash
+imagegp --lang zh tools list
+```
+
+`--lang` is an alias for `--language`. Supported values are:
+
+```text
+en
+zh
+```
+
+Machine-readable JSON field names remain unchanged regardless of the selected interface language.
+
+## Optional configuration
+
+The following settings are optional and are not required for routine interactive use.
+
+### Authentication token and server URL
+
+An authentication token and ImageGP API server URL can be provided through environment variables.
+
+Linux or macOS:
+
+```bash
+export IMAGEGP_TOKEN='...'
+export IMAGEGP_SERVER='https://www.bic.ac.cn/Cloud_Platform_API'
+```
+
+Windows PowerShell:
+
+```powershell
+$env:IMAGEGP_TOKEN = '...'
+$env:IMAGEGP_SERVER = 'https://www.bic.ac.cn/Cloud_Platform_API'
+```
+
+`IMAGEGP_SERVER` should contain the complete ImageGP API base URL rather than only the website domain.
+
+## Development installation
+
+For development, create a virtual environment and install the package in editable mode:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate       # Windows: .venv\Scripts\activate
+python -m pip install -e .
+```
+
+<!--chapter:end:10.ImageGPCLI.Rmd-->
 
 # ImageGP Tool Catalog
 

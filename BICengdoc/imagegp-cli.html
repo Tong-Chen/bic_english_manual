@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>4 ImageGP CLI | BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="4 ImageGP CLI | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="4 ImageGP CLI | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="4 ImageGP CLI | BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: https://www.bic.ac.cn/BIC/" />
+<meta name="author" content="New address (ImageGP): https://www.bic.ac.cn/ImageGP/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2026-08-24" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="analysis.html"/>
+<link rel="next" href="imagegp-tool-catalog.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Overview of BIC</a></li>
+<li class="chapter" data-level="1" data-path="data-transform.html"><a href="data-transform.html"><i class="fa fa-check"></i><b>1</b> Data</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="data-transform.html"><a href="data-transform.html#introduction-of-the-common-data"><i class="fa fa-check"></i><b>1.1</b> Introduction of the common data</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="data-transform.html"><a href="data-transform.html#wide-matrix"><i class="fa fa-check"></i><b>1.1.1</b> Wide Matrix</a></li>
+<li class="chapter" data-level="1.1.2" data-path="data-transform.html"><a href="data-transform.html#long-matrix"><i class="fa fa-check"></i><b>1.1.2</b> Long Matrix</a></li>
+<li class="chapter" data-level="1.1.3" data-path="data-transform.html"><a href="data-transform.html#fasta"><i class="fa fa-check"></i><b>1.1.3</b> FASTA</a></li>
+<li class="chapter" data-level="1.1.4" data-path="data-transform.html"><a href="data-transform.html#fastq"><i class="fa fa-check"></i><b>1.1.4</b> FASTQ</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="data-transform.html"><a href="data-transform.html#long-to-wide-matrix"><i class="fa fa-check"></i><b>1.2</b> Long To Wide Matrix</a></li>
+<li class="chapter" data-level="1.3" data-path="data-transform.html"><a href="data-transform.html#merge-matrixes"><i class="fa fa-check"></i><b>1.3</b> Merge matrixes</a></li>
+<li class="chapter" data-level="1.4" data-path="data-transform.html"><a href="data-transform.html#wide-to-long-matrix"><i class="fa fa-check"></i><b>1.4</b> Wide To Long Matrix</a></li>
+<li class="chapter" data-level="1.5" data-path="data-transform.html"><a href="data-transform.html#reverse-complement-sequences"><i class="fa fa-check"></i><b>1.5</b> Reverse Complement Sequences</a></li>
+<li class="chapter" data-level="1.6" data-path="data-transform.html"><a href="data-transform.html#rna-translation"><i class="fa fa-check"></i><b>1.6</b> RNA translation</a></li>
+<li class="chapter" data-level="1.7" data-path="data-transform.html"><a href="data-transform.html#reverse-file-line"><i class="fa fa-check"></i><b>1.7</b> Reverse File Line</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="plot.html"><a href="plot.html"><i class="fa fa-check"></i><b>2</b> Plot</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="plot.html"><a href="plot.html#boxplot"><i class="fa fa-check"></i><b>2.1</b> Boxplot</a></li>
+<li class="chapter" data-level="2.2" data-path="plot.html"><a href="plot.html#flower"><i class="fa fa-check"></i><b>2.2</b> Flower</a></li>
+<li class="chapter" data-level="2.3" data-path="plot.html"><a href="plot.html#line-plot"><i class="fa fa-check"></i><b>2.3</b> Line plot</a></li>
+<li class="chapter" data-level="2.4" data-path="plot.html"><a href="plot.html#pretty-heatmap"><i class="fa fa-check"></i><b>2.4</b> Pretty heatmap</a></li>
+<li class="chapter" data-level="2.5" data-path="plot.html"><a href="plot.html#volcano-plot"><i class="fa fa-check"></i><b>2.5</b> Volcano plot</a></li>
+<li class="chapter" data-level="2.6" data-path="plot.html"><a href="plot.html#venndiagram-plot"><i class="fa fa-check"></i><b>2.6</b> VennDiagram plot</a></li>
+<li class="chapter" data-level="2.7" data-path="plot.html"><a href="plot.html#enrichment-plot"><i class="fa fa-check"></i><b>2.7</b> Enrichment plot</a></li>
+<li class="chapter" data-level="2.8" data-path="plot.html"><a href="plot.html#upsetview-plot"><i class="fa fa-check"></i><b>2.8</b> Upsetview plot</a></li>
+<li class="chapter" data-level="2.9" data-path="plot.html"><a href="plot.html#scatter-plot"><i class="fa fa-check"></i><b>2.9</b> Scatter plot</a></li>
+<li class="chapter" data-level="2.10" data-path="plot.html"><a href="plot.html#bar-plot"><i class="fa fa-check"></i><b>2.10</b> Bar plot</a></li>
+<li class="chapter" data-level="2.11" data-path="plot.html"><a href="plot.html#histogram"><i class="fa fa-check"></i><b>2.11</b> Histogram</a></li>
+<li class="chapter" data-level="2.12" data-path="plot.html"><a href="plot.html#eulerdiagrams-plot"><i class="fa fa-check"></i><b>2.12</b> EulerDiagrams plot</a></li>
+<li class="chapter" data-level="2.13" data-path="plot.html"><a href="plot.html#non-classical-venn"><i class="fa fa-check"></i><b>2.13</b> Non-classical venn</a></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="analysis.html"><a href="analysis.html"><i class="fa fa-check"></i><b>3</b> Analysis</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="analysis.html"><a href="analysis.html#wgcna"><i class="fa fa-check"></i><b>3.1</b> WGCNA</a></li>
+<li class="chapter" data-level="3.2" data-path="analysis.html"><a href="analysis.html#de-analysis-limma"><i class="fa fa-check"></i><b>3.2</b> DE analysis (limma)</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="imagegp-cli.html"><a href="imagegp-cli.html"><i class="fa fa-check"></i><b>4</b> ImageGP CLI</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="imagegp-cli.html"><a href="imagegp-cli.html#installation"><i class="fa fa-check"></i><b>4.1</b> Installation</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="imagegp-cli.html"><a href="imagegp-cli.html#install-from-pypi"><i class="fa fa-check"></i><b>4.1.1</b> Install from PyPI</a></li>
+<li class="chapter" data-level="4.1.2" data-path="imagegp-cli.html"><a href="imagegp-cli.html#install-from-github"><i class="fa fa-check"></i><b>4.1.2</b> Install from GitHub</a></li>
+<li class="chapter" data-level="4.1.3" data-path="imagegp-cli.html"><a href="imagegp-cli.html#install-from-gitee"><i class="fa fa-check"></i><b>4.1.3</b> Install from Gitee</a></li>
+<li class="chapter" data-level="4.1.4" data-path="imagegp-cli.html"><a href="imagegp-cli.html#install-from-source"><i class="fa fa-check"></i><b>4.1.4</b> Install from source</a></li>
+</ul></li>
+<li class="chapter" data-level="4.2" data-path="imagegp-cli.html"><a href="imagegp-cli.html#cli-usage"><i class="fa fa-check"></i><b>4.2</b> CLI usage</a>
+<ul>
+<li class="chapter" data-level="4.2.1" data-path="imagegp-cli.html"><a href="imagegp-cli.html#basic-test"><i class="fa fa-check"></i><b>4.2.1</b> Basic test</a></li>
+<li class="chapter" data-level="4.2.2" data-path="imagegp-cli.html"><a href="imagegp-cli.html#standard-workflow"><i class="fa fa-check"></i><b>4.2.2</b> Standard workflow</a></li>
+<li class="chapter" data-level="4.2.3" data-path="imagegp-cli.html"><a href="imagegp-cli.html#check-the-cli-version"><i class="fa fa-check"></i><b>4.2.3</b> Check the CLI version</a></li>
+<li class="chapter" data-level="4.2.4" data-path="imagegp-cli.html"><a href="imagegp-cli.html#list-available-tools"><i class="fa fa-check"></i><b>4.2.4</b> List available tools</a></li>
+<li class="chapter" data-level="4.2.5" data-path="imagegp-cli.html"><a href="imagegp-cli.html#generate-a-configuration-template"><i class="fa fa-check"></i><b>4.2.5</b> Generate a configuration template</a></li>
+<li class="chapter" data-level="4.2.6" data-path="imagegp-cli.html"><a href="imagegp-cli.html#run-a-tool"><i class="fa fa-check"></i><b>4.2.6</b> Run a tool</a></li>
+<li class="chapter" data-level="4.2.7" data-path="imagegp-cli.html"><a href="imagegp-cli.html#run-a-tool-using-a-built-in-demo"><i class="fa fa-check"></i><b>4.2.7</b> Run a tool using a built-in demo</a></li>
+<li class="chapter" data-level="4.2.8" data-path="imagegp-cli.html"><a href="imagegp-cli.html#run-another-tool-using-a-demo"><i class="fa fa-check"></i><b>4.2.8</b> Run another tool using a demo</a></li>
+</ul></li>
+<li class="chapter" data-level="4.3" data-path="imagegp-cli.html"><a href="imagegp-cli.html#configuration-templates"><i class="fa fa-check"></i><b>4.3</b> Configuration templates</a></li>
+<li class="chapter" data-level="4.4" data-path="imagegp-cli.html"><a href="imagegp-cli.html#machine-readable-output"><i class="fa fa-check"></i><b>4.4</b> Machine-readable output</a></li>
+<li class="chapter" data-level="4.5" data-path="imagegp-cli.html"><a href="imagegp-cli.html#chinese-language-support"><i class="fa fa-check"></i><b>4.5</b> Chinese language support</a></li>
+<li class="chapter" data-level="4.6" data-path="imagegp-cli.html"><a href="imagegp-cli.html#optional-configuration"><i class="fa fa-check"></i><b>4.6</b> Optional configuration</a>
+<ul>
+<li class="chapter" data-level="4.6.1" data-path="imagegp-cli.html"><a href="imagegp-cli.html#authentication-token-and-server-url"><i class="fa fa-check"></i><b>4.6.1</b> Authentication token and server URL</a></li>
+</ul></li>
+<li class="chapter" data-level="4.7" data-path="imagegp-cli.html"><a href="imagegp-cli.html#development-installation"><i class="fa fa-check"></i><b>4.7</b> Development installation</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html"><i class="fa fa-check"></i><b>5</b> ImageGP Tool Catalog</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#professional-plots-in-seconds"><i class="fa fa-check"></i><b>5.1</b> Professional plots in seconds</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#boxplot-1"><i class="fa fa-check"></i><b>5.1.1</b> Boxplot</a></li>
+<li class="chapter" data-level="5.1.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#flower-plot"><i class="fa fa-check"></i><b>5.1.2</b> Flower plot</a></li>
+<li class="chapter" data-level="5.1.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#line-plot-1"><i class="fa fa-check"></i><b>5.1.3</b> Line plot</a></li>
+<li class="chapter" data-level="5.1.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pretty-heatmap-1"><i class="fa fa-check"></i><b>5.1.4</b> Pretty heatmap</a></li>
+<li class="chapter" data-level="5.1.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#volcano-plot-1"><i class="fa fa-check"></i><b>5.1.5</b> Volcano plot</a></li>
+<li class="chapter" data-level="5.1.6" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#venndiagram-plot-1"><i class="fa fa-check"></i><b>5.1.6</b> VennDiagram plot</a></li>
+<li class="chapter" data-level="5.1.7" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#enrichment-plot-1"><i class="fa fa-check"></i><b>5.1.7</b> Enrichment plot</a></li>
+<li class="chapter" data-level="5.1.8" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#upsetview-plot-1"><i class="fa fa-check"></i><b>5.1.8</b> Upsetview plot</a></li>
+<li class="chapter" data-level="5.1.9" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#scatter-plot-1"><i class="fa fa-check"></i><b>5.1.9</b> Scatter plot</a></li>
+<li class="chapter" data-level="5.1.10" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bar-plot-1"><i class="fa fa-check"></i><b>5.1.10</b> Bar plot</a></li>
+<li class="chapter" data-level="5.1.11" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#histogram-1"><i class="fa fa-check"></i><b>5.1.11</b> Histogram</a></li>
+<li class="chapter" data-level="5.1.12" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#eulerdiagrams-plot-1"><i class="fa fa-check"></i><b>5.1.12</b> EulerDiagrams plot</a></li>
+<li class="chapter" data-level="5.1.13" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#non-classical-venn-1"><i class="fa fa-check"></i><b>5.1.13</b> Non-classical venn</a></li>
+<li class="chapter" data-level="5.1.14" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pca-analysis"><i class="fa fa-check"></i><b>5.1.14</b> PCA analysis</a></li>
+<li class="chapter" data-level="5.1.15" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#pcoa-analysis"><i class="fa fa-check"></i><b>5.1.15</b> PcOA analysis</a></li>
+<li class="chapter" data-level="5.1.16" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#cpcoa-analysis"><i class="fa fa-check"></i><b>5.1.16</b> cPcOA analysis</a></li>
+</ul></li>
+<li class="chapter" data-level="5.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#data-transform-and-extraction"><i class="fa fa-check"></i><b>5.2</b> Data transform and extraction</a>
+<ul>
+<li class="chapter" data-level="5.2.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#long-to-wide-matrix-1"><i class="fa fa-check"></i><b>5.2.1</b> Long to wide matrix</a></li>
+<li class="chapter" data-level="5.2.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#merge-matrixes-1"><i class="fa fa-check"></i><b>5.2.2</b> Merge matrixes</a></li>
+<li class="chapter" data-level="5.2.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#wide-to-long-matrix-1"><i class="fa fa-check"></i><b>5.2.3</b> Wide to long matrix</a></li>
+<li class="chapter" data-level="5.2.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#explode-matrix"><i class="fa fa-check"></i><b>5.2.4</b> Explode matrix</a></li>
+</ul></li>
+<li class="chapter" data-level="5.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bioinformatics-analysis"><i class="fa fa-check"></i><b>5.3</b> Bioinformatics analysis</a>
+<ul>
+<li class="chapter" data-level="5.3.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#wgcna-1"><i class="fa fa-check"></i><b>5.3.1</b> WGCNA</a></li>
+<li class="chapter" data-level="5.3.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#limma-de-analysis"><i class="fa fa-check"></i><b>5.3.2</b> limma DE analysis</a></li>
+<li class="chapter" data-level="5.3.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#reverse-complement-fasta"><i class="fa fa-check"></i><b>5.3.3</b> Reverse Complement Fasta</a></li>
+<li class="chapter" data-level="5.3.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#motif-match-regular-expression-mode"><i class="fa fa-check"></i><b>5.3.4</b> Motif match regular expression mode</a></li>
+<li class="chapter" data-level="5.3.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#extract-fasta"><i class="fa fa-check"></i><b>5.3.5</b> Extract Fasta</a></li>
+<li class="chapter" data-level="5.3.6" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#rna-translation-1"><i class="fa fa-check"></i><b>5.3.6</b> RNA translation</a></li>
+<li class="chapter" data-level="5.3.7" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#lefse"><i class="fa fa-check"></i><b>5.3.7</b> LEfSe</a></li>
+<li class="chapter" data-level="5.3.8" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#faprotax"><i class="fa fa-check"></i><b>5.3.8</b> FAPROTAX</a></li>
+<li class="chapter" data-level="5.3.9" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#bugbase"><i class="fa fa-check"></i><b>5.3.9</b> BugBase</a></li>
+<li class="chapter" data-level="5.3.10" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#picrust"><i class="fa fa-check"></i><b>5.3.10</b> PICRUST</a></li>
+<li class="chapter" data-level="5.3.11" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#detect-if-points-in-a-given-area"><i class="fa fa-check"></i><b>5.3.11</b> Detect if points in a given area</a></li>
+<li class="chapter" data-level="5.3.12" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#multiple-sequence-alignment"><i class="fa fa-check"></i><b>5.3.12</b> Multiple Sequence Alignment</a></li>
+<li class="chapter" data-level="5.3.13" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#convert-gtfgxf-file-into-bed-file"><i class="fa fa-check"></i><b>5.3.13</b> Convert GTF/GXF file into bed file</a></li>
+<li class="chapter" data-level="5.3.14" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#extract-sequences-from-genomegxf"><i class="fa fa-check"></i><b>5.3.14</b> Extract Sequences From Genome/GXF</a></li>
+<li class="chapter" data-level="5.3.15" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#alpha-diversity"><i class="fa fa-check"></i><b>5.3.15</b> Alpha diversity</a></li>
+</ul></li>
+<li class="chapter" data-level="5.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#interactive-visualization-tools"><i class="fa fa-check"></i><b>5.4</b> Interactive visualization tools</a>
+<ul>
+<li class="chapter" data-level="5.4.1" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#circle-phylogenetic-tree-view"><i class="fa fa-check"></i><b>5.4.1</b> Circle Phylogenetic tree view</a></li>
+<li class="chapter" data-level="5.4.2" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#horizontal-phylogenetic-tree-view"><i class="fa fa-check"></i><b>5.4.2</b> Horizontal Phylogenetic tree view</a></li>
+<li class="chapter" data-level="5.4.3" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#worldchina-map"><i class="fa fa-check"></i><b>5.4.3</b> World/China map</a></li>
+<li class="chapter" data-level="5.4.4" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#synteny-visualization"><i class="fa fa-check"></i><b>5.4.4</b> Synteny visualization</a></li>
+<li class="chapter" data-level="5.4.5" data-path="imagegp-tool-catalog.html"><a href="imagegp-tool-catalog.html#lolliplot"><i class="fa fa-check"></i><b>5.4.5</b> Lolliplot</a></li>
+</ul></li>
+</ul></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="imagegp-cli" class="section level1 hasAnchor" number="4">
+<h1><span class="header-section-number">4</span> ImageGP CLI<a href="imagegp-cli.html#imagegp-cli" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><code>imagegp</code> is a cross-platform command-line client for ImageGP. It communicates with the ImageGP server through its HTTP API, allowing users to submit analyses and retrieve results directly from a local terminal.</p>
+<p>The <code>--server</code> option should specify the ImageGP API base URL rather than only the domain name. During a typical run, the CLI uploads local input files, submits the analysis task, monitors the asynchronous job status, downloads the resulting ZIP archive, and extracts the result files into a local output directory.</p>
+<p>The analysis itself is executed on the <a href="https://www.bic.ac.cn/BIC/">ImageGP</a> server.</p>
+<div id="installation" class="section level2 hasAnchor" number="4.1">
+<h2><span class="header-section-number">4.1</span> Installation<a href="imagegp-cli.html#installation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Choose one of the following methods to install <code>imagegp</code>.</p>
+<div id="install-from-pypi" class="section level3 hasAnchor" number="4.1.1">
+<h3><span class="header-section-number">4.1.1</span> Install from PyPI<a href="imagegp-cli.html#install-from-pypi" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="imagegp-cli.html#cb3-1" tabindex="-1"></a><span class="ex">pip</span> install imagegp-cli</span></code></pre></div>
+</div>
+<div id="install-from-github" class="section level3 hasAnchor" number="4.1.2">
+<h3><span class="header-section-number">4.1.2</span> Install from GitHub<a href="imagegp-cli.html#install-from-github" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="imagegp-cli.html#cb4-1" tabindex="-1"></a><span class="ex">pip</span> install <span class="st">&quot;git+https://github.com/Tong-Chen/imagegp-cli.git&quot;</span></span></code></pre></div>
+</div>
+<div id="install-from-gitee" class="section level3 hasAnchor" number="4.1.3">
+<h3><span class="header-section-number">4.1.3</span> Install from Gitee<a href="imagegp-cli.html#install-from-gitee" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="imagegp-cli.html#cb5-1" tabindex="-1"></a><span class="ex">pip</span> install <span class="st">&quot;git+https://gitee.com/ct5869/imagegp-cli.git&quot;</span></span></code></pre></div>
+</div>
+<div id="install-from-source" class="section level3 hasAnchor" number="4.1.4">
+<h3><span class="header-section-number">4.1.4</span> Install from source<a href="imagegp-cli.html#install-from-source" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="imagegp-cli.html#cb6-1" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/Tong-Chen/imagegp-cli.git</span>
+<span id="cb6-2"><a href="imagegp-cli.html#cb6-2" tabindex="-1"></a><span class="bu">cd</span> imagegp-cli</span>
+<span id="cb6-3"><a href="imagegp-cli.html#cb6-3" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install .</span></code></pre></div>
+</div>
+</div>
+<div id="cli-usage" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> CLI usage<a href="imagegp-cli.html#cli-usage" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="basic-test" class="section level3 hasAnchor" number="4.2.1">
+<h3><span class="header-section-number">4.2.1</span> Basic test<a href="imagegp-cli.html#basic-test" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Verify that the CLI is installed correctly and can communicate with the ImageGP server:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="imagegp-cli.html#cb7-1" tabindex="-1"></a><span class="ex">imagegp</span> <span class="at">--help</span></span>
+<span id="cb7-2"><a href="imagegp-cli.html#cb7-2" tabindex="-1"></a><span class="ex">imagegp</span> tools list</span></code></pre></div>
+</div>
+<div id="standard-workflow" class="section level3 hasAnchor" number="4.2.2">
+<h3><span class="header-section-number">4.2.2</span> Standard workflow<a href="imagegp-cli.html#standard-workflow" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The current ImageGP server requires authentication for task submission, file upload, status queries, and result downloads.</p>
+<p>Register an account at <a href="https://www.bic.ac.cn/BIC/#/userManage">https://www.bic.ac.cn/BIC/#/userManage</a>. Registration is free and requires an email address.</p>
+<p>The server login API currently expects the password digest used by the ImageGP web client. By default, <code>imagegp login</code> converts the interactively entered password to an MD5 digest before authentication. If an already-generated digest is available, use <code>--password-digest</code>.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="imagegp-cli.html#cb8-1" tabindex="-1"></a><span class="co"># Log in interactively and store the authentication token</span></span>
+<span id="cb8-2"><a href="imagegp-cli.html#cb8-2" tabindex="-1"></a><span class="co"># in the system keychain</span></span>
+<span id="cb8-3"><a href="imagegp-cli.html#cb8-3" tabindex="-1"></a><span class="ex">imagegp</span> login</span>
+<span id="cb8-4"><a href="imagegp-cli.html#cb8-4" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="imagegp-cli.html#cb8-5" tabindex="-1"></a><span class="co"># Enter the registered email address and password when prompted</span></span>
+<span id="cb8-6"><a href="imagegp-cli.html#cb8-6" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="imagegp-cli.html#cb8-7" tabindex="-1"></a><span class="co"># Log out when needed</span></span>
+<span id="cb8-8"><a href="imagegp-cli.html#cb8-8" tabindex="-1"></a><span class="ex">imagegp</span> logout</span></code></pre></div>
+</div>
+<div id="check-the-cli-version" class="section level3 hasAnchor" number="4.2.3">
+<h3><span class="header-section-number">4.2.3</span> Check the CLI version<a href="imagegp-cli.html#check-the-cli-version" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="imagegp-cli.html#cb9-1" tabindex="-1"></a><span class="ex">imagegp</span> version</span></code></pre></div>
+</div>
+<div id="list-available-tools" class="section level3 hasAnchor" number="4.2.4">
+<h3><span class="header-section-number">4.2.4</span> List available tools<a href="imagegp-cli.html#list-available-tools" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="imagegp-cli.html#cb10-1" tabindex="-1"></a><span class="ex">imagegp</span> tools list</span></code></pre></div>
+<p>Example output is shown below. Only the first six tools are displayed here:</p>
+<pre class="text"><code>1       tool    Boxplot
+2       tool    Flower plot
+3       tool    Line plot
+4       tool    Long to wide matrix
+5       tool    Merge matrixes
+6       tool    Pretty heatmap</code></pre>
+</div>
+<div id="generate-a-configuration-template" class="section level3 hasAnchor" number="4.2.5">
+<h3><span class="header-section-number">4.2.5</span> Generate a configuration template<a href="imagegp-cli.html#generate-a-configuration-template" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Use <code>config init</code> to generate an editable configuration file for a selected ImageGP tool:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="imagegp-cli.html#cb12-1" tabindex="-1"></a><span class="co"># Double quotation marks are recommended, especially for</span></span>
+<span id="cb12-2"><a href="imagegp-cli.html#cb12-2" tabindex="-1"></a><span class="co"># tool names containing spaces</span></span>
+<span id="cb12-3"><a href="imagegp-cli.html#cb12-3" tabindex="-1"></a><span class="ex">imagegp</span> config init <span class="at">--tool</span> <span class="st">&quot;Boxplot&quot;</span> <span class="at">--output</span> boxplot.yaml</span>
+<span id="cb12-4"><a href="imagegp-cli.html#cb12-4" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="imagegp-cli.html#cb12-5" tabindex="-1"></a><span class="co"># Overwrite an existing configuration file</span></span>
+<span id="cb12-6"><a href="imagegp-cli.html#cb12-6" tabindex="-1"></a><span class="ex">imagegp</span> config init <span class="at">--tool</span> <span class="st">&quot;Boxplot&quot;</span> <span class="at">--output</span> boxplot.yaml <span class="at">--force</span></span></code></pre></div>
+<p>The <code>examples</code> directory also contains example YAML files that can be used as configuration templates with representative parameters and input files.</p>
+</div>
+<div id="run-a-tool" class="section level3 hasAnchor" number="4.2.6">
+<h3><span class="header-section-number">4.2.6</span> Run a tool<a href="imagegp-cli.html#run-a-tool" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Prepare the required input files, edit the generated configuration file as needed, and submit the analysis:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="imagegp-cli.html#cb13-1" tabindex="-1"></a><span class="ex">imagegp</span> run <span class="dt">\</span></span>
+<span id="cb13-2"><a href="imagegp-cli.html#cb13-2" tabindex="-1"></a>  <span class="at">--config</span> boxplot.yaml <span class="dt">\</span></span>
+<span id="cb13-3"><a href="imagegp-cli.html#cb13-3" tabindex="-1"></a>  <span class="at">--input-dir</span> ./input <span class="dt">\</span></span>
+<span id="cb13-4"><a href="imagegp-cli.html#cb13-4" tabindex="-1"></a>  <span class="at">--output-dir</span> ./result</span></code></pre></div>
+</div>
+<div id="run-a-tool-using-a-built-in-demo" class="section level3 hasAnchor" number="4.2.7">
+<h3><span class="header-section-number">4.2.7</span> Run a tool using a built-in demo<a href="imagegp-cli.html#run-a-tool-using-a-built-in-demo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For a simpler first test, initialize the configuration directly from a server-provided demo:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="imagegp-cli.html#cb14-1" tabindex="-1"></a><span class="ex">imagegp</span> config init <span class="dt">\</span></span>
+<span id="cb14-2"><a href="imagegp-cli.html#cb14-2" tabindex="-1"></a>  <span class="at">--tool</span> <span class="st">&quot;Boxplot&quot;</span> <span class="dt">\</span></span>
+<span id="cb14-3"><a href="imagegp-cli.html#cb14-3" tabindex="-1"></a>  <span class="at">--demo</span> Demo1 <span class="dt">\</span></span>
+<span id="cb14-4"><a href="imagegp-cli.html#cb14-4" tabindex="-1"></a>  <span class="at">--output</span> boxplot-demo1.yaml</span>
+<span id="cb14-5"><a href="imagegp-cli.html#cb14-5" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="imagegp-cli.html#cb14-6" tabindex="-1"></a><span class="ex">imagegp</span> run <span class="dt">\</span></span>
+<span id="cb14-7"><a href="imagegp-cli.html#cb14-7" tabindex="-1"></a>  <span class="at">--config</span> boxplot-demo1.yaml <span class="dt">\</span></span>
+<span id="cb14-8"><a href="imagegp-cli.html#cb14-8" tabindex="-1"></a>  <span class="at">--input-dir</span> ./input <span class="dt">\</span></span>
+<span id="cb14-9"><a href="imagegp-cli.html#cb14-9" tabindex="-1"></a>  <span class="at">--output-dir</span> ./result</span></code></pre></div>
+<p>A successful run produces output similar to:</p>
+<pre class="text"><code>status=SUCCESS
+output_dir=/Users/ct/github/imagegp-cli/examples/result/run/artifacts/Boxplot_20260805_143210_42</code></pre>
+<p>By default, only the downloaded analysis results are retained under:</p>
+<pre class="text"><code>result/run/artifacts/</code></pre>
+<p>Each run is stored in a directory named according to the tool and execution timestamp. Any parent-directory structure contained in the server-generated ZIP archive is preserved. For example:</p>
+<pre class="text"><code>result/run/artifacts/Boxplot_20260805_143210_42/
+└── plot/
+    └── result.png</code></pre>
+<p>If an analysis fails, the CLI automatically attempts to download the corresponding server log for diagnosis. For a successful run, use <code>--keep-log</code> if you also want to retain the server log locally.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="imagegp-cli.html#cb18-1" tabindex="-1"></a><span class="ex">imagegp</span> run <span class="at">--config</span> boxplot.yaml <span class="at">--keep-log</span></span></code></pre></div>
+</div>
+<div id="run-another-tool-using-a-demo" class="section level3 hasAnchor" number="4.2.8">
+<h3><span class="header-section-number">4.2.8</span> Run another tool using a demo<a href="imagegp-cli.html#run-another-tool-using-a-demo" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The same workflow can be used for other ImageGP modules. For example:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="imagegp-cli.html#cb19-1" tabindex="-1"></a><span class="ex">imagegp</span> config init <span class="dt">\</span></span>
+<span id="cb19-2"><a href="imagegp-cli.html#cb19-2" tabindex="-1"></a>  <span class="at">--tool</span> <span class="st">&quot;WGCNA&quot;</span> <span class="dt">\</span></span>
+<span id="cb19-3"><a href="imagegp-cli.html#cb19-3" tabindex="-1"></a>  <span class="at">--demo</span> Demo1 <span class="dt">\</span></span>
+<span id="cb19-4"><a href="imagegp-cli.html#cb19-4" tabindex="-1"></a>  <span class="at">--output</span> WGCNA-demo1.yaml</span>
+<span id="cb19-5"><a href="imagegp-cli.html#cb19-5" tabindex="-1"></a></span>
+<span id="cb19-6"><a href="imagegp-cli.html#cb19-6" tabindex="-1"></a><span class="ex">imagegp</span> run <span class="dt">\</span></span>
+<span id="cb19-7"><a href="imagegp-cli.html#cb19-7" tabindex="-1"></a>  <span class="at">--config</span> WGCNA-demo1.yaml <span class="dt">\</span></span>
+<span id="cb19-8"><a href="imagegp-cli.html#cb19-8" tabindex="-1"></a>  <span class="at">--input-dir</span> ./input <span class="dt">\</span></span>
+<span id="cb19-9"><a href="imagegp-cli.html#cb19-9" tabindex="-1"></a>  <span class="at">--output-dir</span> ./result</span></code></pre></div>
+<p>Example output:</p>
+<pre class="text"><code>status=SUCCESS
+output_dir=/Users/ct/github/imagegp-cli/examples/result/run/artifacts/WGCNA_20260805_143210_43</code></pre>
+</div>
+</div>
+<div id="configuration-templates" class="section level2 hasAnchor" number="4.3">
+<h2><span class="header-section-number">4.3</span> Configuration templates<a href="imagegp-cli.html#configuration-templates" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The CLI can query server-side tool metadata and use it to generate editable YAML or JSON configuration files.</p>
+<p>For example:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="imagegp-cli.html#cb21-1" tabindex="-1"></a><span class="ex">imagegp</span> tools list <span class="at">--query</span> boxplot</span>
+<span id="cb21-2"><a href="imagegp-cli.html#cb21-2" tabindex="-1"></a><span class="ex">imagegp</span> config init <span class="at">--tool</span> 1 <span class="at">--output</span> boxplot.yaml</span></code></pre></div>
+<p>To initialize the configuration from a server-provided demo, including its predefined parameter values and example input files, use <code>--demo</code>:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb22-1"><a href="imagegp-cli.html#cb22-1" tabindex="-1"></a><span class="ex">imagegp</span> config init <span class="dt">\</span></span>
+<span id="cb22-2"><a href="imagegp-cli.html#cb22-2" tabindex="-1"></a>  <span class="at">--tool</span> 1 <span class="dt">\</span></span>
+<span id="cb22-3"><a href="imagegp-cli.html#cb22-3" tabindex="-1"></a>  <span class="at">--demo</span> Demo1 <span class="dt">\</span></span>
+<span id="cb22-4"><a href="imagegp-cli.html#cb22-4" tabindex="-1"></a>  <span class="at">--output</span> boxplot-demo.yaml</span></code></pre></div>
+<p>Demo text inputs are written to the input directory associated with the generated configuration. Demo files referenced by the server are downloaded automatically. Use <code>--force</code> to overwrite existing demo files or an existing configuration file.</p>
+<p>The generated template includes:</p>
+<ul>
+<li>tool ID;</li>
+<li>required input slots;</li>
+<li>default parameter values;</li>
+<li>input and output directories;</li>
+<li>runtime settings;</li>
+<li>static parameter choices under <code>_template_help</code>.</li>
+</ul>
+<p>For parameters whose available choices depend on the uploaded data, <code>_template_help</code> indicates that the options are derived from column names or unique values in the selected input file.</p>
+<p>Parameters are organized into <code>required</code> and <code>optional</code> sections to make the configuration easier to inspect and edit:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb23-1"><a href="imagegp-cli.html#cb23-1" tabindex="-1"></a><span class="fu">params</span><span class="kw">:</span></span>
+<span id="cb23-2"><a href="imagegp-cli.html#cb23-2" tabindex="-1"></a><span class="at">  </span><span class="fu">required</span><span class="kw">:</span></span>
+<span id="cb23-3"><a href="imagegp-cli.html#cb23-3" tabindex="-1"></a><span class="at">    </span><span class="fu">X_variable</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span></span>
+<span id="cb23-4"><a href="imagegp-cli.html#cb23-4" tabindex="-1"></a><span class="at">  </span><span class="fu">optional</span><span class="kw">:</span></span>
+<span id="cb23-5"><a href="imagegp-cli.html#cb23-5" tabindex="-1"></a><span class="at">    </span><span class="fu">color_variable</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&quot;</span></span></code></pre></div>
+<p>Before submitting a task, <code>imagegp run</code> automatically flattens these sections into the parameter structure expected by the ImageGP API.</p>
+<p>Existing configuration files using a flat <code>params</code> mapping remain supported.</p>
+<p>Before execution, users should review the generated configuration and replace empty required values and input paths where necessary:</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb24-1"><a href="imagegp-cli.html#cb24-1" tabindex="-1"></a><span class="ex">imagegp</span> run <span class="at">--config</span> boxplot.yaml</span></code></pre></div>
+<p>Use <code>--force</code> to overwrite an existing configuration template.</p>
+<p>If the output file name ends in <code>.json</code>, the CLI generates a JSON configuration instead of YAML:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb25-1"><a href="imagegp-cli.html#cb25-1" tabindex="-1"></a><span class="ex">imagegp</span> config init <span class="dt">\</span></span>
+<span id="cb25-2"><a href="imagegp-cli.html#cb25-2" tabindex="-1"></a>  <span class="at">--tool</span> 17 <span class="dt">\</span></span>
+<span id="cb25-3"><a href="imagegp-cli.html#cb25-3" tabindex="-1"></a>  <span class="at">--output</span> boxplot.json <span class="dt">\</span></span>
+<span id="cb25-4"><a href="imagegp-cli.html#cb25-4" tabindex="-1"></a>  <span class="at">--force</span></span></code></pre></div>
+</div>
+<div id="machine-readable-output" class="section level2 hasAnchor" number="4.4">
+<h2><span class="header-section-number">4.4</span> Machine-readable output<a href="imagegp-cli.html#machine-readable-output" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For automated workflows, use <code>--json-output</code>:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb26-1"><a href="imagegp-cli.html#cb26-1" tabindex="-1"></a><span class="ex">imagegp</span> run <span class="at">--config</span> boxplot.yaml <span class="at">--json-output</span></span></code></pre></div>
+<p>This option writes a machine-readable run summary to standard output.</p>
+<p>It does not automatically create a local <code>result.json</code> file or copy the server-side <code>manifest.json</code>. The local file:</p>
+<pre class="text"><code>result/run/manifest.json</code></pre>
+<p>contains the task status and run identifiers, but does not contain the submitted parameter values.</p>
+</div>
+<div id="chinese-language-support" class="section level2 hasAnchor" number="4.5">
+<h2><span class="header-section-number">4.5</span> Chinese language support<a href="imagegp-cli.html#chinese-language-support" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The command-line interface supports both English and Chinese. English is used by default.</p>
+<p>The language can be configured through an environment variable:</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb28-1"><a href="imagegp-cli.html#cb28-1" tabindex="-1"></a><span class="bu">export</span> <span class="va">IMAGEGP_LANGUAGE</span><span class="op">=</span>zh</span>
+<span id="cb28-2"><a href="imagegp-cli.html#cb28-2" tabindex="-1"></a><span class="ex">imagegp</span> <span class="at">--help</span></span></code></pre></div>
+<p>Alternatively, specify the language directly before the subcommand:</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="imagegp-cli.html#cb29-1" tabindex="-1"></a><span class="ex">imagegp</span> <span class="at">--lang</span> zh tools list</span></code></pre></div>
+<p><code>--lang</code> is an alias for <code>--language</code>. Supported values are:</p>
+<pre class="text"><code>en
+zh</code></pre>
+<p>Machine-readable JSON field names remain unchanged regardless of the selected interface language.</p>
+</div>
+<div id="optional-configuration" class="section level2 hasAnchor" number="4.6">
+<h2><span class="header-section-number">4.6</span> Optional configuration<a href="imagegp-cli.html#optional-configuration" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The following settings are optional and are not required for routine interactive use.</p>
+<div id="authentication-token-and-server-url" class="section level3 hasAnchor" number="4.6.1">
+<h3><span class="header-section-number">4.6.1</span> Authentication token and server URL<a href="imagegp-cli.html#authentication-token-and-server-url" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>An authentication token and ImageGP API server URL can be provided through environment variables.</p>
+<p>Linux or macOS:</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="imagegp-cli.html#cb31-1" tabindex="-1"></a><span class="bu">export</span> <span class="va">IMAGEGP_TOKEN</span><span class="op">=</span><span class="st">&#39;...&#39;</span></span>
+<span id="cb31-2"><a href="imagegp-cli.html#cb31-2" tabindex="-1"></a><span class="bu">export</span> <span class="va">IMAGEGP_SERVER</span><span class="op">=</span><span class="st">&#39;https://www.bic.ac.cn/Cloud_Platform_API&#39;</span></span></code></pre></div>
+<p>Windows PowerShell:</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb32-1"><a href="imagegp-cli.html#cb32-1" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">IMAGEGP_TOKEN</span> <span class="op">=</span> <span class="st">&#39;...&#39;</span></span>
+<span id="cb32-2"><a href="imagegp-cli.html#cb32-2" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span><span class="va">IMAGEGP_SERVER</span> <span class="op">=</span> <span class="st">&#39;https://www.bic.ac.cn/Cloud_Platform_API&#39;</span></span></code></pre></div>
+<p><code>IMAGEGP_SERVER</code> should contain the complete ImageGP API base URL rather than only the website domain.</p>
+</div>
+</div>
+<div id="development-installation" class="section level2 hasAnchor" number="4.7">
+<h2><span class="header-section-number">4.7</span> Development installation<a href="imagegp-cli.html#development-installation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>For development, create a virtual environment and install the package in editable mode:</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="imagegp-cli.html#cb33-1" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb33-2"><a href="imagegp-cli.html#cb33-2" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate       <span class="co"># Windows: .venv\Scripts\activate</span></span>
+<span id="cb33-3"><a href="imagegp-cli.html#cb33-3" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-e</span> .</span></code></pre></div>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="analysis.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="imagegp-tool-catalog.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": false,
+    "twitter": false,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["BICengdoc.pdf"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
