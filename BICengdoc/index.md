@@ -6,7 +6,7 @@ author:
 - "New address (ImageGP): https://www.bic.ac.cn/ImageGP/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2026-08-24"
+date: "2026-08-25"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -981,12 +981,12 @@ The primary output is a publication-ready boxplot or composite distribution plot
 | Package        |                Version |
 | -------------- | ---------------------: |
 | `dplyr`        |                `1.2.1` |
-| `ggbeeswarm`   | `Not resolved locally` |
+| `ggbeeswarm`   |                `0.6.0` |
 | `ggplot2`      |                `4.0.3` |
 | `htmlwidgets`  |                `1.6.4` |
 | `ImageGP`      |                `0.2.1` |
-| `multcompView` | `Not resolved locally` |
-| `plotly`       | `Not resolved locally` |
+| `multcompView` | `0.1-10` |
+| `plotly`       | `4.11.0` |
 | `reshape2`     |                `1.4.5` |
 | `scales`       |                `1.4.0` |
 
@@ -994,7 +994,7 @@ The primary output is a publication-ready boxplot or composite distribution plot
 
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Flower plot
 
@@ -1114,7 +1114,7 @@ For differential-analysis results, consistent filtering thresholds should prefer
 | Package        |                Version |
 | -------------- | ---------------------: |
 | `ImageGP`      |                `0.2.1` |
-| `plotrix`      | `Not resolved locally` |
+| `plotrix`      | `3.8-4` |
 | `RColorBrewer` |                `1.1-3` |
 
 #### Original peer-reviewed paper(s)
@@ -1123,7 +1123,7 @@ For differential-analysis results, consistent filtering thresholds should prefer
 - [Yang et al. (2024), Visualizing set relationships: EVenn's comprehensive approach to Venn diagrams]([https://doi.org/10.1002/imt2.184](https://doi.org/10.1002/imt2.184).)
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Line plot
 
@@ -1275,14 +1275,14 @@ Smoothing can clarify broad trends but may obscure sharp biological transitions,
 | `ggplot2`     |                `4.0.3` |
 | `htmlwidgets` |                `1.6.4` |
 | `ImageGP`     |                `0.2.1` |
-| `plotly`      | `Not resolved locally` |
+| `plotly`      | `4.11.0` |
 | `reshape2`    |                `1.4.5` |
 
 #### Original peer-reviewed paper(s)
 
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Pretty heatmap
 
@@ -1494,21 +1494,21 @@ Selecting top-variable features improves readability and often strengthens separ
 Correlation heatmaps summarize similarity rather than absolute biological activity. High sample correlation indicates similar global profiles but does not imply that every individual gene, taxon, or protein is concordant. Conversely, lower correlation may reflect genuine biological differences, technical variation, batch effects, or differences in sequencing depth and preprocessing.
 #### Required R packages and versions
 
-| Package        |  Version | Evidence        |
-| -------------- | -------: | --------------- |
-| `dplyr`        |  `1.2.1` | pipeline script |
-| `ImageGP`      |  `0.2.1` | pipeline script |
-| `pheatmap`     | `1.0.13` | pipeline script |
-| `RColorBrewer` |  `1.1-3` | pipeline script |
-| `stringr`      |  `1.6.0` | pipeline script |
-| `vegan`        |  `2.7-5` | pipeline script |
+| Package        |  Version | 
+| -------------- | -------: | 
+| `dplyr`        |  `1.2.1` | 
+| `ImageGP`      |  `0.2.1` | 
+| `pheatmap`     | `1.0.13` | 
+| `RColorBrewer` |  `1.1-3` | 
+| `stringr`      |  `1.6.0` | 
+| `vegan`        |  `2.7-5` | 
 
 #### Original peer-reviewed paper(s)
 
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
 
----
+
 
 ### Volcano plot
 
@@ -1703,16 +1703,16 @@ Labels should be selected deliberately. Automatically labeling too many points c
 | Package       |                Version |
 | ------------- | ---------------------: |
 | `ggplot2`     |                `4.0.3` |
-| `ggrepel`     | `Not resolved locally` |
+| `ggrepel`     | `0.9.6` |
 | `htmlwidgets` |                `1.6.4` |
 | `ImageGP`     |                `0.2.1` |
-| `plotly`      | `Not resolved locally` |
+| `plotly`      | `4.11.0` |
 
 #### Original peer-reviewed paper(s)
 
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### VennDiagram plot
 
@@ -1849,17 +1849,17 @@ The Venn diagram should therefore be interpreted as a summary of the supplied fe
 
 #### Required R packages and versions
 
-| Package       |                Version | Evidence        |
-| ------------- | ---------------------: | --------------- |
-| `ImageGP`     |                `0.2.1` | pipeline script |
-| `VennDiagram` | `Not resolved locally` | pipeline script |
+| Package       |                Version | 
+| ------------- | ---------------------: | 
+| `ImageGP`     |                `0.2.1` | 
+| `VennDiagram` | `1.7.3` | 
 
 #### Original peer-reviewed paper(s)
 
 - [Yang et al. (2024), Visualizing set relationships: EVenn's comprehensive approach to Venn diagrams]([https://doi.org/10.1002/imt2.184](https://doi.org/10.1002/imt2.184).)
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Enrichment plot
 
@@ -2083,7 +2083,6 @@ For differential-expression or differential-modification analyses, enrichment es
 | ------------- | ---------------------: |
 | `htmlwidgets` |                `1.6.4` |
 | `ImageGP`     |                `0.2.1` |
-| `plotly`      | `Not resolved locally` |
 | `stringr`     |                `1.6.0` |
 
 #### Original peer-reviewed paper(s)
@@ -2092,7 +2091,7 @@ For differential-expression or differential-modification analyses, enrichment es
 - [Zheng et al. (2008), GOEAST: a web-based software toolkit for Gene Ontology enrichment analysis](http://nar.oxfordjournals.org/cgi/content/abstract/gkn276v1)
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Upsetview plot
 
@@ -2285,14 +2284,14 @@ The UpSetView plot summarizes the supplied feature lists. It does not establish 
 | ---------- | ---------------------: |
 | `ImageGP`  |                `0.2.1` |
 | `reshape2` |                `1.4.5` |
-| `UpSetR`   | `Not resolved locally` |
+| `UpSetR`   | `1.4.0` |
 
 #### Original peer-reviewed paper(s)
 
 - [Lex et al. (2014), UpSet: visualization of intersecting sets](https://doi.org/10.1109/TVCG.2014.2346248)
 - [Yang et al. (2024), Visualizing set relationships: EVenn's comprehensive approach to Venn diagrams]([https://doi.org/10.1002/imt2.184](https://doi.org/10.1002/imt2.184).)
 
----
+
 
 ### Scatter plot
 
@@ -2604,20 +2603,19 @@ Scatter plots support exploratory analysis, quality control, candidate identific
 
 | Package       |                Version |
 | ------------- | ---------------------: |
-| `ggbeeswarm`  | `Not resolved locally` |
-| `ggforce`     | `Not resolved locally` |
+| `ggbeeswarm`  | `0.6.0` |
+| `ggforce`     | `0.5.0` |
 | `ggplot2`     |                `4.0.3` |
-| `ggrepel`     | `Not resolved locally` |
+| `ggrepel`     | `0.9.6` |
 | `htmlwidgets` |                `1.6.4` |
 | `ImageGP`     |                `0.2.1` |
-| `plotly`      | `Not resolved locally` |
 | `plyr`        |                `1.8.9` |
 
 #### Original peer-reviewed paper(s)
 
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Bar plot
 
@@ -3022,19 +3020,18 @@ Bar plots provide an effective summary of levels and compositions, but visible d
 | Package        |                Version |
 | -------------- | ---------------------: |
 | `dplyr`        |                `1.2.1` |
-| `ggbeeswarm`   | `Not resolved locally` |
+| `ggbeeswarm`   | `0.6.0` |
 | `ggplot2`      |                `4.0.3` |
 | `htmlwidgets`  |                `1.6.4` |
 | `ImageGP`      |                `0.2.1` |
-| `plotly`       | `Not resolved locally` |
 | `RColorBrewer` |                `1.1-3` |
-| `tidyr`        | `Not resolved locally` |
+| `tidyr`        | `1.3.1` |
 
 #### Original peer-reviewed paper(s)
 
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Histogram
 
@@ -3523,14 +3520,12 @@ Histograms and distribution curves are effective for exploratory analysis, norma
 | `ggplot2`     |                `4.0.3` |
 | `htmlwidgets` |                `1.6.4` |
 | `ImageGP`     |                `0.2.1` |
-| `plotly`      | `Not resolved locally` |
 | `reshape2`    |                `1.4.5` |
 
 #### Original peer-reviewed paper(s)
 
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
 
 ### EulerDiagrams plot
 
@@ -3873,7 +3868,7 @@ The Euler diagram summarizes the supplied biological feature sets. It does not e
 
 | Package   |                Version |
 | --------- | ---------------------: |
-| `eulerr`  | `Not resolved locally` |
+| `eulerr`  | `7.0.2` |
 | `ImageGP` |                `0.2.1` |
 
 #### Original peer-reviewed paper(s)
@@ -3882,7 +3877,7 @@ The Euler diagram summarizes the supplied biological feature sets. It does not e
 - [Yang et al. (2024), Visualizing set relationships: EVenn's comprehensive approach to Venn diagrams]([https://doi.org/10.1002/imt2.184](https://doi.org/10.1002/imt2.184).)
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Non-classical venn
 
@@ -4230,7 +4225,7 @@ A non-classical Venn diagram does not establish statistical enrichment, function
 | Package      |                Version |
 | ------------ | ---------------------: |
 | `ImageGP`    |                `0.2.1` |
-| `Vennerable` | `Not resolved locally` |
+| `Vennerable` | `3.1.0.9000` |
 
 #### Original peer-reviewed paper(s)
 
@@ -4238,7 +4233,7 @@ A non-classical Venn diagram does not establish statistical enrichment, function
 - [Yang et al. (2024), Visualizing set relationships: EVenn's comprehensive approach to Venn diagrams]([https://doi.org/10.1002/imt2.184](https://doi.org/10.1002/imt2.184).)
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### PCA analysis
 
@@ -4754,13 +4749,12 @@ PCA, PCoA, and constrained PCoA are effective tools for dimensionality reduction
 | Package          |                Version |
 | ---------------- | ---------------------: |
 | `dplyr`          |                `1.2.1` |
-| `ggalt`          | `Not resolved locally` |
+| `ggalt`          | `0.4.0` |
 | `ggplot2`        |                `4.0.3` |
-| `ggrepel`        | `Not resolved locally` |
+| `ggrepel`        | `0.9.6` |
 | `htmlwidgets`    |                `1.6.4` |
 | `ImageGP`        |                `0.2.1` |
-| `pairwiseAdonis` | `Not resolved locally` |
-| `plotly`         | `Not resolved locally` |
+| `pairwiseAdonis` | `0.4.1` |
 | `RColorBrewer`   |                `1.1-3` |
 | `vegan`          |                `2.7-5` |
 
@@ -4769,7 +4763,7 @@ PCA, PCoA, and constrained PCoA are effective tools for dimensionality reduction
 - [Jolliffe and Cadima (2016), Principal component analysis: a review and recent developments](https://doi.org/10.1098/rsta.2015.0202)
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### PcOA analysis
 
@@ -5286,13 +5280,12 @@ PCA, PCoA, and constrained PCoA are effective tools for dimensionality reduction
 | Package          |                Version |
 | ---------------- | ---------------------: |
 | `dplyr`          |                `1.2.1` |
-| `ggalt`          | `Not resolved locally` |
+| `ggalt`          | `0.4.0` |
 | `ggplot2`        |                `4.0.3` |
-| `ggrepel`        | `Not resolved locally` |
+| `ggrepel`        | `0.9.6` |
 | `htmlwidgets`    |                `1.6.4` |
 | `ImageGP`        |                `0.2.1` |
-| `pairwiseAdonis` | `Not resolved locally` |
-| `plotly`         | `Not resolved locally` |
+| `pairwiseAdonis` | `0.4.1` |
 | `RColorBrewer`   |                `1.1-3` |
 | `vegan`          |                `2.7-5` |
 
@@ -5302,7 +5295,7 @@ PCA, PCoA, and constrained PCoA are effective tools for dimensionality reduction
 - [Jolliffe and Cadima (2016), Principal component analysis: a review and recent developments](https://doi.org/10.1098/rsta.2015.0202)
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### cPcOA analysis
 
@@ -5766,8 +5759,8 @@ PCA, PCoA, and constrained PCoA are effective tools for dimensionality reduction
 | ---------- | ---------------------: |
 | `digest`   |               `0.6.39` |
 | `ggplot2`  |                `4.0.3` |
-| `ggpubr`   | `Not resolved locally` |
-| `ggrepel`  | `Not resolved locally` |
+| `ggpubr`   | `0.6.1` |
+| `ggrepel`  | `0.9.6` |
 | `reshape2` |                `1.4.5` |
 | `vegan`    |                `2.7-5` |
 
@@ -5778,7 +5771,7 @@ PCA, PCoA, and constrained PCoA are effective tools for dimensionality reduction
 - [Chen et al. (2024), ImageGP 2 for enhanced data visualization and reproducible analysis in biomedical research](https://doi.org/10.1002/imt2.5)
 
 
----
+
 
 ## Data transform and extraction
 
@@ -6076,7 +6069,7 @@ Pure python scripts.
 
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Merge matrixes
 
@@ -6537,7 +6530,7 @@ Pure python script.
 
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Wide to long matrix
 
@@ -6959,7 +6952,7 @@ Pure python scripts.
 
 
 
----
+
 
 ### Explode matrix
 
@@ -7323,7 +7316,7 @@ Pure Python script.
 
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ## Bioinformatics analysis
 
@@ -8087,21 +8080,21 @@ WGCNA is most effective as a systems-level hypothesis-generation method. Its out
 
 | Package        |                Version |
 | -------------- | ---------------------: |
-| `aplot`        | `Not resolved locally` |
+| `aplot`        | `0.2.8` |
 | `ggplot2`      |                `4.0.3` |
 | `ImageGP`      |                `0.2.1` |
-| `optparse`     | `Not resolved locally` |
+| `optparse`     | `1.7.5` |
 | `pheatmap`     |               `1.0.13` |
 | `RColorBrewer` |                `1.1-3` |
 | `reshape2`     |                `1.4.5` |
 | `stringr`      |                `1.6.0` |
-| `WGCNA`        | `Not resolved locally` |
+| `WGCNA`        | `1.73` |
 
 #### Original peer-reviewed paper(s)
 
 - [Langfelder and Horvath (2008), WGCNA: an R package for weighted correlation network analysis](https://doi.org/10.1186/1471-2105-9-559)
 
----
+
 
 ### limma DE analysis
 
@@ -9005,25 +8998,25 @@ The availability of limma does not make raw measurements from every platform dir
 
 #### Required R packages and versions
 
-| Package        |                Version | Evidence        |
-| -------------- | ---------------------: | --------------- |
-| `amap`         | `Not resolved locally` | pipeline script |
-| `edgeR`        | `Not resolved locally` | pipeline script |
-| `factoextra`   | `Not resolved locally` | pipeline script |
-| `ggplot2`      |                `4.0.3` | pipeline script |
-| `limma`        | `Not resolved locally` | pipeline script |
-| `optparse`     | `Not resolved locally` | pipeline script |
-| `pheatmap`     |               `1.0.13` | pipeline script |
-| `RColorBrewer` |                `1.1-3` | pipeline script |
-| `reshape2`     |                `1.4.5` | pipeline script |
-| `sva`          | `Not resolved locally` | pipeline script |
-| `WGCNA`        | `Not resolved locally` | pipeline script |
+| Package        |                Version | 
+| -------------- | ---------------------: | 
+| `amap`         | `0.8-20` |
+| `edgeR`        | `4.4.2` |
+| `factoextra`   | `1.0.7` |
+| `ggplot2`      |                `4.0.3` |
+| `limma`        | `3.62.2` |
+| `optparse`     | `1.7.5` |
+| `pheatmap`     |               `1.0.13` |
+| `RColorBrewer` |                `1.1-3` |
+| `reshape2`     |                `1.4.5` |
+| `sva`          | `3.54.0` |
+| `WGCNA`        | `1.73` |
 
 #### Original peer-reviewed paper(s)
 
 - [Smyth (2004), Linear models and empirical Bayes methods for assessing differential expression in microarray experiments](https://doi.org/10.2202/1544-6115.1027)
 
----
+
 
 ### Reverse Complement Fasta
 
@@ -9248,7 +9241,7 @@ Pure Python script.
 
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Motif match regular expression mode
 
@@ -9618,7 +9611,7 @@ Pure Python scripts.
 
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Extract Fasta
 
@@ -10116,7 +10109,7 @@ Pure python scripts.
 
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### RNA translation
 
@@ -10549,7 +10542,6 @@ EMBOSS `transeq` (EMBOSS:6.6.0.0)
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
 
----
 
 
 ### LEfSe
@@ -11177,7 +11169,7 @@ Python Scripts from <https://github.com/Tong-Chen/lefse>.
 
 - [Segata et al. (2011), Metagenomic biomarker discovery and explanation](https://doi.org/10.1186/gb-2011-12-6-r60)
 
----
+
 
 ### FAPROTAX
 
@@ -11617,7 +11609,7 @@ No external R packages were detected in the associated local scripts. Base R or 
 
 - [Louca et al. (2016), High taxonomic variability despite stable functional structure across microbial communities](https://doi.org/10.1126/science.aad4501)
 
----
+
 
 ### BugBase
 
@@ -12232,7 +12224,7 @@ No external R packages were detected in the associated local scripts. Base R or 
 
 - [Ward et al. (2017), BugBase predicts organism-level microbiome phenotypes](https://doi.org/10.1101/133462)
 
----
+
 
 ### PICRUST
 
@@ -12859,7 +12851,7 @@ No external R packages were detected in the associated local scripts. Base R or 
 
 - [Langille et al. (2013), Predictive functional profiling of microbial communities using 16S rRNA marker gene sequences](https://doi.org/10.1038/nbt.2676)
 
----
+
 
 ### Detect if points in a given area
 
@@ -13366,7 +13358,7 @@ Pure python scripts.
 
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ### Multiple Sequence Alignment
 
@@ -14033,7 +14025,7 @@ Mafft for multiple sequence alignment. Pure javascript for visualization.
 - [Katoh et al. (2002), MAFFT: a novel method for rapid multiple sequence alignment based on fast Fourier transform](https://doi.org/10.1093/nar/gkf436)
 
 
----
+
 
 ### Convert GTF/GXF file into bed file
 
@@ -14681,7 +14673,7 @@ Based on perl package [AGAT](https://github.com/NBISweden/AGAT).
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
 
----
+
 
 ### Extract Sequences From Genome/GXF
 
@@ -15532,7 +15524,7 @@ Based on perl package [AGAT](https://github.com/NBISweden/AGAT).
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
 
----
+
 
 ### Alpha diversity
 
@@ -16490,7 +16482,7 @@ Pure python scripts with [scikit-bio](https://scikit.bio/index.html).
 
 - [Chen et al. (2022), ImageGP: An easy-to-use data visualization web server for scientific researchers](https://doi.org/10.1002/imt2.5)
 
----
+
 
 ## Interactive visualization tools
 
@@ -17293,7 +17285,7 @@ For quantitative tracks, users should consider whether transformations such as:
 are appropriate before plotting, especially when values span several orders of magnitude.
 
 
----
+
 
 ### World/China map
 
@@ -18095,7 +18087,7 @@ Substantial within-region variation may be hidden.
 Point maps should be preferred when local geographic resolution is biologically important.
 
 
----
+
 
 ### Synteny visualization
 
@@ -18750,7 +18742,7 @@ A visually connected block should therefore not automatically be interpreted as:
 - identical gene regulation;
 - causal genomic interaction.
 
----
+
 
 ### Lolliplot
 
