@@ -1,0 +1,297 @@
+# ImageGP Web Server Environment
+
+ImageGP provides several ways to reproduce or deploy its runtime environment, including direct R package installation, `renv`, Conda, Docker, and Apptainer/Singularity. Users can choose the method that best fits their local system, server environment, or institutional computing platform.
+
+For reference, the current runtime environment of the public ImageGP web server can be checked here:
+
+[ImageGP runtime environment](https://bic.ac.cn/BIC/#/environment)
+
+This page reports the software and package configuration currently used by the ImageGP web service and can be used as a reference when reproducing the environment locally.
+
+## Configure the ImageGP web server environment
+
+### Option 1. Install dependencies with the R script
+
+This is the simplest option for users who already have R installed and want to install the required R packages directly into their current R environment.
+
+Run the installation script from the command line:
+
+```bash
+Rscript environment/scripts/install_dependencies.R
+```
+
+Alternatively, open the script in RStudio and run it interactively:
+
+```text
+environment/scripts/install_dependencies.R
+```
+
+The script installs the R packages required by ImageGP and is suitable for users who do not need strict environment isolation or exact package-version reconstruction.
+
+Installation script:
+
+[install_dependencies.R](environment/scripts/install_dependencies.R)
+
+
+### Option 2. Reproduce the R environment with `renv`
+
+`renv` provides a reproducible R package environment based on a lockfile. This option is recommended when users want to reconstruct package versions as closely as possible to the ImageGP reference environment.
+
+First install `renv` and `remotes`:
+
+```r
+install.packages(c("renv", "remotes"))
+```
+
+Then load the ImageGP project, configure the corresponding Bioconductor version, and restore the packages recorded in `renv.lock`:
+
+```r
+renv::load("/opt/ImageGP")
+
+renv::settings$bioconductor.version("3.20")
+
+renv::restore(
+  lockfile = "environment/docker/renv.lock",
+  prompt = FALSE
+)
+```
+
+After package installation or local modifications, the environment can be updated with:
+
+```r
+renv::snapshot(
+  type = "implicit",
+  prompt = FALSE
+)
+```
+
+The `renv.lock` file records the R package versions and package sources used to reconstruct the environment.
+
+Lockfile:
+
+[renv.lock](environment/docker/renv.lock)
+
+> Note: `/opt/ImageGP` should be replaced with the actual project directory.
+
+
+## Conda environment
+
+Conda provides an isolated software environment and can manage both R/Python packages and system-level dependencies. Two deployment methods are provided: rebuilding the environment from a YAML file or directly unpacking a pre-built Conda environment.
+
+### Option 3. Create the environment from the YAML file
+
+This method reconstructs the Conda environment from the supplied environment specification.
+
+Run:
+
+```bash
+conda env create -f environment/conda/ImageGP_conda.yml
+```
+
+After the installation is complete, activate the environment according to the environment name defined in the YAML file.
+
+Environment specification:
+
+[ImageGP_conda.yml](environment/conda/ImageGP_conda.yml)
+
+This approach is suitable when users want Conda to resolve and install the required dependencies automatically.
+
+
+### Option 4. Use the pre-built Conda environment
+
+For faster deployment, a pre-built Conda environment is also provided. This avoids reinstalling and resolving all packages individually.
+
+The environment archive was generated using:
+
+```bash
+# Only required when exporting the environment
+conda pack -n R_ImageGP -o R_ImageGP.tar.gz
+```
+
+Users normally do not need to run the command above. Instead, download the exported environment directly:
+
+```bash
+wget https://www.bic.ac.cn/BIC/R_ImageGP.tar.gz
+```
+
+Assuming Conda is installed under `/anaconda`, create the target environment directory:
+
+```bash
+mkdir -p /anaconda/envs/R_ImageGP
+```
+
+Extract the environment:
+
+```bash
+tar -xzf R_ImageGP.tar.gz -C /anaconda/envs/R_ImageGP
+```
+
+Activate it:
+
+```bash
+source /anaconda/envs/R_ImageGP/bin/activate
+```
+
+Finally, repair environment paths using:
+
+```bash
+conda-unpack
+```
+
+After `conda-unpack` finishes, the environment can be used normally.
+
+> Note: If Conda is installed in another location, replace `/anaconda` with the actual Conda installation path.
+
+
+## Docker
+
+Docker provides a fully isolated and portable runtime environment and is recommended when users want a reproducible deployment without manually configuring R and system-level dependencies.
+
+Two approaches are available: building the Docker image locally or loading the pre-built ImageGP Docker image.
+
+
+### Option 5. Build the Docker image locally
+
+The Docker image can be reconstructed using the provided `Dockerfile` and `renv.lock`.
+
+Ensure that the required files are available in the build context, then run:
+
+```bash
+docker buildx build \
+  --platform linux/amd64 \
+  --progress=plain \
+  -t imagegp:r4.4.2_renv \
+  --load .
+```
+
+The command:
+
+* builds the image for the `linux/amd64` platform;
+* displays detailed build progress;
+* assigns the image name `imagegp:r4.4.2_renv`;
+* loads the completed image into the local Docker image store.
+
+The relevant files are:
+
+* [Dockerfile](environment/docker/Dockerfile)
+* [renv.lock](environment/docker/renv.lock)
+
+After building, verify that the image is available:
+
+```bash
+docker images
+```
+
+Then start an interactive shell:
+
+```bash
+docker run --rm -it \
+  imagegp:r4.4.2_renv \
+  bash
+```
+
+Inside the container, the ImageGP R package can be tested using:
+
+```bash
+R -q -e "library(ImageGP); print(packageVersion('ImageGP'))"
+```
+
+
+### Option 6. Use the pre-built Docker image
+
+For users who do not want to rebuild the environment locally, a pre-built Docker image is provided as a `.tar` archive.
+
+Download it:
+
+```bash
+wget https://www.bic.ac.cn/BIC/imagegp-r4.4.2_renv.tar
+```
+
+Load the image into Docker:
+
+```bash
+docker load -i imagegp-r4.4.2_renv.tar
+```
+
+Check that the image has been imported successfully:
+
+```bash
+docker images
+```
+
+Then start an interactive container:
+
+```bash
+docker run --rm -it \
+  imagegp:r4.4.2_renv \
+  bash
+```
+
+To test ImageGP directly without entering the container interactively:
+
+```bash
+docker run --rm \
+  imagegp:r4.4.2_renv \
+  R -q -e "library(ImageGP); print(packageVersion('ImageGP'))"
+```
+
+A successful command should print the installed ImageGP package version.
+
+> Note: `--rm` automatically removes the temporary container after it exits. The Docker image itself is not removed.
+
+
+## Apptainer / Singularity
+
+Apptainer, formerly closely associated with the Singularity container ecosystem, is widely used on HPC clusters and institutional computing platforms where users may not have root privileges.
+
+A pre-built ImageGP `.sif` image is provided so that users can run the same environment without rebuilding it locally.
+
+### Option 7. Use the pre-built Apptainer image
+
+Download the SIF image:
+
+```bash
+wget https://www.bic.ac.cn/BIC/imagegp-r4.4.2_renv.sif
+```
+
+Test the ImageGP installation directly:
+
+```bash
+apptainer exec imagegp-r4.4.2_renv.sif \
+  R -q -e "library(ImageGP); print(packageVersion('ImageGP'))"
+```
+
+To open an interactive shell inside the container:
+
+```bash
+apptainer shell imagegp-r4.4.2_renv.sif
+```
+
+Then, for example:
+
+```bash
+R
+```
+
+or:
+
+```r
+library(ImageGP)
+packageVersion("ImageGP")
+```
+
+Apptainer is particularly suitable for shared servers and HPC systems because `.sif` files are portable and can generally be executed by ordinary users without requiring a Docker daemon.
+
+
+## Which installation method should I use?
+
+For most users:
+
+* Use the **R installation script** if you only need the required R packages installed quickly.
+* Use **renv** if you want reproducible R package versions while keeping a native R installation.
+* Use **Conda** if your workflow already relies on Conda or requires an isolated mixed R/Python environment.
+* Use **Docker** for the most straightforward fully containerized deployment on personal workstations or servers with Docker available.
+* Use **Apptainer/Singularity** on HPC clusters, institutional servers, or systems where Docker cannot be used by ordinary users.
+
+For maximum reproducibility with minimal manual dependency configuration, the pre-built Docker and Apptainer images are generally the most convenient options.
+

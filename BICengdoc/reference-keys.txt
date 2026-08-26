@@ -835,3 +835,16 @@ multiple-isoforms-require-caution
 domain-boundaries-depend-on-annotation-source
 lollipop-height-requires-an-explicit-meaning
 absence-of-a-site-does-not-necessarily-indicate-absence-of-biology
+imagegp-web-server-environment
+configure-the-imagegp-web-server-environment
+option-1.-install-dependencies-with-the-r-script
+option-2.-reproduce-the-r-environment-with-renv
+conda-environment
+option-3.-create-the-environment-from-the-yaml-file
+option-4.-use-the-pre-built-conda-environment
+docker
+option-5.-build-the-docker-image-locally
+option-6.-use-the-pre-built-docker-image
+apptainer-singularity
+option-7.-use-the-pre-built-apptainer-image
+which-installation-method-should-i-use
