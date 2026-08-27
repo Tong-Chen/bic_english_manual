@@ -6607,6 +6607,874 @@ Pure Python script.
 
 ## Bioinformatics analysis
 
+
+### Batch correction
+
+#### Official access link
+
+[https://bic.ac.cn/BIC/#/analysis?page=b%27MTQy%27&tool_type=tool](https://bic.ac.cn/BIC/#/analysis?page=b%27MTQy%27&tool_type=tool)
+
+#### Core function description
+
+Batch correction is an ImageGP tool for detecting, evaluating, and reducing unwanted technical variation or other confounding effects in high-dimensional biological data.
+
+Batch effects are systematic differences among samples that arise from technical or experimental factors rather than the biological process of primary interest. Common sources include:
+
+* sequencing batch;
+* library-preparation batch;
+* experimental date;
+* laboratory;
+* sequencing platform;
+* microarray platform;
+* sample-processing batch;
+* reagent lot;
+* experimental operator;
+* study or project source;
+* other known or unknown technical factors.
+
+These effects can obscure true biological patterns or create artificial separation among samples.
+
+Conceptually:
+
+$$
+\text{Observed data} =
+
+\text{biological variation}
++
+\text{batch/confounding variation}
++
+\text{residual variation}
+$$
+
+
+The objective of batch correction is to reduce unwanted variation while preserving biological variation that should remain in the dataset.
+
+The ImageGP tool supports two major scenarios:
+
+1. **Known batch or confounding factors** — users specify batch or covariate columns from the sample metadata;
+2. **Unknown hidden factors** — the workflow can use Surrogate Variable Analysis (SVA) to estimate latent sources of unwanted variation.
+
+The workflow supports different input data types. Processing depends on whether the input represents sequencing read counts or an already quantitative/normalized data matrix.
+
+For **reads count data**, the workflow first performs library-size normalization and converts counts to log-CPM values before evaluating or removing batch effects:
+
+$$
+\text{raw counts}
+\rightarrow
+\text{edgeR normalization}
+\rightarrow
+\log_2\text{-CPM}
+\rightarrow
+\text{batch assessment/correction}
+$$
+
+In the current implementation, reads counts are converted to an edgeR `DGEList`, zero-only features are removed, normalization factors are estimated using `calcNormFactors()`, and normalized expression values are generated using `cpm(..., log=TRUE)`. When the workflow is used specifically for batch correction, the script does not apply the differential-expression-oriented `filterByExpr()` filtering step.
+
+For **other quantitative data**, such as:
+
+* normalized expression values;
+* TPM;
+* CPM;
+* RPM;
+* FPKM;
+* microarray expression;
+* DNA methylation measurements;
+* other continuous omics matrices;
+
+the workflow uses the supplied matrix directly for batch assessment and correction, with automatic log2 transformation when the numerical distribution indicates that the data are likely still on a non-logarithmic scale. The script determines this from distributional quantiles and, when required, applies:
+
+$$
+x'=\log_2(x+1)
+$$
+
+before subsequent processing.
+
+Optional quantile normalization can also be applied to suitable continuous data using `limma::normalizeBetweenArrays(..., method="quantile")`.
+
+Batch correction can then be performed using:
+
+* **ComBat** for a known categorical batch variable;
+* **limma::removeBatchEffect** for known batch factors and/or numerical covariates;
+* **SVA** for automatically detecting hidden surrogate variables;
+* an **automatic strategy** that selects among available correction approaches according to the supplied batch information, design-matrix structure, and correction quality.
+
+The workflow can additionally generate quality-assessment plots before and after correction to help users determine whether technical structure has been reduced while biologically meaningful sample relationships remain visible.
+
+Typical outputs include:
+
+* normalized data matrix;
+* batch-corrected data matrix;
+* detected surrogate variables;
+* PCA coordinates and plots;
+* MDS plots;
+* sample correlation matrix and heatmap;
+* sample distribution plots;
+* correction-quality summaries;
+* reproducible analysis settings.
+
+This tool performs preprocessing and unwanted-variation correction. It does **not** imply that every source of non-biological variation can be completely removed, and batch correction should not be used to compensate for fundamentally confounded experimental designs.
+
+#### Statistical model or algorithmic principle
+
+Suppose the observed value for feature $i$ in sample $j$ is:
+
+$$
+Y_{ij}
+$$
+
+A simplified model can be written as:
+
+$$
+Y_{ij} = 
+
+\mu_i
++
+X_j\beta_i
++
+B_j\gamma_i
++
+Z_j\alpha_i
++
+\epsilon_{ij}
+$$
+
+where:
+
+* $\mu_i$ is the baseline value for feature $i$;
+* $X_j$ represents biological variables that should be preserved;
+* $B_j$ represents known batch factors;
+* $Z_j$ represents measured covariates or latent surrogate variables;
+* $\epsilon_{ij}$ represents residual variation.
+
+Batch correction attempts to estimate and remove the unwanted terms associated with:
+
+$$
+B_j\gamma_i
+$$
+
+and/or:
+
+$$
+Z_j\alpha_i
+$$
+
+while retaining variation associated with biological variables of interest.
+
+The exact strategy depends on the information available to the user.
+
+#### 1. Reads-count normalization
+
+Raw sequencing counts are affected by differences in sequencing depth and library composition.
+
+For reads-count input, the workflow therefore does not apply batch correction directly to raw counts.
+
+Instead:
+
+$$
+\text{raw reads count}
+\rightarrow
+\text{normalization factors}
+\rightarrow
+\text{log-CPM matrix}
+$$
+
+The script uses edgeR to create a `DGEList`, estimates normalization factors using:
+
+```text
+calcNormFactors()
+```
+
+and generates log-transformed counts per million using:
+
+```text
+cpm(..., log=TRUE)
+```
+
+before downstream batch-effect assessment or correction.
+
+This step reduces library-size and compositional differences among sequencing samples before technical batch effects are evaluated.
+
+The normalized matrix is also exported for inspection.
+
+#### 2. Known categorical batch effects: ComBat
+
+When a categorical batch variable is known, such as:
+
+```text
+Batch1
+Batch2
+Batch3
+```
+
+or metadata such as:
+
+```text
+Sequencing_Run
+Laboratory
+Project_ID
+Plate
+```
+
+the workflow can use ComBat from the `sva` package.
+
+Conceptually, ComBat models feature-specific batch effects and adjusts the data so that systematic location and scale differences associated with batches are reduced.
+
+For feature $i$ and sample $j$, a simplified representation is:
+
+$$
+Y_{ij} = 
+
+\alpha_i
++
+X_j\beta_i
++
+\gamma_{ib(j)}
++
+\delta_{ib(j)}\epsilon_{ij}
+$$
+
+where:
+
+* $X_j\beta_i$ represents biological effects to preserve;
+* $\gamma_{ib(j)}$ represents additive batch effects;
+* $\delta_{ib(j)}$ represents batch-specific scale effects.
+
+ComBat uses empirical-Bayes shrinkage to stabilize batch-effect estimates across features.
+
+In the implemented script, ComBat is applied as:
+
+```text
+ComBat(
+    dat = expression_matrix,
+    batch = batch,
+    mod = biological_design
+)
+```
+
+when an appropriate biological design can be retained. The workflow checks whether the design containing biological group and batch variables is full rank before deciding how batch information can be modeled.
+
+This is important because batch correction should ideally remove technical differences while retaining the biological variation specified by the user.
+
+#### 3. Known numerical confounding factors
+
+Not all unwanted effects are categorical.
+
+Continuous covariates may include:
+
+* age;
+* RNA integrity number;
+* sequencing depth-related technical variables;
+* processing time;
+* storage duration;
+* other measured continuous technical factors.
+
+The workflow allows one or more numerical covariates to be specified from the metadata.
+
+Multiple covariates can be incorporated together and removed using:
+
+```text
+limma::removeBatchEffect()
+```
+
+The script combines user-specified numerical covariates with any SVA-derived surrogate variables before performing the correction.
+
+Conceptually:
+
+$$
+Y
+=
+
+X\beta
++
+Z\alpha
++
+\epsilon
+$$
+
+and the contribution associated with $Z$ is removed while the biological design represented by $X$ is retained when the design permits.
+
+#### 4. Hidden batch effects: Surrogate Variable Analysis
+
+Sometimes the main source of unwanted variation is unknown or was not recorded in the metadata.
+
+Examples include:
+
+* unrecorded processing dates;
+* reagent differences;
+* operator effects;
+* sample degradation;
+* unknown laboratory conditions;
+* combinations of multiple weak technical factors.
+
+In this situation, ImageGP can use Surrogate Variable Analysis (SVA).
+
+Conceptually:
+
+$$
+\text{expression matrix}
+\rightarrow
+\text{latent-factor estimation}
+\rightarrow
+SV_1,SV_2,\ldots,SV_k
+$$
+
+where each $SV$ represents an estimated source of systematic variation that is not fully explained by the specified biological model.
+
+The script first estimates the number of surrogate variables using:
+
+```text
+num.sv(..., method="be")
+```
+
+and then estimates the surrogate-variable matrix with:
+
+```text
+sva()
+```
+
+The resulting variables are named:
+
+```text
+SV1
+SV2
+...
+SVk
+```
+
+and can be exported together with the original metadata.
+
+These surrogate variables can then be passed to `limma::removeBatchEffect()` as covariates.
+
+Thus:
+
+$$
+\text{unknown unwanted variation}
+\rightarrow
+\text{SVA}
+\rightarrow
+\text{surrogate variables}
+\rightarrow
+\text{batch-corrected matrix}
+$$
+
+SVA is particularly useful when obvious batch structure exists but no reliable batch label is available.
+
+#### 5. limma removeBatchEffect
+
+`limma::removeBatchEffect()` is used when batch factors, continuous covariates, or SVA-derived surrogate variables need to be removed from the matrix.
+
+In the script, correction may include:
+
+* categorical batch;
+* surrogate variables;
+* user-specified numerical covariates;
+* a biological design matrix to preserve biological group effects.
+
+When the design is full rank, the workflow uses the biological design during correction:
+
+```text
+removeBatchEffect(
+    expression_matrix,
+    batch = batch,
+    covariates = surrogate_or_covariate_matrix,
+    design = biological_design
+)
+```
+
+When the design is confounded and cannot be represented as a full-rank matrix, the correction is performed without that biological design term.
+
+#### 6. Automatic correction strategy
+
+The workflow can automatically select an appropriate batch-correction path.
+
+The implemented logic can use the following strategy:
+
+$$
+\text{known batch}
+\rightarrow
+\text{attempt ComBat}
+$$
+
+If this is inappropriate or unsuccessful:
+
+$$
+\text{detect hidden variables with SVA}
+\rightarrow
+\text{remove with limma}
+$$
+
+and, when necessary, the workflow can attempt ComBat again using a simplified model.
+
+This automatic mode is useful for routine analyses, but users with detailed knowledge of the experimental design should generally specify known batch and confounding variables explicitly.
+
+#### Batch-effect assessment
+
+Batch correction should not be treated as a blind transformation.
+
+The tool can generate several diagnostic views to evaluate sample structure before and after preprocessing or correction.
+
+##### Sample distribution
+
+Box plots and density curves summarize the distribution of measurements within each sample.
+
+Strong systematic shifts among batches may indicate:
+
+* normalization differences;
+* platform effects;
+* technical intensity differences.
+
+The script can generate these plots for:
+
+* the original matrix;
+* normalized reads-count data;
+* quantile-normalized data;
+* ComBat-corrected data;
+* limma-corrected data.
+
+##### MDS visualization
+
+Multidimensional scaling is used to summarize sample-to-sample distances in a low-dimensional space.
+
+Samples can be colored by:
+
+* biological group;
+* batch.
+
+If samples separate primarily by batch rather than biological condition, this may indicate substantial technical structure.
+
+After successful correction, separation attributable specifically to batch should generally be reduced, while biologically meaningful structure should ideally remain.
+
+##### PCA
+
+The script calculates PCA using the most variable features after ranking features by median absolute deviation.
+
+PCA can reveal dominant sources of global variation and is useful for checking whether:
+
+* samples cluster by batch before correction;
+* batch-associated separation decreases after correction;
+* biological groups remain distinguishable.
+
+##### Sample correlation
+
+The workflow calculates pairwise Pearson correlation among samples and generates:
+
+* a correlation matrix;
+* hierarchical sample clustering;
+* a correlation heatmap.
+
+The script uses the corrected matrix to calculate Pearson correlations and exports the corresponding correlation table and visualization.
+
+These plots are diagnostic summaries rather than formal proof that all batch effects have been removed.
+
+#### Demo data, acceptable input formats, biological objective, parameters, and outputs
+
+It used same demo data as limma analysis.
+
+Use this workflow when the biological objective is to identify and reduce technical or other unwanted variation in a high-dimensional quantitative dataset before downstream visualization, clustering, correlation analysis, machine learning, or other biological interpretation.
+
+The workflow generally requires two files.
+
+##### 1. Data matrix
+
+A tab-delimited matrix with:
+
+* rows representing genes, transcripts, proteins, metabolites, CpG sites, microbial features, or other measured features;
+* columns representing samples.
+
+For example:
+
+```text
+ID      Sample1   Sample2   Sample3   Sample4
+GeneA   125       98        215       184
+GeneB   512       433       625       590
+GeneC   21        18        42        36
+```
+
+##### 2. Sample metadata
+
+A sample-by-attribute table.
+
+For example:
+
+```text
+Sample    Group      Batch      Age
+Sample1   Control    Batch1     35
+Sample2   Control    Batch2     42
+Sample3   Treatment  Batch1     37
+Sample4   Treatment  Batch2     40
+```
+
+Sample IDs in the metadata must match the column names of the data matrix. The script explicitly intersects the two sample sets and reorders the matrix and metadata so that their sample order is consistent.
+
+System demonstration files:
+
+**Demo 1: RNA-seq raw read-count matrix**
+
+[Download `system_file/limma/ehbio_trans.Count_matrix.txt`](https://www.bic.ac.cn/BIC/Cloud_Platform/public/system_file/limma/ehbio_trans.Count_matrix.txt)
+
+[Download `system_file/limma/sampleFile2.txt`](https://www.bic.ac.cn/BIC/Cloud_Platform/public/system_file/limma/sampleFile2.txt)
+
+**Demo 2: Normalized microarray gene-expression matrix**
+
+[Download `system_file/limma/Microarray_normalzied_log2.txt`](https://www.bic.ac.cn/BIC/Cloud_Platform/public/system_file/limma/Microarray_normalzied_log2.txt)
+
+[Download `system_file/limma/Microarray_metadata.tsv`](https://www.bic.ac.cn/BIC/Cloud_Platform/public/system_file/limma/Microarray_metadata.tsv)
+
+[Download `system_file/limma/Microarray_compare.tsv`](https://www.bic.ac.cn/BIC/Cloud_Platform/public/system_file/limma/Microarray_compare.tsv)
+
+
+The main outputs can include:
+
+* normalized data matrix;
+* batch-corrected data matrix;
+* metadata containing estimated surrogate variables;
+* sample distribution plots;
+* MDS plots;
+* PCA coordinates;
+* PCA figures;
+* Pearson correlation matrix;
+* Pearson correlation heatmap;
+* correction-quality plots;
+* reproducible parameters.
+
+#### Key biological and analytical parameters
+
+* **Data type** — Specify the type of input matrix.
+
+  Typical choices include:
+
+  * `Reads count`
+  * `TPM/CPM/RPM/FPKM`
+  * `Microarray`
+  * other continuous quantitative data
+
+  This parameter is critical because reads counts require normalization before batch correction.
+
+##### Reads count
+
+Processing:
+
+$$
+\text{Counts}
+\rightarrow
+\text{edgeR normalization}
+\rightarrow
+\log\text{-CPM}
+\rightarrow
+\text{batch correction}
+$$
+
+##### Other data
+
+Processing:
+
+$$
+\text{Quantitative matrix}
+\rightarrow
+\text{scale assessment}
+\rightarrow
+\text{optional log}_2\text{ transform}
+\rightarrow
+\text{batch correction}
+$$
+
+* **Biological group** — Identify the biological grouping variable whose signal should be preserved during batch correction when the experimental design permits.
+
+  Examples:
+
+  * Control/Treatment;
+  * Healthy/Disease;
+  * genotype;
+  * tissue;
+  * developmental stage.
+
+  This variable is **not** the batch factor.
+
+* **Batch variable** — Select a categorical metadata column representing a known technical batch.
+
+  Examples:
+
+  * sequencing run;
+  * project;
+  * platform;
+  * plate;
+  * laboratory;
+  * processing date.
+
+  When a valid batch column contains more than one level, it can be used for ComBat or `removeBatchEffect()` correction.
+
+* **Covariates** — Select one or more numerical variables representing measured confounding factors.
+
+  Multiple covariates can be supplied and jointly adjusted. The script accepts multiple column names and incorporates them into the covariate matrix used by `removeBatchEffect()`.
+
+* **Automatically detect surrogate variables** — Use SVA to identify latent sources of unwanted variation when the batch factor is unknown or incompletely recorded.
+
+  The workflow estimates both:
+
+  * the number of surrogate variables;
+  * their sample-level values.
+
+* **Maximum number of surrogate variables** — Limit the maximum number of latent factors retained from SVA.
+
+  The script estimates the number automatically and then caps it at the user-defined maximum when necessary.
+
+* **Batch correction method** — Determine how unwanted variation is removed.
+
+  Supported strategies include:
+
+  * ComBat;
+  * SVA + limma;
+  * limma `removeBatchEffect`;
+  * automatic method selection.
+
+* **Quantile normalization** — Optionally perform between-sample quantile normalization before batch correction.
+
+  This is most relevant to appropriate continuous expression-like datasets and should not be applied automatically to every omics data type.
+
+* **Batch correction quality assessment** — Generate additional diagnostic figures and matrices before and/or after correction.
+
+  These can include:
+
+  * box plots;
+  * density plots;
+  * MDS;
+  * PCA;
+  * Pearson correlation;
+  * sample clustering.
+
+#### Complete analysis workflow
+
+1. **Read the data matrix and metadata**
+   Import the feature-by-sample quantitative matrix and sample-by-attribute metadata.
+
+2. **Match samples**
+   Retain samples present in both inputs and reorder the data matrix to match metadata order.
+
+3. **Determine the input data type**
+   Distinguish reads-count data from other continuous quantitative matrices.
+
+4. **Normalize reads-count data**
+   For reads counts, construct an edgeR `DGEList`, remove zero-only features, estimate normalization factors using `calcNormFactors()`, and convert the matrix to log-CPM.
+
+5. **Assess the numerical scale of other data types**
+   For non-count data, examine the distribution of matrix values and automatically perform $\log_2(x+1)$ transformation when the data appear to require log transformation.
+
+6. **Optionally perform quantile normalization**
+   Apply quantile normalization when explicitly selected and appropriate for the input data type.
+
+7. **Assess the original sample structure**
+   When quality assessment is enabled, generate sample distribution and MDS plots before correction.
+
+8. **Read known batch information**
+   Obtain the selected categorical batch variable from the metadata.
+
+9. **Read known covariates**
+   Obtain numerical confounding variables specified by the user.
+
+10. **Check experimental-design compatibility**
+    Evaluate whether biological group and batch variables can be simultaneously represented by a full-rank design matrix.
+
+11. **Apply ComBat when appropriate**
+    Use the known categorical batch variable and preserve biological group information in the model when possible.
+
+12. **Optionally detect hidden confounding factors**
+    Use SVA to estimate surrogate variables when technical variation is unknown or when automatic batch correction requires latent-factor detection.
+
+13. **Combine surrogate variables and measured covariates**
+    Construct the unwanted-variation covariate matrix.
+
+14. **Apply limma batch correction when appropriate**
+    Use `limma::removeBatchEffect()` to adjust categorical batches, numerical covariates, and/or SVA-derived surrogate variables.
+
+15. **Automatically fall back to an alternative correction strategy when requested**
+    If the preferred strategy is unsuitable or does not meet the workflow's internal quality criteria, attempt another supported correction path.
+
+16. **Generate the corrected matrix**
+    Preserve feature and sample identifiers and export the corrected quantitative data.
+
+17. **Evaluate the corrected data**
+    Generate PCA, MDS, sample correlation, clustering, box-plot, and density summaries when quality assessment is enabled.
+
+18. **Compare biological and batch-associated structure**
+    Determine whether technical clustering is reduced while expected biological relationships remain plausible.
+
+19. **Export reproducible results**
+    Save normalized/corrected matrices, detected surrogate variables, quality-control results, and the selected processing parameters.
+
+#### Known batch effects versus hidden batch effects
+
+The workflow distinguishes two biologically different situations.
+
+##### Known batch
+
+The technical variable is recorded explicitly:
+
+```text
+Sample    Group      Batch
+S1        Control    Run1
+S2        Control    Run2
+S3        Treated    Run1
+S4        Treated    Run2
+```
+
+In this case:
+
+$$
+\text{Batch label}
+\rightarrow
+\text{ComBat or limma}
+\rightarrow
+\text{corrected matrix}
+$$
+
+This is generally preferable because the unwanted source of variation has an explicit experimental interpretation.
+
+##### Unknown batch
+
+No reliable technical label is available, but systematic unwanted variation may still exist.
+
+In this case:
+
+$$
+\text{matrix + biological model}
+\rightarrow
+\text{SVA}
+\rightarrow
+SV_1,\ldots,SV_k
+\rightarrow
+\text{limma correction}
+$$
+
+The resulting surrogate variables are mathematical estimates of latent variation and do not automatically identify their physical or experimental cause.
+
+#### Batch effect versus biological effect
+
+This distinction is critical.
+
+Suppose:
+
+```text
+Control   → Batch1
+Treatment → Batch2
+```
+
+with no Control samples in Batch2 and no Treatment samples in Batch1.
+
+Then:
+
+$$
+\text{Group}
+\equiv
+\text{Batch}
+$$
+
+and the two effects are completely confounded.
+
+In this situation, a statistical method cannot reliably determine whether a difference originates from:
+
+* treatment;
+* batch.
+
+Aggressive batch correction may therefore remove the true biological signal together with the technical effect.
+
+The script explicitly examines whether the design matrix containing biological group and batch variables is full rank before deciding how correction should proceed.
+
+A good experimental design should distribute biological groups across batches whenever possible.
+
+For example:
+
+```text
+             Batch1    Batch2
+Control         ✓         ✓
+Treatment       ✓         ✓
+```
+
+is preferable to:
+
+```text
+             Batch1    Batch2
+Control         ✓
+Treatment                  ✓
+```
+
+#### Interpretation notes
+
+Batch correction is intended to reduce unwanted technical variation, not to force all samples to become similar.
+
+A successful correction should ideally satisfy:
+
+$$
+\text{technical separation}\downarrow
+$$
+
+while:
+
+$$
+\text{biological structure}
+\approx
+\text{preserved}
+$$
+
+##### Do not remove biological variables as batch effects
+
+Variables such as:
+
+* treatment;
+* disease status;
+* genotype;
+* tissue;
+* phenotype;
+
+should generally not be supplied as batch variables when they represent the biological effect being studied.
+
+##### Batch correction cannot repair a fully confounded design
+
+When batch and biological group are perfectly correlated, mathematical correction cannot uniquely separate them.
+
+The appropriate solution is primarily experimental design rather than more aggressive computation.
+
+##### PCA separation alone does not prove a batch effect
+
+PCA summarizes major sources of variation but does not distinguish biological from technical causes automatically.
+
+A cluster associated with batch may also reflect biological imbalance among batches.
+
+Metadata and experimental design must therefore be considered jointly.
+
+##### Complete disappearance of batch clustering is not always the goal
+
+Residual batch-associated structure may remain after correction, especially when batch effects interact with biology or differ among features.
+
+Conversely, excessively strong correction can remove legitimate biological variation.
+
+##### SVA variables are latent factors
+
+A surrogate variable may reflect:
+
+* one technical factor;
+* several correlated technical factors;
+* biological heterogeneity not represented in the model.
+
+It should therefore be interpreted as an estimated source of variation rather than assigned a specific biological meaning without supporting evidence.
+
+##### Corrected matrices are primarily intended for visualization and downstream exploratory analyses
+
+Batch-corrected matrices are useful for:
+
+* PCA;
+* clustering;
+* heatmaps;
+* correlation analysis;
+* visualization;
+* machine-learning preprocessing when appropriate.
+
+The correction strategy used for formal statistical modeling should be chosen according to the assumptions of the downstream method rather than automatically reusing a corrected matrix.
+
+
+
+
+
+
 ### WGCNA
 
 #### Official access link
