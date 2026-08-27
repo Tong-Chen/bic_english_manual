@@ -328,7 +328,6 @@ pairwise-correlation
 adjacency-matrix-and-soft-thresholding
 scale-free-topology-criterion
 topological-overlap
-module-detection
 module-eigengene
 module-merging
 module-membership
@@ -369,7 +368,6 @@ rna-seq-raw-read-counts-edger-voom-limma
 limma-trend
 continuous-expression-like-data
 multiple-testing-correction
-supported-input-types-and-analysis-strategy
 rna-seq-raw-read-counts
 tpm-cpm-rpm-or-fpkm
 microarray
@@ -441,13 +439,11 @@ extract-fasta
 official-access-link-24
 core-function-description-24
 statistical-model-or-algorithmic-principle-24
-exact-matching
-regular-expression-matching
 demo-data-acceptable-input-formats-biological-objective-parameters-and-outputs-19
 key-biological-and-sequence-parameters-1
 exact-matching-versus-regular-expression-matching
-exact-matching-1
-regular-expression-matching-1
+exact-matching
+regular-expression-matching
 complete-analysis-workflow-25
 interpretation-notes-19
 required-r-packages-and-versions-19
@@ -557,7 +553,6 @@ picrust-predicts-genetic-potential-not-activity
 prediction-accuracy-depends-on-reference-genomes
 only-reference-mapped-organisms-contribute
 primer-bias-propagates-into-functional-prediction
-only-annotated-functional-families-can-be-predicted
 pathway-annotations-require-biological-scrutiny
 interpretation-notes-24
 picrust-versus-picrust2
@@ -608,9 +603,6 @@ long-sequence-overview
 relationship-to-downstream-analyses
 phylogenetic-analysis
 conserved-site-analysis
-motif-discovery
-protein-engineering
-domain-and-structure-interpretation
 interpretation-notes-26
 required-r-packages-and-versions-26
 original-peer-reviewed-papers-31
@@ -630,7 +622,6 @@ thickstart
 thickend
 itemrgb
 blockcount
-blocksizes
 blockstarts
 bed6-versus-bed12
 demo-data-acceptable-input-formats-biological-objective-parameters-and-outputs-27
@@ -670,7 +661,6 @@ genome-and-annotation-must-correspond-to-each-other
 feature-hierarchy-matters
 common-application-constructing-a-species-sequence-dataset
 common-application-protein-dataset-generation
-interpretation-notes-28
 gene-sequence-is-not-transcript-sequence
 transcript-sequence-is-not-cds-sequence
 cds-sequence-is-not-automatically-a-valid-protein
@@ -682,13 +672,11 @@ alpha-diversity
 official-access-link-34
 core-function-description-34
 statistical-model-or-algorithmic-principle-32
-richness-metrics
 observed-otus
 chao1
 ace
 margalef-richness
 menhinick-richness
-fishers-alpha
 michaelismenten-richness-estimate
 shannon-diversity
 simpson-family-metrics
@@ -729,8 +717,7 @@ sampling-coverage
 complete-analysis-workflow-35
 sequencing-depth-and-normalization
 alpha-diversity-versus-beta-diversity
-interpretation-notes-29
-higher-values-do-not-always-mean-greater-diversity
+interpretation-notes-28
 richness-estimators-are-especially-sensitive-to-rare-taxa
 alpha-diversity-does-not-identify-differential-taxa
 statistical-comparison-is-downstream-of-diversity-calculation
@@ -748,7 +735,7 @@ tip-or-node-colors
 bar-plot-annotations
 heatmap-annotations
 complete-analysis-workflow-36
-interpretation-notes-30
+interpretation-notes-29
 horizontal-phylogenetic-tree-view
 official-access-link-36
 core-function-description-36
@@ -762,7 +749,7 @@ heatmap-annotations-1
 sequence-information
 protein-domain-information
 complete-analysis-workflow-37
-interpretation-notes-31
+interpretation-notes-30
 worldchina-map
 official-access-link-37
 core-function-description-37
@@ -771,7 +758,6 @@ point-based-geographic-visualization
 region-based-geographic-visualization
 world-map
 china-map
-demo-data-acceptable-input-formats-biological-objective-parameters-and-outputs-30
 geographic-location
 attribute-mapped-to-point-size
 attribute-mapped-to-point-color
@@ -781,7 +767,7 @@ common-application-sample-distribution
 common-application-species-or-microbial-abundance
 common-application-regional-resource-distribution
 point-map-versus-region-map
-interpretation-notes-32
+interpretation-notes-31
 point-size-represents-magnitude-not-geographic-area
 color-scales-influence-visual-interpretation
 missing-data-should-be-distinguished-from-zero
@@ -791,7 +777,6 @@ region-level-maps-can-hide-local-heterogeneity
 synteny-visualization
 official-access-link-38
 core-function-description-38
-statistical-model-or-algorithmic-principle-34
 synteny-versus-sequence-similarity
 anchor-genes
 synteny-blocks
@@ -814,7 +799,7 @@ isoform-redundancy
 evolutionary-distance
 similarity-thresholds
 tandem-duplication
-interpretation-notes-33
+interpretation-notes-32
 lolliplot
 official-access-link-39
 core-function-description-39
@@ -827,9 +812,9 @@ gene-structure
 protein-sequence
 genomic-region
 rna
-demo-data-acceptable-input-formats-biological-objective-parameters-and-outputs-31
+demo-data-acceptable-input-formats-biological-objective-parameters-and-outputs-30
 complete-analysis-workflow-40
-interpretation-notes-34
+interpretation-notes-33
 coordinate-systems-must-be-consistent-1
 multiple-isoforms-require-caution
 domain-boundaries-depend-on-annotation-source

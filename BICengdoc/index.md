@@ -6,7 +6,7 @@ author:
 - "New address (ImageGP): https://www.bic.ac.cn/ImageGP/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2026-08-26"
+date: "2026-08-27"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -1017,30 +1017,37 @@ For multi-treatment experiments, the workflow provides a concise overview of com
 The Flower plot is based on set operations rather than a probabilistic statistical model. Let each input group be represented as a set of biological identifiers:
 
   
-$$S_1,S_2,\ldots,S_k  $$
 
-
+$$
+S_1,S_2,\ldots,S_k  
+$$
 where each set may contain genes, proteins, taxa, metabolites, pathways, or other biological features.
 
 The features shared by all groups are calculated using the intersection:
   
-$$S_{\mathrm{common}}=\bigcap_{i=1}^{k}S_i $$
 
+$$
+S_{\mathrm{common}}=\bigcap_{i=1}^{k}S_i 
+$$
 The number displayed in the center of the flower is:
   
-$$N_{\mathrm{common}}=\left|S_{\mathrm{common}}\right|  $$
 
-
+$$
+N_{\mathrm{common}}=\left|S_{\mathrm{common}}\right|  
+$$
 For group ($i$), the group-specific feature set is calculated as:
 
 
-$$S_{i,\mathrm{unique}}=S_i\setminus\bigcup_{j\neq i}S_j  $$
 
+$$
+S_{i,\mathrm{unique}}=S_i\setminus\bigcup_{j\neq i}S_j  
+$$
 and the corresponding unique feature count is:
   
-$$N_{i,\mathrm{unique}}=\left|S_{i,\mathrm{unique}}\right|  $$
 
-
+$$
+N_{i,\mathrm{unique}}=\left|S_{i,\mathrm{unique}}\right|  
+$$
 Depending on the selected option, the value displayed in each ellipse may represent either the total number of features in that group or the number remaining after removal of features shared by all groups.
 
 Before performing set operations, identifiers should be standardized and duplicate entries should be removed. Differences in capitalization, gene symbols, taxonomic ranks, database versions, or identifier types may otherwise cause biologically identical features to be treated as distinct items. For directional results such as upregulated and downregulated genes, the two directions should generally be analyzed separately because the same feature may exhibit opposite responses under different conditions.
@@ -1145,32 +1152,41 @@ A line plot primarily provides descriptive visualization. It does not by itself 
 
 A line plot represents a sequence of paired observations:
 
-$$(x_1,y_1),(x_2,y_2),\ldots,(x_n,y_n)  $$
 
+$$
+(x_1,y_1),(x_2,y_2),\ldots,(x_n,y_n)  
+$$
 where ($x_i$) is an ordered or continuous biological variable and ($y_i$) is the corresponding quantitative measurement. After sorting observations according to the specified x-axis order, adjacent points are connected by line segments. For two neighboring observations ($(x_i,y_i)$) and ($(x_{i+1},y_{i+1})$), the displayed segment is based on linear interpolation:
 
-$$y(x)=y_i+\frac{y_{i+1}-y_i}{x_{i+1}-x_i}(x-x_i),  
-\qquad x_i\leq x\leq x_{i+1}  $$
 
+$$
+y(x)=y_i+\frac{y_{i+1}-y_i}{x_{i+1}-x_i}(x-x_i),  
+\qquad x_i\leq x\leq x_{i+1}  
+$$
 The connecting line is a graphical device and does not necessarily imply that the underlying biological process changes linearly between observed points. When several genes, samples, treatments, taxa, or experimental groups are included, the data are partitioned by the selected grouping variable and a separate trajectory is drawn for each group.
 
 If smoothing is enabled, the workflow estimates an underlying trend rather than simply connecting adjacent observations. Depending on the selected method, the fitted relationship may be represented as:
 
-$$y_i=f(x_i)+\varepsilon_i  $$
 
-
+$$
+y_i=f(x_i)+\varepsilon_i  
+$$
 where ($f(x)$) is estimated using a linear model, generalized linear model, generalized additive model, locally weighted regression, robust regression, or an automatically selected smoothing procedure. The residual term ($\varepsilon_i$) represents variation not explained by the fitted trend.
 
 Different smoothing methods encode different assumptions. A linear model estimates a straight-line relationship; a generalized linear model supports non-Gaussian response distributions when appropriately configured; a generalized additive model captures nonlinear trends using smooth basis functions; LOESS estimates a flexible local trend; and robust linear regression reduces the influence of extreme observations. Smoothing should be used to reveal broad patterns rather than to replace the observed measurements. The unsmoothed data points should be retained whenever sample size permits.
 
 For log-transformed measurements, the workflow applies a transformation such as:
 
-$$y'=\log_2(y+c)$$
 
+$$
+y'=\log_2(y+c)
+$$
 or
 
-$$y'=\log_{10}(y+c)$$ 
 
+$$
+y'=\log_{10}(y+c)
+$$
 where ($c$) is a user-defined pseudocount added before transformation. The pseudocount is necessary when the data contain zeros, but its value can influence low-abundance measurements and should be selected consistently across groups.
 
 #### Demo data, acceptable input formats, biological objectives, parameters, and outputs
@@ -1307,35 +1323,40 @@ The heatmap is primarily an exploratory and descriptive visualization. Visual cl
 Let the input be a numeric matrix:
 
 
-$$X=  
+
+$$
+X=  
 \begin{bmatrix}  
 x_{11} & x_{12} & \cdots & x_{1m}\\  
 x_{21} & x_{22} & \cdots & x_{2m}\\  
 \vdots & \vdots & \ddots & \vdots\\  
 x_{n1} & x_{n2} & \cdots & x_{nm}  
-\end{bmatrix}  $$
-
+\end{bmatrix}  
+$$
 where ($n$) is the number of rows and ($m$) is the number of columns. Depending on the application, rows may represent genes, proteins, metabolites, taxa, pathways, genomic regions, or experimental variables, while columns may represent samples, treatments, time points, tissues, cell types, or other conditions.
 
 Each matrix value ($x_{ij}$) is mapped to a color according to a continuous color scale. Low and high values are represented by different colors, while intermediate values are represented by colors between the two extremes. The mapping may be applied to raw, transformed, scaled, or truncated values.
 
 When a correlation plot is selected, the workflow calculates pairwise correlations between rows or columns. For example, the Pearson correlation between samples (j) and (k) is:
 
-$$r_{jk}=  
+
+$$
+r_{jk}=  
 \frac{  
 \sum_{i=1}^{n}(x_{ij}-\bar{x}_j)(x_{ik}-\bar{x}_k)  
 }{  
 \sqrt{\sum_{i=1}^{n}(x_{ij}-\bar{x}_j)^2}  
 \sqrt{\sum_{i=1}^{n}(x_{ik}-\bar{x}_k)^2}  
-}  $$
-
-
+}  
+$$
 The resulting correlation matrix is displayed as a heatmap. A column-correlation heatmap is commonly used to examine sample similarity, biological replicate consistency, potential batch effects, and unusual samples. A row-correlation heatmap can reveal groups of genes, taxa, proteins, or other features with coordinated profiles.
 
 For hierarchical clustering, the workflow first calculates pairwise distances between rows or columns. The distance between two vectors may be based on Euclidean, Manhattan, correlation, Spearman, Canberra, binary, Minkowski, or other selected metrics. For correlation-based clustering, a commonly used dissimilarity is:
   
-$$d_{ij}=1-r_{ij}  $$
 
+$$
+d_{ij}=1-r_{ij}  
+$$
 where ($r_{ij}$) is the correlation between two rows or columns.
 
 Agglomerative hierarchical clustering initially treats each row or column as a separate cluster. At each iteration, the two most similar clusters are merged according to the selected linkage method. Complete linkage uses the largest pairwise distance between members of two clusters, single linkage uses the smallest distance, average linkage uses the average pairwise distance, and Ward methods minimize the increase in within-cluster variation.
@@ -1345,18 +1366,21 @@ The final clustering structure is represented by a dendrogram. Cutting the dendr
 For row filtering, a variability statistic is calculated for each row. For example, the median absolute deviation is:
 
 
-$$MAD_i=\operatorname{median}_{j}  
+
+$$
+MAD_i=\operatorname{median}_{j}  
 \left(  
 |x_{ij}-\operatorname{median}_{j}(x_{ij})|  
-\right)  $$
-
-
+\right)  
+$$
 Rows can then be ranked in decreasing order of MAD, variance, mean, or median, and the top-ranked features retained for plotting. MAD is relatively robust to extreme observations and is often suitable for selecting highly variable genes or taxa.
 
 When row scaling is selected, each row is commonly standardized as:
 
-$$z_{ij}=\frac{x_{ij}-\bar{x}_i}{s_i}  $$
 
+$$
+z_{ij}=\frac{x_{ij}-\bar{x}_i}{s_i}  
+$$
 where ($\bar{x}_i$) and ($s_i$) are the mean and standard deviation of row ($i$). Row scaling emphasizes relative differences across samples for each feature but removes differences in absolute magnitude among features.
 
 #### Demo data, acceptable input formats, biological objectives, parameters, and outputs
@@ -1535,41 +1559,47 @@ A Volcano plot is a visualization and prioritization tool rather than an indepen
 For each biological feature ($i$), the differential-analysis input typically contains an effect-size estimate and a statistical-significance value:
 
 
-$$FC_i=\frac{\bar{x}_{i,\mathrm{group\ 1}}}{\bar{x}_{i,\mathrm{group\ 2}}}  $$
 
-
+$$
+FC_i=\frac{\bar{x}_{i,\mathrm{group\ 1}}}{\bar{x}_{i,\mathrm{group\ 2}}}  
+$$
 or, more commonly:
 
 
-$$L_i=\log_2(FC_i)  $$
 
+$$
+L_i=\log_2(FC_i)  
+$$
 where ($L_i$) is the log2 fold change. Positive values indicate higher abundance or expression in the numerator group, whereas negative values indicate lower abundance or expression relative to the reference group. The interpretation of direction depends on the contrast definition used in the upstream analysis.
 
 The vertical coordinate is usually calculated as:
 
 
-$$S_i=-\log_{10}(p_i)  $$
 
-
+$$
+S_i=-\log_{10}(p_i)  
+$$
 or:
 
   
-$$S_i=-\log_{10}(q_i)  $$
 
-
+$$
+S_i=-\log_{10}(q_i)  
+$$
 where ($p_i$) is the nominal p-value and ($q_i$) is a multiple-testing-adjusted p-value, false discovery rate, or equivalent significance measure. Smaller significance values therefore appear higher in the plot.
 
 When user-defined classification is enabled, feature ($i$) may be categorized according to an effect-size threshold ($c$) and a significance threshold ($\alpha$):
 
 
-$$\mathrm{Status}_i=  
+
+$$
+\mathrm{Status}_i=  
 \begin{cases}  
 \mathrm{Upregulated}, & L_i\geq c\ \text{and}\ p_i\leq\alpha\\  
 \mathrm{Downregulated}, & L_i\leq-c\ \text{and}\ p_i\leq\alpha\\  
 \mathrm{Not\ significant}, & \text{otherwise}  
-\end{cases}  $$
-
-
+\end{cases}  
+$$
 For example, with thresholds ($p\leq0.05$) and ($|\log_2FC|\geq1$), features showing at least a twofold increase or decrease and meeting the significance criterion are marked as differential.
 
 The workflow may also use a predefined status column supplied by the user. In that case, no threshold-based reclassification is required, and point colors are assigned according to the existing categories. This mode is appropriate when differential features have already been identified using more complex criteria, such as adjusted p-value, posterior probability, prevalence, minimum abundance, independent hypothesis weighting, or method-specific classifications.
@@ -1577,14 +1607,16 @@ The workflow may also use a predefined status column supplied by the user. In th
 Vertical reference lines commonly represent effect-size thresholds:
 
 
-$$x=-c,\quad x=c  $$
 
-
+$$
+x=-c,\quad x=c  
+$$
 while the horizontal significance line is commonly placed at:
 
-$$y=-\log_{10}(\alpha)  $$
 
-
+$$
+y=-\log_{10}(\alpha)  
+$$
 These lines provide visual guides only. They do not alter the original differential-analysis statistics unless the workflow is explicitly configured to classify features using the same thresholds.
 
 Multiple-testing correction is particularly important in omics studies because thousands of features are often tested simultaneously. Where available, adjusted p-values should generally be preferred over nominal p-values for feature classification. However, the selected thresholds remain analytical and prioritization choices rather than universal biological boundaries.
@@ -1895,13 +1927,13 @@ For over-representation analysis, the enrichment of a functional term is commonl
 A typical hypergeometric probability is defined as:
 
 
-$$P(X \geq k)
 
+$$
+P(X \geq k) =
 \sum_{i=k}^{\min(K,n)}  
 \frac{\binom{K}{i}\binom{N-K}{n-i}}  
-{\binom{N}{n}}  $$
-
-
+{\binom{N}{n}}  
+$$
 where:
 
 - ($N$) is the number of features in the background universe;
@@ -2128,18 +2160,21 @@ The workflow converts each supplied biological feature list into a mathematical 
 For sets ($A_1, A_2, \ldots, A_m$), each feature can be represented by a binary membership vector:
 
 
-$$(z_1,z_2,\ldots,z_m)  $$
 
+$$
+(z_1,z_2,\ldots,z_m)  
+$$
 where:
 
 
-$$z_i =  
+
+$$
+z_i =  
 \begin{cases}  
 1, & \text{if the feature is present in set } A_i \\  
 0, & \text{if the feature is absent from set } A_i  
-\end{cases}  $$
-
-
+\end{cases}  
+$$
 Features sharing the same membership vector belong to the same exclusive intersection.
 
 For example, for three sets (A), (B), and (C):
@@ -2324,17 +2359,20 @@ Scatter plots are primarily descriptive and exploratory. Visual association, sep
 A scatter plot represents each observation ($i$) using coordinates:
 
 
-$$(x_i,y_i)  $$
 
-
+$$
+(x_i,y_i)  
+$$
 where ($x_i$) and ($y_i$) are values selected from two variables in the input table.
 
 Additional variables may be mapped to point properties:
 
-$$\text{point}_i =  
-(x_i,y_i,c_i,s_i,h_i,l_i)  $$
 
 
+$$
+\text{point}_i =  
+(x_i,y_i,c_i,s_i,h_i,l_i)  
+$$
 where:
 
 - ($c_i$) determines point color;
@@ -2349,20 +2387,24 @@ For a matrix-style dot plot, the x- and y-axes are usually categorical. Each coo
 For example, in a single-cell marker-gene dot plot:
 
 
-$$\text{Color}_{g,k} = \\
+
+
+$$
+\text{Color}_{g,k} = \\
 \\ 
 \text{average or scaled expression of gene } g  \\
-\text{ in cluster } k  $$
-
+\text{ in cluster } k  
+$$
 and:
 
 
-$$\text{Size}_{g,k} = 
 
+$$
+\text{Size}_{g,k} = 
 \frac{\text{number of cells expressing gene } g  
 \text{ in cluster } k}  
-{\text{total number of cells in cluster } k}  $$
-
+{\text{total number of cells in cluster } k}  
+$$
 The definition of an “expressing cell” depends on the upstream preprocessing and expression threshold. It may refer to a nonzero count, normalized expression above zero, or another user-defined criterion.
 
 Optional smooth lines summarize the relationship between x and y using a selected statistical model. Depending on the chosen method, the workflow may fit:
@@ -2377,9 +2419,10 @@ Optional smooth lines summarize the relationship between x and y using a selecte
 A simple linear trend may be represented as:
 
 
-$$y_i = \beta_0 + \beta_1x_i + \varepsilon_i  $$
 
-
+$$
+y_i = \beta_0 + \beta_1x_i + \varepsilon_i  
+$$
 where ($\beta_0$) is the intercept, ($\beta_1$) is the estimated slope, and ($\varepsilon_i$) represents residual variation.
 
 Smoothing lines describe the observed trend but do not by themselves establish significance or causality. The model assumptions, confidence intervals, sample dependence, repeated measurements, batch effects, and experimental design should be considered separately.
@@ -2389,15 +2432,17 @@ Jittering adds a small graphical displacement to overlapping points so that repe
 Logarithmic transformations may be applied to selected numerical variables:
 
 
-$$x'=\log_2(x)  $$
 
-
+$$
+x'=\log_2(x)  
+$$
 or:
 
 
-$$x'=\log_{10}(x)  $$
 
-
+$$
+x'=\log_{10}(x)  
+$$
 These transformations are useful for variables spanning several orders of magnitude, but zero and negative values require appropriate handling before transformation.
 
 #### Demo data, acceptable input formats, biological objective, parameters, and outputs
@@ -2657,30 +2702,37 @@ A bar plot maps a quantitative value ($y_i$) to the height or length of a graphi
 
 For directly supplied measurements, the height of a bar may be represented as:
 
-$$H_i = y_i $$ 
 
+$$
+H_i = y_i 
+$$
 where ($y_i$) may correspond to expression, abundance, concentration, read count, activity, percentage, fold change, or another biological measurement.
 
 When several observations belong to the same category, the bar height may be calculated using an aggregation function:
 
-$$H_g = f(y_1,y_2,\ldots,y_n) $$ 
 
+$$
+H_g = f(y_1,y_2,\ldots,y_n) 
+$$
 where ($f$) may be the mean, median, sum, count, or another summary statistic for group ($g$).
 
 For a stacked bar containing ($m$) biological components, the total bar height is:
 
-$$H_i = \sum_{j=1}^{m} y_{ij}$$  
 
+$$
+H_i = \sum_{j=1}^{m} y_{ij}
+$$
 where ($y_{ij}$) is the value of component ($j$) in sample or group ($i$).
 
 For a filled or relative stacked bar, each component is normalized by the total value of the corresponding bar:
 
 
-$$p_{ij} = 
 
+$$
+p_{ij} = 
 \frac{y_{ij}}  
-{\sum_{j=1}^{m} y_{ij}}  $$
-
+{\sum_{j=1}^{m} y_{ij}}  
+$$
 The proportions within each bar therefore sum to 1, or to 100% when displayed as percentages.
 
 Dodged bars preserve the original values but place different feature or group categories beside one another instead of stacking them. This makes individual bar heights directly comparable across categories.
@@ -2689,12 +2741,12 @@ Feature-ranking statistics may be used to select informative rows before plottin
 
 **Mean**
 
-$$\bar{x} = 
 
+$$
+\bar{x} = 
 \frac{1}{n}  
-\sum_{i=1}^{n} x_i  $$
-
-
+\sum_{i=1}^{n} x_i  
+$$
 The mean prioritizes features with high average abundance or expression but may be influenced by extreme observations.
 
 **Median**
@@ -2704,36 +2756,40 @@ The median prioritizes features with high central abundance and is less sensitiv
 **Variance**
 
 
-$$\operatorname{Var}(x) = 
 
+$$
+\operatorname{Var}(x) = 
 \frac{1}{n-1}  
-\sum_{i=1}^{n}(x_i-\bar{x})^2  $$
-
+\sum_{i=1}^{n}(x_i-\bar{x})^2  
+$$
 Variance identifies features whose values differ strongly across samples but can be influenced by outliers and by the overall scale of the measurements.
 
 **Median absolute deviation**
 
-$$\operatorname{MAD}(x) = 
 
+$$
+\operatorname{MAD}(x) = 
 \operatorname{median}  
 \left(  
 |x_i-\operatorname{median}(x)|  
-\right)  $$
-
-
+\right)  
+$$
 MAD provides a robust measure of variability and is useful for selecting features with strong between-sample variation while reducing the influence of extreme values.
 
 Logarithmic transformations may be applied when values span several orders of magnitude:
 
   
-$$x'=\log_2(x+c)  $$
 
-
+$$
+x'=\log_2(x+c)  
+$$
 or:
 
 
-$$x'=\log_{10}(x+c)$$  
 
+$$
+x'=\log_{10}(x+c)
+$$
 where ($c$) is a user-defined pseudocount added before transformation. The pseudocount is particularly important when the data contain zero values.
 
 The bar plot itself does not perform statistical inference unless an upstream statistical result is supplied. Error bars quantify variability or uncertainty according to the selected variable, but overlapping or non-overlapping error bars should not be treated as a formal significance test.
@@ -3082,24 +3138,26 @@ The tool is descriptive and exploratory. Similar or different-looking distributi
 Let the numerical observations be:
 
 
-$$x_1,x_2,\ldots,x_n$$  
 
-
+$$
+x_1,x_2,\ldots,x_n
+$$
 The range of the variable is divided into intervals, or bins:
 
   
-$$B_1,B_2,\ldots,B_K$$  
 
-
+$$
+B_1,B_2,\ldots,B_K
+$$
 For bin ($B_j$), the raw count is:
 
 
-$$c_j = 
 
+$$
+c_j = 
 \sum_{i=1}^{n}  
-I(x_i \in B_j)  $$
-
-
+I(x_i \in B_j)  
+$$
 where ($I(\cdot)$) is an indicator function that equals 1 when observation ($x_i$) belongs to bin ($B_j$), and 0 otherwise.
 
 Three common y-axis statistics are supported.
@@ -3109,9 +3167,10 @@ Three common y-axis statistics are supported.
 The bar height represents the number of observations in each bin:
 
 
-$$y_j=c_j  $$
 
-
+$$
+y_j=c_j  
+$$
 Count histograms preserve the original number of observations and are useful when sample size itself is meaningful or when groups contain comparable numbers of observations.
 
 **Frequency**
@@ -3119,15 +3178,17 @@ Count histograms preserve the original number of observations and are useful whe
 The bar height represents the proportion of all observations falling into each bin:
 
   
-$$f_j=\frac{c_j}{n}  $$
 
-
+$$
+f_j=\frac{c_j}{n}  
+$$
 The frequencies across all bins sum to 1:
 
   
-$$\sum_{j=1}^{K}f_j=1  $$
 
-
+$$
+\sum_{j=1}^{K}f_j=1  
+$$
 Frequency histograms facilitate comparison among samples or groups with different numbers of observations because they display relative rather than absolute counts.
 
 **Density**
@@ -3135,19 +3196,20 @@ Frequency histograms facilitate comparison among samples or groups with differen
 The bar height is normalized by both sample size and bin width:
 
   
-$$d_j = 
 
-\frac{c_j}{n w_j}  $$
-
-
+$$
+d_j = 
+\frac{c_j}{n w_j}  
+$$
 where ($w_j$) is the width of bin ($B_j$).
 
 The total area of a density histogram equals 1:
 
 
-$$\sum_{j=1}^{K}d_jw_j=1$$  
 
-
+$$
+\sum_{j=1}^{K}d_jw_j=1
+$$
 Density is therefore different from frequency. Frequency represents the proportion of observations within a bin, whereas density represents probability per unit of the x-axis variable. Density values can exceed 1 when the distribution is concentrated within a narrow range.
 
 A line representation can be generated by connecting values calculated for consecutive bins. Depending on the selected y-axis statistic, the line may represent:
@@ -3159,16 +3221,16 @@ A line representation can be generated by connecting values calculated for conse
 A smooth density curve is commonly estimated using kernel density estimation:
 
 
-$$\hat{f}(x) = 
 
+$$
+\hat{f}(x) = 
 \frac{1}{nh}  
 \sum_{i=1}^{n}  
 K  
 \left(  
 \frac{x-x_i}{h}  
-\right)  $$
-
-
+\right)  
+$$
 where:
 
 - ($K$) is a kernel function;
@@ -3285,9 +3347,10 @@ The workflow may additionally export the transformed plotting table, binned dist
 - **A value to add before log transform** — Add a constant to y-axis values before applying a logarithmic transformation:
     
   
-$$y'=\log_b(y+c)  $$
 
-
+$$
+y'=\log_b(y+c)  
+$$
     where (c) is the user-specified value. This prevents undefined results when some bins have zero counts, frequencies, or densities. Default: `0`.
 
 - **Scale value** — Divide all x-axis values by a user-defined constant before plotting. Scaling changes the graphical units but does not change the relative shape of the distribution.
@@ -3568,9 +3631,10 @@ Users should standardize feature identifiers across all sets. Differences in gen
 Let the biological sets be:
 
 
-$$A_1,A_2,\ldots,A_m$$  
 
-
+$$
+A_1,A_2,\ldots,A_m
+$$
 Each set contains a collection of distinct biological feature identifiers. The workflow calculates the sizes of the individual sets and their observed intersections.
 
 For two sets, (A) and (B):
@@ -3583,16 +3647,19 @@ For two sets, (A) and (B):
 If:
 
 
-$$|A \cap B|=0$$  
 
+$$
+|A \cap B|=0
+$$
 the sets have no shared features and may be drawn as non-overlapping regions.
 
 If:
 
   
-$$A \subseteq B$$  
 
-
+$$
+A \subseteq B
+$$
 all features in (A) are also present in (B), and the region representing (A) may be drawn completely inside the region representing (B).
 
 For three or more sets, the workflow calculates the counts of all supplied or observed set combinations. Unlike a complete Venn diagram, an Euler diagram does not require every theoretically possible intersection to appear in the figure.
@@ -3600,9 +3667,10 @@ For three or more sets, the workflow calculates the counts of all supplied or ob
 For example, if three sets (A), (B), and (C) contain no three-way shared features:
 
 
-$$|A \cap B \cap C|=0 $$ 
 
-
+$$
+|A \cap B \cap C|=0 
+$$
 the central three-way intersection can be omitted. The diagram only needs to represent the pairwise or individual regions that have nonzero counts.
 
 The plotting algorithm searches for a geometric arrangement in which the areas of the sets and intersections approximate the supplied counts or percentages. Depending on the selected algorithm and the complexity of the set relationships, the fitted shapes may be circles, ellipses, or more flexible regions.
@@ -3610,9 +3678,10 @@ The plotting algorithm searches for a geometric arrangement in which the areas o
 Ideally, the area assigned to a set or intersection is proportional to its corresponding value:
 
 
-$$\text{Area}(R_i)\propto n_i  $$
 
-
+$$
+\text{Area}(R_i)\propto n_i  
+$$
 where ($R_i$) is a plotted region and ($n_i$) is the supplied count or percentage.
 
 However, exact area proportionality may not always be geometrically achievable, especially when several sets have complex or contradictory intersection patterns. The resulting layout may therefore be an optimized approximation. Numerical labels and exported intersection tables should be used for exact quantitative interpretation.
@@ -3921,25 +3990,28 @@ Users should standardize feature identifiers and preprocessing criteria across a
 
 Let the supplied biological sets be:
 
-$$A_1,A_2,\ldots,A_m  $$
 
-
+$$
+A_1,A_2,\ldots,A_m  
+$$
 Each biological feature is classified according to whether it is present or absent in each set. Its membership can be represented by a binary vector:
 
 
-$$(z_1,z_2,\ldots,z_m)  $$
 
-
+$$
+(z_1,z_2,\ldots,z_m)  
+$$
 where:
 
 
-$$z_i =  
+
+$$
+z_i =  
 \begin{cases}  
 1, & \text{if the feature is present in set } A_i \\  
 0, & \text{if the feature is absent from set } A_i  
-\end{cases}  $$
-
-
+\end{cases}  
+$$
 Features with the same binary membership vector belong to the same exclusive intersection.
 
 For example, for four sets (A), (B), (C), and (D):
@@ -3952,9 +4024,10 @@ For example, for four sets (A), (B), (C), and (D):
 For (m) sets, there are up to:
 
 
-$$2^m-1$$  
 
-
+$$
+2^m-1
+$$
 non-empty membership combinations, excluding the region outside all sets.
 
 The number of possible regions therefore increases rapidly with the number of sets:
@@ -4307,8 +4380,10 @@ For microbial community and ecological data, users often calculate sample-to-sam
 Let the processed biological data matrix be:
 
 
-$$X \in \mathbb{R}^{n \times p}$$  
 
+$$
+X \in \mathbb{R}^{n \times p}
+$$
 where:
 
 - (n) is the number of samples;
@@ -4318,51 +4393,60 @@ where:
 
 The variables are first centered:
 
-$$X_c = X-\mathbf{1}\boldsymbol{\mu}^{T} $$ 
 
+$$
+X_c = X-\mathbf{1}\boldsymbol{\mu}^{T} 
+$$
 where ($\boldsymbol{\mu}$) contains the feature means.
 
 When feature scales differ substantially, the columns may additionally be standardized:
 
-$$z_{ij} = 
 
-\frac{x_{ij}-\mu_j}{s_j}  $$
-
-
+$$
+z_{ij} = 
+\frac{x_{ij}-\mu_j}{s_j}  
+$$
 where ($s_j$) is the standard deviation of feature ($j$).
 
 PCA identifies orthogonal loading vectors:
 
 
-$$\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_k  $$
 
-
+$$
+\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_k  
+$$
 that maximize the variance of the projected data.
 
 The score of sample ($i$) on principal component ($k$) is:
 
   
-$$t_{ik}=X_{c,i}\mathbf{v}_k  $$
 
-
+$$
+t_{ik}=X_{c,i}\mathbf{v}_k  
+$$
 The first loading vector is selected to maximize:
 
 
-$$\operatorname{Var}(X_c\mathbf{v}_1)  $$
 
-
+$$
+\operatorname{Var}(X_c\mathbf{v}_1)  
+$$
 subject to:
 
 
-$$|\mathbf{v}_1|=1 $$ 
 
+$$
+|\mathbf{v}_1|=1 
+$$
 Subsequent loading vectors maximize the remaining variance while being orthogonal to the preceding vectors.
 
 PCA is commonly calculated using singular value decomposition:
 
  
-$$X_c=U\Sigma V^T$$  
 
+$$
+X_c=U\Sigma V^T
+$$
 where:
 
 - the columns of (V) are feature loading vectors;
@@ -4372,22 +4456,23 @@ where:
 The proportion of variance explained by component (k) is:
 
 
-$$R_k^2 = 
 
+$$
+R_k^2 = 
 \frac{\lambda_k}  
-{\sum_{j=1}^{r}\lambda_j}  $$
-
+{\sum_{j=1}^{r}\lambda_j}  
+$$
 where ($\lambda_k$) is the eigenvalue associated with component ($k$).
 
 The cumulative explained variance of the first ($m$) components is:
 
 
-$$R_{\mathrm{cumulative}}^2 = 
 
+$$
+R_{\mathrm{cumulative}}^2 = 
 \frac{\sum_{k=1}^{m}\lambda_k}  
-{\sum_{j=1}^{r}\lambda_j}  $$
-
-
+{\sum_{j=1}^{r}\lambda_j}  
+$$
 These values should be displayed in axis labels or an accompanying variance table.
 
 ##### Principal Coordinates Analysis
@@ -4397,9 +4482,10 @@ PCoA begins with an ($n \times n$) sample dissimilarity matrix rather than direc
 Let:
 
 
-$$D=(d_{ij})$$  
 
-
+$$
+D=(d_{ij})
+$$
 where ($d_{ij}$) is the selected dissimilarity between samples ($i$) and ($j$).
 
 PCoA transforms the distance matrix into a centered matrix and performs eigendecomposition to identify coordinate axes that best preserve the supplied pairwise distances.
@@ -4433,8 +4519,10 @@ The constrained analysis asks:
 A constrained model may be expressed conceptually as:
 
  
-$$D \sim Z_1+Z_2+\cdots+Z_q $$ 
 
+$$
+D \sim Z_1+Z_2+\cdots+Z_q 
+$$
 where ($D$) represents sample dissimilarity and ($Z_1,\ldots,Z_q$) are explanatory variables.
 
 Constrained axes summarize variation associated with the supplied predictors, whereas residual axes represent unexplained variation. Permutation tests can be used to evaluate the overall constrained model, individual terms, or selected axes.
@@ -4837,8 +4925,10 @@ For microbial community and ecological data, users often calculate sample-to-sam
 Let the processed biological data matrix be:
 
 
-$$X \in \mathbb{R}^{n \times p}$$  
 
+$$
+X \in \mathbb{R}^{n \times p}
+$$
 where:
 
 - (n) is the number of samples;
@@ -4848,51 +4938,60 @@ where:
 
 The variables are first centered:
 
-$$X_c = X-\mathbf{1}\boldsymbol{\mu}^{T} $$ 
 
+$$
+X_c = X-\mathbf{1}\boldsymbol{\mu}^{T} 
+$$
 where ($\boldsymbol{\mu}$) contains the feature means.
 
 When feature scales differ substantially, the columns may additionally be standardized:
 
-$$z_{ij} = 
 
-\frac{x_{ij}-\mu_j}{s_j}  $$
-
-
+$$
+z_{ij} = 
+\frac{x_{ij}-\mu_j}{s_j}  
+$$
 where ($s_j$) is the standard deviation of feature ($j$).
 
 PCA identifies orthogonal loading vectors:
 
 
-$$\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_k  $$
 
-
+$$
+\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_k  
+$$
 that maximize the variance of the projected data.
 
 The score of sample ($i$) on principal component ($k$) is:
 
   
-$$t_{ik}=X_{c,i}\mathbf{v}_k  $$
 
-
+$$
+t_{ik}=X_{c,i}\mathbf{v}_k  
+$$
 The first loading vector is selected to maximize:
 
 
-$$\operatorname{Var}(X_c\mathbf{v}_1)  $$
 
-
+$$
+\operatorname{Var}(X_c\mathbf{v}_1)  
+$$
 subject to:
 
 
-$$|\mathbf{v}_1|=1 $$ 
 
+$$
+|\mathbf{v}_1|=1 
+$$
 Subsequent loading vectors maximize the remaining variance while being orthogonal to the preceding vectors.
 
 PCA is commonly calculated using singular value decomposition:
 
  
-$$X_c=U\Sigma V^T$$  
 
+$$
+X_c=U\Sigma V^T
+$$
 where:
 
 - the columns of (V) are feature loading vectors;
@@ -4902,22 +5001,23 @@ where:
 The proportion of variance explained by component (k) is:
 
 
-$$R_k^2 = 
 
+$$
+R_k^2 = 
 \frac{\lambda_k}  
-{\sum_{j=1}^{r}\lambda_j}  $$
-
+{\sum_{j=1}^{r}\lambda_j}  
+$$
 where ($\lambda_k$) is the eigenvalue associated with component ($k$).
 
 The cumulative explained variance of the first ($m$) components is:
 
 
-$$R_{\mathrm{cumulative}}^2 = 
 
+$$
+R_{\mathrm{cumulative}}^2 = 
 \frac{\sum_{k=1}^{m}\lambda_k}  
-{\sum_{j=1}^{r}\lambda_j}  $$
-
-
+{\sum_{j=1}^{r}\lambda_j}  
+$$
 These values should be displayed in axis labels or an accompanying variance table.
 
 ##### Principal Coordinates Analysis
@@ -4927,9 +5027,10 @@ PCoA begins with an ($n \times n$) sample dissimilarity matrix rather than direc
 Let:
 
 
-$$D=(d_{ij})$$  
 
-
+$$
+D=(d_{ij})
+$$
 where ($d_{ij}$) is the selected dissimilarity between samples ($i$) and ($j$).
 
 PCoA transforms the distance matrix into a centered matrix and performs eigendecomposition to identify coordinate axes that best preserve the supplied pairwise distances.
@@ -4963,8 +5064,10 @@ The constrained analysis asks:
 A constrained model may be expressed conceptually as:
 
  
-$$D \sim Z_1+Z_2+\cdots+Z_q $$ 
 
+$$
+D \sim Z_1+Z_2+\cdots+Z_q 
+$$
 where ($D$) represents sample dissimilarity and ($Z_1,\ldots,Z_q$) are explanatory variables.
 
 Constrained axes summarize variation associated with the supplied predictors, whereas residual axes represent unexplained variation. Permutation tests can be used to evaluate the overall constrained model, individual terms, or selected axes.
@@ -5369,8 +5472,10 @@ For microbial community and ecological data, users often calculate sample-to-sam
 Let the processed biological data matrix be:
 
 
-$$X \in \mathbb{R}^{n \times p}$$  
 
+$$
+X \in \mathbb{R}^{n \times p}
+$$
 where:
 
 - (n) is the number of samples;
@@ -5380,51 +5485,60 @@ where:
 
 The variables are first centered:
 
-$$X_c = X-\mathbf{1}\boldsymbol{\mu}^{T} $$ 
 
+$$
+X_c = X-\mathbf{1}\boldsymbol{\mu}^{T} 
+$$
 where ($\boldsymbol{\mu}$) contains the feature means.
 
 When feature scales differ substantially, the columns may additionally be standardized:
 
-$$z_{ij} = 
 
-\frac{x_{ij}-\mu_j}{s_j}  $$
-
-
+$$
+z_{ij} = 
+\frac{x_{ij}-\mu_j}{s_j}  
+$$
 where ($s_j$) is the standard deviation of feature ($j$).
 
 PCA identifies orthogonal loading vectors:
 
 
-$$\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_k  $$
 
-
+$$
+\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_k  
+$$
 that maximize the variance of the projected data.
 
 The score of sample ($i$) on principal component ($k$) is:
 
   
-$$t_{ik}=X_{c,i}\mathbf{v}_k  $$
 
-
+$$
+t_{ik}=X_{c,i}\mathbf{v}_k  
+$$
 The first loading vector is selected to maximize:
 
 
-$$\operatorname{Var}(X_c\mathbf{v}_1)  $$
 
-
+$$
+\operatorname{Var}(X_c\mathbf{v}_1)  
+$$
 subject to:
 
 
-$$|\mathbf{v}_1|=1 $$ 
 
+$$
+|\mathbf{v}_1|=1 
+$$
 Subsequent loading vectors maximize the remaining variance while being orthogonal to the preceding vectors.
 
 PCA is commonly calculated using singular value decomposition:
 
  
-$$X_c=U\Sigma V^T$$  
 
+$$
+X_c=U\Sigma V^T
+$$
 where:
 
 - the columns of (V) are feature loading vectors;
@@ -5434,22 +5548,23 @@ where:
 The proportion of variance explained by component (k) is:
 
 
-$$R_k^2 = 
 
+$$
+R_k^2 = 
 \frac{\lambda_k}  
-{\sum_{j=1}^{r}\lambda_j}  $$
-
+{\sum_{j=1}^{r}\lambda_j}  
+$$
 where ($\lambda_k$) is the eigenvalue associated with component ($k$).
 
 The cumulative explained variance of the first ($m$) components is:
 
 
-$$R_{\mathrm{cumulative}}^2 = 
 
+$$
+R_{\mathrm{cumulative}}^2 = 
 \frac{\sum_{k=1}^{m}\lambda_k}  
-{\sum_{j=1}^{r}\lambda_j}  $$
-
-
+{\sum_{j=1}^{r}\lambda_j}  
+$$
 These values should be displayed in axis labels or an accompanying variance table.
 
 ##### Principal Coordinates Analysis
@@ -5459,9 +5574,10 @@ PCoA begins with an ($n \times n$) sample dissimilarity matrix rather than direc
 Let:
 
 
-$$D=(d_{ij})$$  
 
-
+$$
+D=(d_{ij})
+$$
 where ($d_{ij}$) is the selected dissimilarity between samples ($i$) and ($j$).
 
 PCoA transforms the distance matrix into a centered matrix and performs eigendecomposition to identify coordinate axes that best preserve the supplied pairwise distances.
@@ -5495,8 +5611,10 @@ The constrained analysis asks:
 A constrained model may be expressed conceptually as:
 
  
-$$D \sim Z_1+Z_2+\cdots+Z_q $$ 
 
+$$
+D \sim Z_1+Z_2+\cdots+Z_q 
+$$
 where ($D$) represents sample dissimilarity and ($Z_1,\ldots,Z_q$) are explanatory variables.
 
 Constrained axes summarize variation associated with the supplied predictors, whereas residual axes represent unexplained variation. Permutation tests can be used to evaluate the overall constrained model, individual terms, or selected axes.
@@ -5825,13 +5943,17 @@ A typical output is an orthogonal two-dimensional matrix in which:
 For example:
 
 
-$$\text{sample} \times \text{gene} $$ 
 
+$$
+\text{sample} \times \text{gene} 
+$$
 or:
 
 
-$$\text{gene} \times \text{sample}$$  
 
+$$
+\text{gene} \times \text{sample}
+$$
 The tool changes only the table layout. It does not normalize, scale, average, test, or biologically reinterpret the supplied measurements unless an aggregation rule is explicitly configured.
 
 Users should ensure that the selected row and column identifiers uniquely define each measurement. If the same row–column combination occurs more than once, the output cell is ambiguous unless duplicate values are resolved using a defined aggregation strategy such as mean, median, sum, minimum, maximum, or first occurrence.
@@ -5847,8 +5969,10 @@ The workflow performs a deterministic pivot or reshape operation.
 Suppose the long-format table contains three selected variables:
 
 
-$$(r_i,c_i,v_i)  $$
 
+$$
+(r_i,c_i,v_i)  
+$$
 where:
 
 - ($r_i$) is the row identifier for observation ($i$);
@@ -5858,9 +5982,10 @@ where:
 The output matrix (M) is defined as:
 
   
-$$M_{r,c}=v$$  
 
-
+$$
+M_{r,c}=v
+$$
 for the observation whose row identifier is ($r$), column identifier is ($c$), and value is ($v$).
 
 For example, the following long-format table:
@@ -5891,8 +6016,10 @@ The transformation preserves the supplied values and changes only their arrangem
 If multiple observations share the same pair of identifiers:
 
 
-$$(r_i,c_i)=(r_j,c_j)  $$
 
+$$
+(r_i,c_i)=(r_j,c_j)  
+$$
 then more than one value would be assigned to the same output cell. The tool only keep the first occurrence  value.
 
 
@@ -6126,31 +6253,37 @@ and the right matrix be: $R$
 
 Let the selected merge keys be:
   
-$$k_L $$ 
 
-
+$$
+k_L 
+$$
 for the left matrix and:
 
 
-$$k_R  $$
 
+$$
+k_R  
+$$
 for the right matrix.
 
 Records are matched when:
 
   
-$$k_L = k_R$$  
 
+$$
+k_L = k_R
+$$
 The output depends on the selected merge type.
 
 ##### Inner merge
 
 An inner merge retains only identifiers found in both matrices:
 
-$$K_{\mathrm{inner}} = 
 
-K_L \cap K_R  $$
-
+$$
+K_{\mathrm{inner}} = 
+K_L \cap K_R  
+$$
 where ($K_L$) and ($K_R$) are the sets of identifiers in the left and right matrices.
 
 The resulting table contains only matched records.
@@ -6186,10 +6319,11 @@ Because GeneA and GeneD are not shared, they are removed. The operation therefor
 
 An outer merge retains every identifier present in either matrix:
 
-$$K_{\mathrm{outer}} = 
 
-K_L \cup K_R  $$
-
+$$
+K_{\mathrm{outer}} = 
+K_L \cup K_R  
+$$
 Records without a matching identifier in the other matrix contain missing values in the corresponding columns.
 
 Outer merge result:
@@ -6207,10 +6341,11 @@ This strategy is useful when the goal is to preserve the complete union of both 
 
 A left merge retains every record from the left matrix:
 
-$$K_{\mathrm{left}} = 
 
-K_L  $$
-
+$$
+K_{\mathrm{left}} = 
+K_L  
+$$
 Matching columns from the right matrix are added where available. Identifiers found only in the right matrix are discarded.
 
 Left merge result:
@@ -6227,10 +6362,11 @@ This strategy is suitable when the left matrix is the primary analysis table and
 
 A right merge retains every record from the right matrix:
 
-$$K_{\mathrm{right}} = 
 
-K_R  $$
-
+$$
+K_{\mathrm{right}} = 
+K_R  
+$$
 Matching columns from the left matrix are added where available. Identifiers found only in the left matrix are discarded.
 
 Right merge result:
@@ -6248,8 +6384,10 @@ This strategy is appropriate when the right matrix defines the primary set of bi
 Horizontal stacking appends columns from the right matrix to the left matrix according to row position:
 
 
-$$H_i = [L_i ; R_i]  $$
 
+$$
+H_i = [L_i ; R_i]  
+$$
 where ($L_i$) and ($R_i$) are the ($i$)-th rows of the two matrices.
 
 Unlike relational merges, `hstack` does not necessarily compare identifier values. The first row of the left matrix is combined with the first row of the right matrix, the second row with the second row, and so forth.
@@ -6601,30 +6739,35 @@ Suppose the wide matrix contains:
 Let the identifier for row (i) be:
 
 
-$$r_i  $$
 
-
+$$
+r_i  
+$$
 and let the measurement columns be:
 
 
-$$c_1,c_2,\ldots,c_m  $$
 
-
+$$
+c_1,c_2,\ldots,c_m  
+$$
 with corresponding values:
 
 
-$$x_{i1},x_{i2},\ldots,x_{im}  $$
 
-
+$$
+x_{i1},x_{i2},\ldots,x_{im}  
+$$
 The workflow converts each original row into ($m$) long-format records:
 
 
-$$(r_i,c_j,x_{ij}), \quad j=1,2,\ldots,m  $$
 
-
+$$
+(r_i,c_j,x_{ij}), \quad j=1,2,\ldots,m  
+$$
 The original measurement-column name ($c_j$) is stored in the new variable column, and the corresponding cell value ($x_{ij}$) is stored in the value column.
 
 For example:
+
 
 
 $$
@@ -6633,10 +6776,9 @@ $$
 \hline  
 G1 & 2 & 5 & 7  
 \end{array} 
-$$ 
-
-
+$$
 is transformed into:
+
 
 
 $$
@@ -6648,14 +6790,13 @@ G1 & S2 & 5\
 G1 & S3 & 7  
 \end{array} 
 $$
-
-
 If the input contains (n) rows and (m) measurement columns, the output generally contains:
 
 
-$$n \times m  $$
 
-
+$$
+n \times m  
+$$
 rows, excluding measurement cells that are intentionally omitted by the implementation.
 
 The tool preserves the supplied values. Missing values remain missing unless a separate missing-value operation is applied.
@@ -6886,17 +7027,21 @@ Wide-to-long and long-to-wide transformations reorganize the same conceptual dat
 Wide to long:
 
 
-$$\text{matrix}  
-\rightarrow  
-\text{identifier}+\text{variable}+\text{value}  $$
 
+$$
+\text{matrix}  
+\rightarrow  
+\text{identifier}+\text{variable}+\text{value}  
+$$
 Long to wide:
 
 
-$$\text{identifier}+\text{variable}+\text{value}  
-\rightarrow  
-\text{matrix}  $$
 
+$$
+\text{identifier}+\text{variable}+\text{value}  
+\rightarrow  
+\text{matrix}  
+$$
 The transformations are reversible when:
 
 - all identifiers are retained;
@@ -6984,7 +7129,9 @@ After exploding the `Genes` column using `/` as the separator, the output become
 
 The original one-to-many relationship is therefore transformed into multiple one-to-one records:
 
-$$\text{Pathway}  
+
+$$
+\text{Pathway}  
 \rightarrow  
 \text{GeneA}  
 $$
@@ -6992,14 +7139,12 @@ $$
 \text{Pathway}  
 \rightarrow  
 \text{GeneB}  
-
 $$
 $$
-
 \text{Pathway}  
 \rightarrow  
-\text{GeneC}  $$
-
+\text{GeneC}  
+$$
 This representation is particularly useful for constructing biological networks. The unchanged column can serve as a source node, and each exploded element can serve as a target node. The resulting table can be used directly or after minor formatting as an edge list for gene–pathway, protein–function, compound–target, taxon–sample, disease–gene, or other biological networks.
 
 Exploding a multi-value column is also useful for data-property analysis. Once combined values are separated into individual records, users can count element occurrence, calculate frequencies, merge annotations, compare groups, construct contingency tables, perform enrichment summaries, or examine how individual attributes are distributed across biological entities.
@@ -7024,8 +7169,10 @@ The workflow performs a deterministic split-and-expand operation.
 
 Suppose an input row contains:
 
-$$(x_i, a_{i1}/a_{i2}/\cdots/a_{ik})  $$
 
+$$
+(x_i, a_{i1}/a_{i2}/\cdots/a_{ik})  
+$$
 where:
 
 - ($x_i$) represents the values in columns that remain unchanged;
@@ -7034,34 +7181,45 @@ where:
 
 The row is transformed into:
 
-$$(x_i,a_{i1}) $$
-$$(x_i,a_{i2})  $$
+
+$$
+(x_i,a_{i1}) 
+$$
+$$
+(x_i,a_{i2})  
+$$
 $$
 \vdots  
-$$$$
+$$
+$$
 (x_i,a_{ik})  
 $$
-
 Thus, one input row produces (k) output rows.
 
 More generally, if the value in the selected column is:
 
 
-$$s_i=a_{i1}\delta a_{i2}\delta\cdots\delta a_{ik}  $$
 
+$$
+s_i=a_{i1}\delta a_{i2}\delta\cdots\delta a_{ik}  
+$$
 where (\delta) is the selected separator, then the workflow applies:
 
 
-$$\operatorname{split}(s_i,\delta) = 
 
-{a_{i1},a_{i2},\ldots,a_{ik}}  $$
-
+$$
+\operatorname{split}(s_i,\delta) = 
+{a_{i1},a_{i2},\ldots,a_{ik}}  
+$$
 and creates one row for each resulting element.
 
 All values from the non-exploded columns are copied to every derived row.
 
 If the input table contains (n) rows and row (i) contains ($k_i$) separated elements, the output contains approximately:
-$$\sum_{i=1}^{n} k_i $$ 
+
+$$
+\sum_{i=1}^{n} k_i 
+$$
 rows, excluding empty or invalid elements according to the implementation.
 
 The workflow does not perform:
@@ -7419,8 +7577,10 @@ WGCNA converts pairwise feature correlations into a weighted network using soft-
 
 Let:
   
-$$X \in \mathbb{R}^{n \times p}  $$
 
+$$
+X \in \mathbb{R}^{n \times p}  
+$$
 represent the processed data matrix, where:
 
 - ($n$) is the number of samples;
@@ -7431,7 +7591,10 @@ represent the processed data matrix, where:
 
 For each feature pair (i) and (j), the workflow calculates a correlation:
  
-$$s_{ij}=\operatorname{cor}(x_i,x_j)$$  
+
+$$
+s_{ij}=\operatorname{cor}(x_i,x_j)
+$$
 The correlation may be calculated using Pearson correlation or biweight midcorrelation.
 
 Pearson correlation measures linear association and can be sensitive to extreme observations.
@@ -7443,15 +7606,20 @@ Biweight midcorrelation, commonly abbreviated as `bicor`, is a robust correlatio
 The correlation similarity is transformed into a weighted adjacency value using a soft-thresholding power ($\beta$).
 
 For an unsigned network: 
-$$a_{ij}=|s_{ij}|^\beta$$ 
+
+$$
+a_{ij}=|s_{ij}|^\beta
+$$
 Strong positive and strong negative correlations both produce high adjacency values.
 
 For a signed network, a common transformation is:  
-$$a_{ij} = 
 
+$$
+a_{ij} = 
 \left(  
 \frac{1+s_{ij}}{2}  
-\right)^\beta $$
+\right)^\beta 
+$$
 Positive correlations receive high weights, whereas negative correlations receive low weights.
 
 Soft thresholding preserves continuous edge weights rather than converting correlations into binary connected or disconnected states. Increasing ($\beta$) strengthens the contrast between weak and strong correlations.
@@ -7470,24 +7638,30 @@ WGCNA commonly transforms adjacency into a topological overlap measure (TOM). TO
 
 A simplified topological overlap between features (i) and (j) is:
 
-$$\operatorname{TOM}_{ij} = 
 
+$$
+\operatorname{TOM}_{ij} = 
 \frac{  
 \sum_{u}a_{iu}a_{uj}+a_{ij}  
 }{  
 \min(k_i,k_j)+1-a_{ij}  
-}  $$
+}  
+$$
 where:  
-$$k_i=\sum_u a_{iu}  $$
+
+$$
+k_i=\sum_u a_{iu}  
+$$
 is the weighted connectivity of feature (i).
 
 Features may therefore be considered similar not only when they are directly correlated but also when they connect to similar sets of other features.
 
 A TOM-based dissimilarity is commonly defined as:
-$$d_{ij}^{\mathrm{TOM}} = 
 
-1-\operatorname{TOM}_{ij}  $$
-
+$$
+d_{ij}^{\mathrm{TOM}} = 
+1-\operatorname{TOM}_{ij}  
+$$
 ##### Module detection
 
 Hierarchical clustering is performed using TOM-based dissimilarity. Modules are then identified by dynamic tree cutting.
@@ -7500,11 +7674,11 @@ The **grey** module should generally be treated as an unassigned-feature collect
 
 For module (q), the module eigengene is the first principal component of the standardized feature profiles:
 
-$$ME_q = 
 
+$$
+ME_q = 
 \operatorname{PC1}(X_q)  
 $$
-
 where ($X_q$) is the expression or abundance matrix containing features assigned to module (q).
 
 The module eigengene provides a single representative profile for the overall behavior of the module across samples.
@@ -7515,11 +7689,11 @@ Modules with highly similar eigengenes may be merged.
 
 If the eigengene dissimilarity is defined as:
 
-$$d(ME_q,ME_r) = 
 
+$$
+d(ME_q,ME_r) = 
 1-\operatorname{cor}(ME_q,ME_r)  
 $$
-
 then modules are merged when their eigengene dissimilarity is below the selected merge-cut height.
 
 A lower merge-cut height requires modules to be more similar before merging. A higher value merges more modules and produces fewer, broader modules.
@@ -7528,21 +7702,22 @@ A lower merge-cut height requires modules to be more similar before merging. A h
 
 Module membership, also called eigengene-based connectivity or (kME), measures the correlation between a feature and its module eigengene:
 
-$$MM_{iq} = 
 
-\operatorname{cor}(x_i,ME_q)  $$
-
+$$
+MM_{iq} = 
+\operatorname{cor}(x_i,ME_q)  
+$$
 Features with high absolute module membership closely follow the module’s representative profile and may be considered intramodular hubs.
 
 ##### Gene or feature significance
 
 For a sample trait (T), feature significance may be defined as:
 
-$$GS_i = 
 
+$$
+GS_i = 
 \operatorname{cor}(x_i,T)  
 $$
-
 A feature may be prioritized when it has both:
 
 - high module membership in a trait-associated module;
@@ -7552,10 +7727,11 @@ A feature may be prioritized when it has both:
 
 For each module eigengene and trait:
 
-$$r_{q,t} = 
 
-\operatorname{cor}(ME_q,T_t)  $$
-
+$$
+r_{q,t} = 
+\operatorname{cor}(ME_q,T_t)  
+$$
 The tool may calculate corresponding *P values* and display the module–trait relationships in a heatmap.
 
 For categorical traits, the trait is commonly converted to one or more binary indicator variables. The encoding and reference levels should be reported.
@@ -8159,13 +8335,17 @@ The final objective is not simply to produce a list of statistically significant
 
 Differential features are commonly selected using both:
 
-$$|\log_2 FC| \geq \text{threshold}$$  
 
+$$
+|\log_2 FC| \geq \text{threshold}
+$$
 and:
 
 
-$$FDR \leq \text{threshold} $$
 
+$$
+FDR \leq \text{threshold} 
+$$
 where the default thresholds in the workflow are an absolute log2 fold change of 1 and a Benjamini–Hochberg adjusted P value of 0.05.
 
 The workflow remains an association analysis. A differential gene, protein, metabolite, or other feature is statistically associated with the specified experimental comparison but is not automatically a causal regulator or biological mechanism.
@@ -8176,12 +8356,13 @@ The central statistical framework is the feature-wise linear model implemented i
 
 For feature (g), the measurements across (n) samples can be represented as:
 
-$$\mathbf{y}_g = 
 
+$$
+\mathbf{y}_g = 
 X\boldsymbol{\beta}_g  
 +  
-\boldsymbol{\varepsilon}_g  $$
-
+\boldsymbol{\varepsilon}_g  
+$$
 where:
 
 - ($\mathbf{y}_g$) is the expression or abundance vector for feature (g);
@@ -8191,27 +8372,33 @@ where:
 
 The design matrix may contain multiple experimental groups:
   
-$$X=  
-[\text{Group}_1,\text{Group}_2,\ldots,\text{Batch},\text{SV}_1,\ldots]  $$
 
+$$
+X=  
+[\text{Group}_1,\text{Group}_2,\ldots,\text{Batch},\text{SV}_1,\ldots]  
+$$
 The biological comparison is represented by a contrast vector:
   
-$$\mathbf{c}  $$
 
+$$
+\mathbf{c}  
+$$
 and the estimated differential effect is:
 
-$$\hat{\theta}_g = 
 
-\mathbf{c}^{T}\hat{\boldsymbol{\beta}}_g  $$
-
+$$
+\hat{\theta}_g = 
+\mathbf{c}^{T}\hat{\boldsymbol{\beta}}_g  
+$$
 For a simple comparison of treatment against control:
 
 
-$$\log_2 FC_g = 
 
+$$
+\log_2 FC_g = 
 \log_2 \frac{\hat{\mu}_{g,\mathrm{Treatment}}}
-{\hat{\mu}_{g,\mathrm{Control}}}  $$
-
+{\hat{\mu}_{g,\mathrm{Control}}}  
+$$
 when measurements are represented on an appropriate log2 scale.
 
 A positive log2 fold change indicates higher abundance in the first group of the contrast, whereas a negative value indicates higher abundance in the second group.
@@ -8225,15 +8412,15 @@ Ordinary feature-wise statistical tests estimate a separate residual variance fo
 Limma borrows information across all analyzed features and shrinks individual variance estimates toward a common or trend-dependent prior:
 
 
-$$s_{g,\mathrm{post}}^2 = 
 
+$$
+s_{g,\mathrm{post}}^2 = 
 \frac{  
 d_0s_0^2+d_gs_g^2  
 }{  
 d_0+d_g  
 }  
 $$
-
 where:
 
 - ($s_g^2$) is the feature-specific residual variance;
@@ -8258,11 +8445,13 @@ The count data can then be analyzed with `voom`.
 
 Voom estimates the mean–variance relationship of log-count expression values and assigns an observation-level precision weight:
 
-$$w_{gi}  = 
+
+$$
+w_{gi}  = 
 \approx  
 \frac{1}  
-{\operatorname{Var}(y_{gi})}  $$
-
+{\operatorname{Var}(y_{gi})}  
+$$
 Features or observations with lower statistical precision receive smaller weights.
 
 The weighted expression matrix is then analyzed by:
@@ -8280,11 +8469,11 @@ If RNA-seq count-derived expression values have already been directly corrected 
 With limma-trend, empirical Bayes variance shrinkage is allowed to depend on average expression:
 
 
-$$s_{0,g}^{2} = 
 
-f(\bar{y}_g)  $$
-
-
+$$
+s_{0,g}^{2} = 
+f(\bar{y}_g)  
+$$
 This models the dependence of variance on expression intensity while retaining the limma linear-model framework.
 
 ##### Continuous expression-like data
@@ -8293,8 +8482,10 @@ For microarray, TPM-like (not recommended), protein-abundance, and other continu
 
 For continuous data whose scale appears inconsistent with log-transformed expression, the workflow automatically evaluates the measurement distribution and may apply:
 
-$$x'=\log_2(x+1)  $$
 
+$$
+x'=\log_2(x+1)  
+$$
 before downstream analysis.
 
 ##### Multiple-testing correction
@@ -8305,28 +8496,36 @@ The adjusted value controls the expected false-discovery proportion among declar
 
 Differential features are selected using:
   
-$$\operatorname{Padj}<\alpha  $$
 
+$$
+\operatorname{Padj}<\alpha  
+$$
 together with an effect-size threshold:
 
   
-$$\log_2FC \geq L  $$
 
+$$
+\log_2FC \geq L  
+$$
 for features higher in the first group, or:
   
-$$\log_2FC \leq -L  $$
 
+$$
+\log_2FC \leq -L  
+$$
 for features higher in the second group.
 
 Default values are:
 
-$$\alpha=0.05  $$
 
-
+$$
+\alpha=0.05  
+$$
 and:  
-$$L=1  $$
 
-
+$$
+L=1  
+$$
 #### Supported input types and analysis strategy
 
 ##### RNA-seq raw read counts
@@ -8596,8 +8795,10 @@ For continuous input types:
 For continuous measurements, the workflow examines expression-value quantiles and dynamic range.
 
 When the values appear to be on an untransformed abundance scale, it applies:  
-$$x'=\log_2(x+1)  $$
 
+$$
+x'=\log_2(x+1)  
+$$
 This automatic transformation is intended to make strongly right-skewed measurements more compatible with linear modeling.
 
 Users should nevertheless provide correctly preprocessed data whenever the measurement scale is known.
@@ -8721,12 +8922,16 @@ Otherwise, all pairwise combinations of experimental groups are generated automa
 
 For groups:
 
-$$G_1,G_2,\ldots,G_k$$  
 
+$$
+G_1,G_2,\ldots,G_k
+$$
 the workflow can generate up to:
   
-$$\frac{k(k-1)}{2} $$ 
 
+$$
+\frac{k(k-1)}{2} 
+$$
 pairwise contrasts.
 
 ##### 17. Construct the limma design matrix
@@ -8735,8 +8940,10 @@ The biological grouping variable is encoded in the linear-model design.
 
 When a known batch can be estimated independently, the design can include:
   
-$$\text{Group}+\text{Batch}  $$
 
+$$
+\text{Group}+\text{Batch}  
+$$
 Surrogate variables are appended to the model when available.
 
 The resulting model therefore separates the desired group effect from selected technical covariates.
@@ -8748,9 +8955,10 @@ The requested pairwise comparisons are transformed into limma contrast vectors u
 For:
 
   
-$$A-B  $$
 
-
+$$
+A-B  
+$$
 the effect estimate represents group A relative to group B.
 
 More complex contrasts can also be expressed when the comparison strings are compatible with the limma design.
@@ -8790,23 +8998,29 @@ This allows statistical results to be inspected together with the underlying mea
 
 A feature is classified as significantly increased in the first group when:
 
-$$padj<FDR_{\mathrm{cutoff}}  $$
 
+$$
+padj<FDR_{\mathrm{cutoff}}  
+$$
 and:
   
-$$\log_2FC\geq FC_{\mathrm{cutoff}} $$ 
 
+$$
+\log_2FC\geq FC_{\mathrm{cutoff}} 
+$$
 A feature is classified as significantly decreased when:
 
   
-$$padj<FDR_{\mathrm{cutoff}}  $$
 
-
+$$
+padj<FDR_{\mathrm{cutoff}}  
+$$
 and:
   
-$$\log_2FC\leq -FC_{\mathrm{cutoff}} $$ 
 
-
+$$
+\log_2FC\leq -FC_{\mathrm{cutoff}} 
+$$
 The workflow exports separate increased and decreased feature lists.
 
 ##### 23. Generate scaled differential-feature matrices
@@ -8819,13 +9033,16 @@ These scaled matrices are suitable for downstream heatmap visualization and insp
 
 For each comparison, the workflow plots:
   
-$$x=\log_2FC  $$
 
-
+$$
+x=\log_2FC  
+$$
 and:
   
-$$y=-\log_{10}(FDR)  $$
 
+$$
+y=-\log_{10}(FDR)  
+$$
 Features are classified according to the selected FDR and fold-change thresholds.
 
 Horizontal and vertical threshold lines indicate the differential-feature selection criteria.
@@ -8857,14 +9074,16 @@ The preferred principle is to **model batch rather than erase it whenever group 
 
 If a full-rank design can be constructed:
 
-$$Y  
+
+$$
+Y  
 \sim  
 \text{Biological group}  
 +  
 \text{Batch}  
 +  
-\text{Covariates}  $$
-
+\text{Covariates}  
+$$
 the biological contrast can be estimated while adjusting statistically for batch.
 
 The workflow additionally supports direct expression-matrix correction when required.
@@ -8921,8 +9140,10 @@ Using both thresholds helps prioritize features that are statistically supported
 
 For:
 
-$$A-B  $$
 
+$$
+A-B  
+$$
 positive log2 fold change means higher abundance in A.
 
 Negative log2 fold change means higher abundance in B.
@@ -9038,16 +9259,23 @@ Reverse-complement conversion is commonly used when a nucleotide sequence is loc
 
 For DNA sequences, the complementary relationships are:
 
-$$A \leftrightarrow T  $$
 
-$$C \leftrightarrow G  $$
-
+$$
+A \leftrightarrow T  
+$$
+$$
+C \leftrightarrow G  
+$$
 For RNA sequences:
 
 
-$$A \leftrightarrow U  $$
-$$C \leftrightarrow G$$ 
 
+$$
+A \leftrightarrow U  
+$$
+$$
+C \leftrightarrow G
+$$
 For example, the DNA sequence:
 
 ```text
@@ -9088,35 +9316,46 @@ The workflow performs a deterministic character-level sequence transformation.
 
 For a nucleotide sequence:
 
-$$S=s_1s_2\cdots s_n $$
+
+$$
+S=s_1s_2\cdots s_n 
+$$
 the reverse sequence is:
 
-$$S_{\mathrm{rev}} = 
 
-s_ns_{n-1}\cdots s_1 $$
-
+$$
+S_{\mathrm{rev}} = 
+s_ns_{n-1}\cdots s_1 
+$$
 The complementary sequence is:
 
-$$S_{\mathrm{comp}} = 
 
-c(s_1)c(s_2)\cdots c(s_n)  $$
-
+$$
+S_{\mathrm{comp}} = 
+c(s_1)c(s_2)\cdots c(s_n)  
+$$
 where ($c(s)$) is the nucleotide-complement function.
 
 For DNA:
 
-$$c(A)=T,\quad c(T)=A,\quad c(C)=G,\quad c(G)=C$$  
 
+$$
+c(A)=T,\quad c(T)=A,\quad c(C)=G,\quad c(G)=C
+$$
 For RNA:
 
 
-$$c(A)=U,\quad c(U)=A,\quad c(C)=G,\quad c(G)=C $$ 
+
+$$
+c(A)=U,\quad c(U)=A,\quad c(C)=G,\quad c(G)=C 
+$$
 The reverse-complement sequence is:
 
-$$S_{\mathrm{revcomp}} = 
 
-c(s_n)c(s_{n-1})\cdots c(s_1)  $$
-
+$$
+S_{\mathrm{revcomp}} = 
+c(s_n)c(s_{n-1})\cdots c(s_1)  
+$$
 The operation changes sequence orientation or nucleotide representation only. It does not alter sequence length.
 
 Ambiguous nucleotide symbols, when supported by the implementation, should be complemented according to the corresponding IUPAC nucleotide rules.
@@ -9316,45 +9555,57 @@ The workflow applies regular-expression pattern matching independently to each F
 
 Let the input sequence be:
 
-$$S=s_1s_2\cdots s_n$$  
 
+$$
+S=s_1s_2\cdots s_n
+$$
 and let the user-defined regular expression be:
 
 
-$$R  $$
 
+$$
+R  
+$$
 The workflow searches for sequence intervals:
 
 
-$$S[i:j]  $$
 
-
+$$
+S[i:j]  
+$$
 that satisfy:
 
 
-$$S[i:j] \sim R  $$
 
-
+$$
+S[i:j] \sim R  
+$$
 where ($\sim$) indicates that the sequence segment matches the regular-expression pattern.
 
 For a matched interval beginning at position (i) and ending at position (j), the workflow may additionally extract upstream and downstream sequence context.
 
 If the requested upstream length is (u), the upstream sequence is conceptually:
 
-$$S[\max(1,i-u):i-1]  $$
 
+$$
+S[\max(1,i-u):i-1]  
+$$
 If the requested downstream length is (d), the downstream sequence is:
 
-$$S[j+1:\min(n,j+d)]  $$
 
+$$
+S[j+1:\min(n,j+d)]  
+$$
 The complete extracted region may therefore be represented as:
 
-$$\text{upstream}  
+
+$$
+\text{upstream}  
 +  
 \text{matched motif}  
 +  
-\text{downstream}  $$
-
+\text{downstream}  
+$$
 When a motif occurs near the beginning or end of a sequence, fewer than the requested number of upstream or downstream residues may be available. The workflow should retain only the sequence that exists within the FASTA record rather than extending beyond sequence boundaries.
 
 The procedure performs pattern matching only and does not estimate statistical significance.
@@ -9691,9 +9942,11 @@ The workflow performs deterministic identifier-based record filtering.
 
 Let the input FASTA file contain records:
 
-$$F=  
-{(h_1,s_1),(h_2,s_2),\ldots,(h_n,s_n)}  $$
 
+$$
+F=  
+{(h_1,s_1),(h_2,s_2),\ldots,(h_n,s_n)}  
+$$
 where:
 
 - ($h_i$) is the FASTA header or sequence identifier;
@@ -9702,47 +9955,54 @@ where:
 Let the user provide a set of target identifiers:
 
 
-$$Q=  
-{q_1,q_2,\ldots,q_m}  $$
 
+$$
+Q=  
+{q_1,q_2,\ldots,q_m}  
+$$
 or a regular-expression pattern:
 
 
-$$R  $$
 
+$$
+R  
+$$
 ##### Exact matching
 
 For exact matching, record (i) is considered matched when:
 
 
-$$h_i=q_j  $$
 
-
+$$
+h_i=q_j  
+$$
 for at least one target identifier ($q_j$).
 
 The matched output is therefore:
 
 
-$$F_{\mathrm{match}} = 
 
-{(h_i,s_i):h_i\in Q}  $$
-
-
+$$
+F_{\mathrm{match}} = 
+{(h_i,s_i):h_i\in Q}  
+$$
 The unmatched output is:
 
 
-$$F_{\mathrm{unmatch}} = 
 
-F\setminus F_{\mathrm{match}}  $$
-
+$$
+F_{\mathrm{unmatch}} = 
+F\setminus F_{\mathrm{match}}  
+$$
 ##### Regular-expression matching
 
 For regular-expression matching, record (i) is selected when its identifier satisfies:
 
 
-$$h_i \sim R  $$
 
-
+$$
+h_i \sim R  
+$$
 where ($\sim$) indicates a successful regular-expression match.
 
 For example:
@@ -10162,45 +10422,45 @@ Translation is a deterministic codon-to-amino-acid mapping.
 
 Let the nucleotide sequence be:
 
-$$  
+
+$$
 S=s_1s_2s_3\cdots s_n  
 $$
-
 A reading frame determines where codon partitioning begins.
 
 For the first forward reading frame, codons are:
 
-$$  
+
+$$
 (s_1s_2s_3),  
 (s_4s_5s_6),  
 (s_7s_8s_9),  
 \ldots  
 $$
-
 For the second frame:
 
-$$  
+
+$$
 (s_2s_3s_4),  
 (s_5s_6s_7),  
 (s_8s_9s_{10}),  
 \ldots  
 $$
-
 For the third frame:
 
-$$  
+
+$$
 (s_3s_4s_5),  
 (s_6s_7s_8),  
 (s_9s_{10}s_{11}),  
 \ldots  
 $$
-
 Each codon $c_i$ is translated according to a genetic-code function:
 
-$$  
+
+$$
 a_i = G(c_i)  
 $$
-
 where:
 
 - $c_i$ is one nucleotide triplet;
@@ -10209,16 +10469,16 @@ where:
 
 The translated protein is:
 
-$$  
+
+$$
 P=a_1a_2a_3\cdots a_m  
 $$
-
 where approximately:
 
-$$  
+
+$$
 m=\left\lfloor \frac{n-f}{3} \right\rfloor  
 $$
-
 and $f$ represents the reading-frame offset.
 
 For sequences on the reverse strand, the workflow first obtains the reverse-complement sequence and then performs translation in the selected reverse reading frame.
@@ -10479,10 +10739,10 @@ The strand parameter allows this orientation to be handled directly.
 
 When the coding strand and frame are unknown, all six possible frames can be considered:
 
-$$  
+
+$$
 +1,+2,+3,-1,-2,-3  
 $$
-
 Six-frame translation can be useful for:
 
 - searching genomic sequence against protein databases;
@@ -10651,23 +10911,20 @@ For each biological feature $f$, LEfSe first evaluates whether its distribution 
 
 Suppose there are $K$ groups:
 
-$$  
+
+$$
 G_1,G_2,\ldots,G_K  
 $$
-
 The null hypothesis is:
 
-$$  
+
+$$
 H_0:  
 F_{G_1}
-
 = F_{G_2}
-
 = \cdots
-
 = F_{G_K}  
 $$
-
 where $F_{G_k}$ represents the distribution of the feature in group $k$.
 
 The Kruskal–Wallis test is rank based and does not require the measurements to follow a normal distribution.
@@ -10704,10 +10961,10 @@ LDA identifies combinations of features that separate predefined classes and pro
 
 Conceptually, LDA searches for a projection:
 
-$$  
+
+$$
 z=\mathbf{w}^{T}\mathbf{x}  
 $$
-
 that maximizes separation among group means relative to within-group variation.
 
 The resulting LEfSe LDA score is commonly reported on a logarithmic scale and is used to rank candidate biomarkers.
@@ -10718,10 +10975,10 @@ The LDA threshold is therefore an **effect-size filter**, not a *P-value* thresh
 
 For example:
 
-$$  
+
+$$
 LDA \geq 2  
 $$
-
 retains features whose discriminative effect reaches the selected minimum.
 
 #### Why LEfSe is useful for multi-group analysis
@@ -10732,10 +10989,10 @@ LEfSe can instead analyze several classes simultaneously.
 
 For example, with four groups:
 
-$$  
+
+$$
 A,\ B,\ C,\ D  
 $$
-
 LEfSe can identify features preferentially associated with each class without requiring users to manually combine six independent pairwise comparisons.
 
 This is useful for:
@@ -10824,14 +11081,13 @@ The main outputs include:
     Default: 1,000,000.
 
 Conceptually, for feature $i$ in sample $j$:
- $$  
+ 
+$$
 x'_{ij} = 
-
 \frac{x_{ij}}  
 {\sum_i x_{ij}}  
 \times N  
 $$
-
 where $N$ is the selected normalization abundance.
 
 This places samples on a comparable total-abundance scale.
@@ -10994,7 +11250,8 @@ For taxonomic microbiome data, LEfSe can display differential taxa on a hierarch
 
 The hierarchy may represent:
 
-$$  
+
+$$
 \text{Phylum}  
 \rightarrow  
 \text{Class}  
@@ -11007,7 +11264,6 @@ $$
 \rightarrow  
 \text{Species}  
 $$
-
 Nodes or branches associated with different biological groups are assigned corresponding colors.
 
 This visualization can reveal whether differential signals cluster within particular taxonomic lineages.
@@ -11222,14 +11478,14 @@ FAPROTAX therefore converts a taxonomic abundance matrix into a putative functio
 
 Conceptually:
 
-$$  
+
+$$
 \text{Taxonomic abundance}  
 \rightarrow  
 \text{Taxon-to-function mapping}  
 \rightarrow  
 \text{Functional-group abundance}  
 $$
-
 The workflow can be used to compare potential ecological functions among:
 
 - environments;
@@ -11260,40 +11516,38 @@ FAPROTAX applies a curated rule-based mapping between prokaryotic taxonomy and k
 
 Let the microbial community contain taxa:
 
-$$  
+
+$$
 T_1,T_2,\ldots,T_m  
 $$
-
 and let the FAPROTAX database define functional groups:
 
-$$  
+
+$$
 F_1,F_2,\ldots,F_k  
 $$
-
 A mapping matrix can be represented conceptually as:
 
- $$  
+ 
+$$
 M_{ij} = 
-
 \begin{cases}  
 1, & \text{if taxon } T_i \text{ is associated with function } F_j \\  
 0, & \text{otherwise}  
 \end{cases}  
 $$
-
 If the abundance of taxon $T_i$ in sample $s$ is:
 
-$$  
+
+$$
 A_{is}  
 $$
-
 then the abundance assigned to function $F_j$ can be calculated by aggregating the abundances of taxa mapped to that function:
- $$  
+ 
+$$
 P_{js} = 
-
 \sum_{i=1}^{m} A_{is}M_{ij}  
 $$
-
 where:
 
 - $A_{is}$ is the abundance of taxon $i$ in sample $s$;
@@ -11500,38 +11754,38 @@ FAPROTAX differs fundamentally from gene-content-based functional prediction.
 
 Uses:
 
-$$  
+
+$$
 \text{Taxonomy}  
 \rightarrow  
 \text{Known ecological function}  
 $$
-
 Its strength is ecological interpretation based on experimentally characterized microbial lineages.
 
 **Metagenomic functional annotation**
 
 Uses observed genes or proteins:
 
-$$  
+
+$$
 \text{Sequence}  
 \rightarrow  
 \text{Gene}  
 \rightarrow  
 \text{Function or pathway}  
 $$
-
 This provides more direct evidence of genetic functional potential.
 
 **Metatranscriptomics**
 
 Uses expressed RNA:
 
-$$  
+
+$$
 \text{Transcripts}  
 \rightarrow  
 \text{Expressed functions}  
 $$
-
 This provides information about potential functional activity at the transcriptional level.
 
 **Metaproteomics**
@@ -11560,12 +11814,12 @@ Functional traits can vary substantially among strains within the same species o
 
 Therefore:
 
-$$  
+
+$$
 \text{taxonomic identity}  
 \neq  
 \text{confirmed functional activity}  
 $$
-
 The abundance of a predicted functional group also does not equal metabolic flux.
 
 For example, a high predicted abundance of denitrifying organisms does not demonstrate a high denitrification rate.
@@ -11658,7 +11912,8 @@ For marker-gene data, BugBase links microbial community members to reference gen
 
 Conceptually:
 
-$$  
+
+$$
 \text{Microbial abundance}  
 \rightarrow  
 \text{Reference organism/trait information}  
@@ -11667,7 +11922,6 @@ $$
 \rightarrow  
 \text{Community phenotype abundance}  
 $$
-
 The output is a sample-by-phenotype profile describing the predicted fraction of the microbial community associated with each trait.
 
 BugBase can then compare predicted phenotype proportions among predefined groups or evaluate associations with continuous variables.
@@ -11689,49 +11943,48 @@ BugBase predicts microbiome phenotypes by combining microbial abundance with ref
 
 Suppose sample $s$ contains microbial taxa or OTUs:
 
-$$  
+
+$$
 T_1,T_2,\ldots,T_m  
 $$
 with abundances:
 
-$$  
+
+$$
 A_{1s},A_{2s},\ldots,A_{ms}  
 $$
-
 For phenotype $P$, each microbial taxon has an estimated phenotype coverage or probability:
 
-$$  
+
+$$
 C_{iP}  
 $$
-
 representing the degree to which taxon $T_i$ is predicted to possess phenotype $P$.
 
 BugBase applies a phenotype-specific threshold to convert coverage information into a predicted phenotype assignment.
 
 Conceptually:
 
-$$  
-I_{iP}
 
+$$
+I_{iP}
 \begin{cases}  
 1, & C_{iP} \geq \tau_P \\  
 0, & C_{iP} < \tau_P  
 \end{cases}  
 $$
-
 where $\tau_P$ is the selected threshold for phenotype $P$.
 
 The predicted abundance of phenotype $P$ in sample $s$ can then be represented conceptually as:
- $$  
+ 
+$$
 B_{Ps} =
-
 \frac{  
 \sum_i A_{is}I_{iP}  
 }{  
 \sum_i A_{is}  
 }  
 $$
-
 where $B_{Ps}$ is the estimated proportion of the community predicted to possess the phenotype.
 
 A distinctive feature of BugBase is that phenotype thresholds can be selected using the observed dataset rather than requiring one universal threshold for every phenotype.
@@ -11756,12 +12009,12 @@ For compatible 16S rRNA OTU data, BugBase normalizes microbial abundance accordi
 
 Conceptually, if taxon $i$ has observed read abundance $R_i$ and estimated 16S copy number $c_i$, a copy-number-adjusted abundance is proportional to:
 
-$$  
+
+$$
 A_i  
 \propto  
 \frac{R_i}{c_i}  
 $$
-
 This attempts to reduce the bias caused by organisms containing different numbers of 16S rRNA gene copies.
 
 Shotgun metagenomic data are handled differently and do not require the same 16S copy-number normalization step.
@@ -11772,10 +12025,10 @@ For each phenotype, BugBase evaluates candidate trait-coverage thresholds.
 
 Conceptually:
 
-$$  
+
+$$
 \tau \in [0,1]  
 $$
-
 For every candidate threshold $\tau$, the proportion of each sample predicted to possess the phenotype is calculated.
 
 The tool then evaluates how much the resulting phenotype abundance varies among samples.
@@ -11826,12 +12079,12 @@ This phenotype may provide insight into community colonization or surface-associ
 
 However:
 
-$$  
+
+$$
 \text{biofilm-forming potential}  
 \neq  
 \text{observed biofilm formation}  
 $$
-
 Actual biofilm formation depends on gene regulation, environmental conditions, microbial interactions, and substrate availability.
 
 ##### Pathogenic potential
@@ -11849,12 +12102,12 @@ A microorganism predicted to have pathogenic potential may be:
 
 Therefore:
 
-$$  
+
+$$
 \text{predicted pathogenic potential}  
 \neq  
 \text{clinical pathogenicity}  
 $$
-
 The output should not be interpreted as direct evidence of infection or disease causality.
 
 ##### Mobile-element content
@@ -11979,13 +12232,12 @@ BugBase does not only report whether a phenotype differs among samples. It can a
 
 Conceptually, for phenotype $P$:
 
- $$
+ 
+$$
 \text{Phenotype abundance} = 
-
 \sum_i  
 \text{abundance of phenotype-positive taxon } i  
 $$
-
 A taxa-contribution plot decomposes the predicted phenotype abundance into its taxonomic contributors.
 
 For example, if one group contains a higher predicted proportion of anaerobic organisms, the contribution plot can help determine whether this difference is driven primarily by:
@@ -11997,12 +12249,12 @@ For example, if one group contains a higher predicted proportion of anaerobic or
 
 This makes BugBase particularly useful for connecting:
 
-$$  
+
+$$
 \text{taxonomic changes}  
 \rightarrow  
 \text{predicted phenotype changes}  
 $$
-
 rather than reporting phenotype differences without identifying their microbial sources.
 
 #### Complete analysis workflow
@@ -12070,12 +12322,12 @@ BugBase and FAPROTAX both infer biological properties from microbiome compositio
 
 Focuses primarily on high-level organismal phenotypes:
 
-$$  
+
+$$
 \text{Microbial composition}  
 \rightarrow  
 \text{Organism-level phenotype}  
 $$
-
 Typical outputs include:
 
 - Gram-positive proportion;
@@ -12089,12 +12341,12 @@ Typical outputs include:
 
 Focuses primarily on ecological and metabolic functional groups:
 
-$$  
+
+$$
 \text{Taxonomy}  
 \rightarrow  
 \text{Ecological/metabolic function}  
 $$
-
 Typical outputs include:
 
 - nitrification;
@@ -12114,24 +12366,24 @@ BugBase predictions differ from direct functional analysis of metagenomic genes.
 
 A direct metagenomic workflow may follow:
 
-$$  
+
+$$
 \text{Reads}  
 \rightarrow  
 \text{Genes}  
 \rightarrow  
 \text{KEGG/GO/pathways}  
 $$
-
 BugBase instead focuses on organism-level functional or phenotypic coverage:
 
-$$  
+
+$$
 \text{Microbial organisms}  
 \rightarrow  
 \text{Predicted traits}  
 \rightarrow  
 \text{Community phenotype}  
 $$
-
 This organism-centered approach can produce intuitive phenotypes that are difficult to interpret from individual gene counts alone.
 
 However, direct metagenomic sequencing provides stronger evidence for the actual genetic content of the sampled microbiome.
@@ -12154,12 +12406,12 @@ A predicted trait may differ from the actual phenotype of the organism present i
 
 Therefore:
 
-$$  
+
+$$
 \text{predicted phenotype}  
 \neq  
 \text{measured phenotype}  
 $$
-
 The limitation is particularly relevant to traits that can vary rapidly among strains, such as mobile genetic element content.
 
 ##### Pathogenic potential requires cautious interpretation
@@ -12240,21 +12492,22 @@ PICRUSt provides a computational bridge between amplicon sequencing and shotgun 
 
 Amplicon sequencing, such as 16S rRNA sequencing, primarily measures:
 
-$$  
+
+$$
 \text{Which microbial taxa are present?}  
 $$
-
 Shotgun metagenomic sequencing can additionally measure:
 
-$$  
+
+$$
 \text{Which genes and functional pathways are present?}  
 $$
-
 PICRUSt attempts to bridge these two levels by using the phylogenetic relationships between observed microorganisms and sequenced reference genomes to infer the gene-family content likely to be carried by each microbial taxon.
 
 Conceptually:
 
-$$  
+
+$$
 \text{16S amplicon OTU abundance}  
 \rightarrow  
 \text{phylogenetic genome-content prediction}  
@@ -12263,7 +12516,6 @@ $$
 \rightarrow  
 \text{predicted functional profile}  
 $$
-
 The resulting profile is often described as a **predicted metagenome** or **virtual metagenome**.
 
 The classical PICRUSt 1 workflow is designed around reference-based OTUs whose identifiers correspond to the Greengenes reference phylogeny. In the ImageGP implementation, a Greengenes 13.8-based closed-reference OTU abundance table can be used as the standard input. The Greengenes OTU identifiers provide the link between observed 16S rRNA community members and precomputed genome-content predictions.
@@ -12318,28 +12570,28 @@ For each reference microbial lineage, the copy number of a particular gene famil
 
 Suppose gene family $g$ has known copy numbers in sequenced reference organisms:
 
-$$  
+
+$$
 C_{1g},C_{2g},\ldots,C_{ng}  
 $$
-
 These known values are mapped onto a reference phylogenetic tree.
 
 PICRUSt uses phylogenetic ancestral-state reconstruction to estimate gene-family copy numbers for lineages lacking directly sequenced genomes.
 
 For OTU $i$, let:
 
-$$  
+
+$$
 \hat{C}_{ig}  
 $$
-
 represent the predicted copy number of gene family $g$ in the genome corresponding to that OTU.
 
 The same phylogenetic framework is also used to estimate the expected 16S rRNA gene copy number:
 
-$$  
+
+$$
 \hat{R}_i  
 $$
-
 for each OTU.
 
 #### 16S rRNA copy-number normalization
@@ -12354,13 +12606,12 @@ PICRUSt corrects this bias by normalizing OTU abundance according to the predict
 
 If $A_{is}$ is the observed abundance of OTU $i$ in sample $s$, the normalized abundance can be represented conceptually as:
 
+
 $$
 A'_{is} = 
-
 \frac{A_{is}}  
 {\hat{R}_i}  
 $$
-
 where $\hat{R}_i$ is the predicted 16S copy number.
 
 This step attempts to make the marker-gene abundance more representative of organism abundance.
@@ -12369,14 +12620,13 @@ This step attempts to make the marker-gene abundance more representative of orga
 
 For gene family $g$, the predicted contribution of OTU $i$ in sample $s$ is approximately:
 
-$$  
-G_{igs} = 
 
+$$
+G_{igs} = 
 A'_{is}  
 \times  
 \hat{C}_{ig}  
 $$
-
 where:
 
 - $A'_{is}$ is the copy-number-normalized abundance of OTU $i$;
@@ -12384,23 +12634,22 @@ where:
 
 The total predicted abundance of gene family $g$ in sample $s$ is then:
 
-$$  
-G_{gs} = 
 
+$$
+G_{gs} = 
 \sum_i  
 A'_{is}\hat{C}_{ig}  
 $$
-
 Thus:
 
-$$  
+
+$$
 \text{OTU abundance}  
 \times  
 \text{predicted genome content}  
 \rightarrow  
 \text{predicted metagenome}  
 $$
-
 The resulting table contains predicted gene-family abundances for each microbiome sample.
 
 #### From predicted genes to pathways
@@ -12409,14 +12658,14 @@ Predicted gene families can subsequently be grouped according to functional anno
 
 For example:
 
-$$  
+
+$$
 \text{OTUs}  
 \rightarrow  
 \text{KOs}  
 \rightarrow  
 \text{KEGG pathways}  
 $$
-
 This provides an indirect way to investigate which microbial metabolic functions may change together with microbial taxonomic composition.
 
 A predicted pathway difference should be interpreted as a difference in predicted genomic potential, not direct evidence that the pathway is transcriptionally or metabolically active.
@@ -12442,7 +12691,8 @@ The OTU identifiers should correspond to the Greengenes reference OTUs used by t
 
 A typical analysis therefore follows:
 
-$$  
+
+$$
 \text{16S reads}  
 \rightarrow  
 \text{Greengenes closed-reference OTUs}  
@@ -12451,7 +12701,6 @@ $$
 \rightarrow  
 \text{PICRUSt}  
 $$
-
 Accepted input format:
 
 - **TXT/TSV** — Tab-delimited Greengenes-based OTU abundance table.
@@ -12512,16 +12761,15 @@ For an OTU, NSTI measures the phylogenetic distance between that OTU and the nea
 
 For sample $s$, the weighted NSTI can be represented conceptually as:
 
-$$  
-NSTI_s = 
 
+$$
+NSTI_s = 
 \frac{  
 \sum_i A_{is}d_i  
 }{  
 \sum_i A_{is}  
 }  
 $$
-
 where:
 
 - $A_{is}$ is the abundance of OTU $i$ in sample $s$;
@@ -12529,24 +12777,24 @@ where:
 
 Therefore:
 
-$$  
+
+$$
 \text{lower NSTI}  
 \Rightarrow  
 \text{closer reference genomes}  
 \Rightarrow  
 \text{generally more reliable prediction}  
 $$
-
 whereas:
 
-$$  
+
+$$
 \text{higher NSTI}  
 \Rightarrow  
 \text{more phylogenetically distant references}  
 \Rightarrow  
 \text{greater prediction uncertainty}  
 $$
-
 NSTI is abundance weighted, so abundant organisms contribute more strongly to the sample-level score than rare organisms.
 
 The official PICRUSt documentation notes that prediction accuracy depends strongly on the availability of sequenced genomes related to the microorganisms present in the sample.
@@ -12559,22 +12807,22 @@ Classical PICRUSt relies on precomputed gene-content predictions associated with
 
 The OTU identifier therefore acts as the key linking:
 
-$$  
+
+$$
 \text{observed 16S OTU}  
 $$
-
 to:
 
-$$  
+
+$$
 \text{predicted microbial genome}  
 $$
-
 and ultimately to:
 
-$$  
+
+$$
 \text{predicted gene-family content}  
 $$
-
 Using arbitrary OTU identifiers that merely resemble Greengenes IDs is not appropriate.
 
 For the standard workflow, OTUs should be generated by reference-based mapping against the compatible Greengenes reference.
@@ -12648,24 +12896,24 @@ One of the most common uses of PICRUSt is to connect an observed microbial taxon
 
 For example:
 
-$$  
+
+$$
 \text{Treatment}  
 \rightarrow  
 \text{microbial composition changes}  
 $$
-
 may lead to:
 
-$$  
+
+$$
 \text{different predicted KO composition}  
 $$
-
 and subsequently:
 
-$$  
+
+$$
 \text{different predicted metabolic pathways}  
 $$
-
 This enables a biological interpretation such as:
 
 > Changes in microbial community composition were associated with predicted differences in microbial functional potential related to selected metabolic pathways.
@@ -12680,12 +12928,12 @@ PICRUSt can be understood as an intermediate layer between taxonomic profiling a
 
 Measures primarily:
 
-$$  
+
+$$
 \text{marker genes}  
 \rightarrow  
 \text{microbial composition}  
 $$
-
 Advantages include:
 
 - lower sequencing cost;
@@ -12698,28 +12946,28 @@ However, functional gene content is not directly measured.
 
 Infers:
 
-$$  
+
+$$
 \text{microbial composition}  
 \rightarrow  
 \text{predicted genome content}  
 \rightarrow  
 \text{predicted function}  
 $$
-
 It extends taxonomic information into a virtual functional profile without requiring shotgun sequencing.
 
 **Shotgun metagenomics**
 
 Measures microbial genomic DNA more directly:
 
-$$  
+
+$$
 \text{metagenomic reads}  
 \rightarrow  
 \text{genes}  
 \rightarrow  
 \text{functions/pathways}  
 $$
-
 This provides stronger evidence for the actual genetic content of the sampled community.
 
 Thus, PICRUSt should be regarded as a **bridge from amplicon-based community profiling to predicted metagenomic functional potential**, not as a replacement for shotgun metagenomics.
@@ -12737,14 +12985,14 @@ The presence of a predicted microbial gene does not demonstrate that it is:
 
 Therefore:
 
-$$  
+
+$$
 \text{predicted gene abundance}  
 \neq  
 \text{gene expression}  
 \neq  
 \text{metabolic activity}  
 $$
-
 Metatranscriptomics, metaproteomics, metabolomics, or biochemical experiments are required to evaluate actual biological activity.
 
 ##### Prediction accuracy depends on reference genomes
@@ -12767,14 +13015,14 @@ If a 16S primer fails to amplify a microbial lineage, genes associated with that
 
 Thus:
 
-$$  
+
+$$
 \text{amplicon bias}  
 \rightarrow  
 \text{taxonomic bias}  
 \rightarrow  
 \text{functional prediction bias}  
 $$
-
 ##### Only annotated functional families can be predicted
 
 PICRUSt predicts gene families represented in its reference annotation system.
@@ -12830,14 +13078,14 @@ PICRUSt 1 is closely tied to precomputed reference OTUs and Greengenes-based ide
 
 Its standard conceptual workflow is:
 
-$$  
+
+$$
 \text{Greengenes OTU}  
 \rightarrow  
 \text{precomputed genome prediction}  
 \rightarrow  
 \text{predicted metagenome}  
 $$
-
 PICRUSt2 uses a different and more flexible strategy in which amplicon sequence variants or OTUs can be phylogenetically placed into reference trees rather than requiring the same closed-reference Greengenes OTU structure.
 
 Therefore, PICRUSt 1 and PICRUSt2 input requirements should not be mixed.
@@ -12867,14 +13115,14 @@ The workflow uses an ordered series of boundary coordinates to construct a close
 
 Conceptually:
 
-$$  
+
+$$
 \text{Ordered boundary coordinates}  
 \rightarrow  
 \text{polygonal area}  
 \rightarrow  
 \text{point-in-polygon test}  
 $$
-
 The input therefore contains two types of coordinates:
 
 - **Boundary coordinates** — an ordered sequence of $x$–$y$ positions defining the perimeter of the target region;
@@ -12903,16 +13151,16 @@ Typical applications include:
 
 For metabolomics or mass-spectrometry data, each point may represent a molecular feature with coordinates such as:
 
-$$  
+
+$$
 x=m/z  
 $$
-
 and:
 
-$$  
+
+$$
 y=\text{retention time}  
 $$
-
 A polygon can then be defined around a region of interest, and the workflow can automatically extract all molecular features located inside that area.
 
 The same principle can be used with other coordinate systems, such as:
@@ -12932,43 +13180,43 @@ The workflow performs a deterministic point-in-polygon calculation.
 
 Let the polygon boundary be defined by an ordered sequence of vertices:
 
-$$  
+
+$$
 V_1=(x_1,y_1);  
 V_2=(x_2,y_2);  
 \ldots;  
 V_m=(x_m,y_m)  
 $$
-
 The vertices are connected in order:
 
-$$  
+
+$$
 V_1 \rightarrow V_2 \rightarrow \cdots \rightarrow V_m \rightarrow V_1  
 $$
-
 to form a closed polygon:
 
-$$  
+
+$$
 P  
 $$
-
 Each query point is represented as:
 
-$$  
+
+$$
 Q_i=(x_i,y_i)  
 $$
-
 The workflow evaluates whether:
 
-$$  
+
+$$
 Q_i \in P  
 $$
-
 or:
 
-$$  
+
+$$
 Q_i \notin P  
 $$
-
 A standard point-in-polygon algorithm use a ray-casting principle.
 
 ##### Ray-casting principle
@@ -12977,18 +13225,18 @@ Conceptually, a ray is extended from the query point in one direction.
 
 If the ray crosses the polygon boundary an odd number of times:
 
-$$  
+
+$$
 N_{\mathrm{cross}} \bmod 2 = 1  
 $$
-
 the point is classified as inside the polygon.
 
 If the number of crossings is even:
 
-$$  
+
+$$
 N_{\mathrm{cross}} \bmod 2 = 0  
 $$
-
 the point is classified as outside.
 
 The exact implementation may use an equivalent geometric algorithm.
@@ -13001,16 +13249,16 @@ The order of the boundary coordinates is essential.
 
 The polygon is created by connecting consecutive coordinates. Therefore, the input:
 
-$$  
+
+$$
 V_1,V_2,V_3,V_4  
 $$
-
 does not merely represent four independent corner points; it represents the boundary path:
 
-$$  
+
+$$
 V_1 \rightarrow V_2 \rightarrow V_3 \rightarrow V_4 \rightarrow V_1  
 $$
-
 If the vertices are supplied in an incorrect order, the polygon may:
 
 - cross itself;
@@ -13022,7 +13270,8 @@ Boundary coordinates should therefore normally be supplied clockwise or counterc
 
 For example, a rectangular region should be provided conceptually as:
 
-$$  
+
+$$
 (x_{\min},y_{\min})  
 \rightarrow  
 (x_{\max},y_{\min})  
@@ -13031,7 +13280,6 @@ $$
 \rightarrow  
 (x_{\min},y_{\max})  
 $$
-
 rather than in an arbitrary coordinate order.
 
 #### Demo data, acceptable input formats, biological objective, parameters, and outputs
@@ -13132,10 +13380,10 @@ The boundary file defines the polygon used for spatial classification.
 
 Each row represents one boundary vertex:
 
-$$  
+
+$$
 (x_i,y_i)  
 $$
-
 The vertices must be provided in their spatial order around the region.
 
 For example:
@@ -13150,7 +13398,8 @@ x    y
 
 defines the rectangular region:
 
-$$  
+
+$$
 (1,1)  
 \rightarrow  
 (5,1)  
@@ -13161,21 +13410,20 @@ $$
 \rightarrow  
 (1,1)  
 $$
-
 A query point:
 
-$$  
+
+$$
 Q=(3,2)  
 $$
-
 is inside this region.
 
 A point:
 
-$$  
+
+$$
 Q=(7,2)  
 $$
-
 is outside.
 
 The boundary does not need to be rectangular. Any valid simple polygon can be constructed from an ordered sequence of coordinates.
@@ -13192,43 +13440,43 @@ This allows users to define:
 
 Mass-spectrometry features are often represented in a two-dimensional coordinate system using:
 
-$$  
+
+$$
 x=m/z  
 $$
-
 and:
 
-$$  
+
+$$
 y=\text{retention time}  
 $$
-
 Suppose a known compound class or peak cluster occupies an irregular region in this space.
 
 Users can define the region using ordered boundary coordinates:
 
-$$  
+
+$$
 P=  
 {V_1,V_2,\ldots,V_m}  
 $$
-
 and test candidate metabolite features:
 
-$$  
+
+$$
 Q_1,Q_2,\ldots,Q_n  
 $$
-
 against the polygon.
 
 The resulting workflow becomes:
 
-$$  
+
+$$
 m/z\text{–RT points}  
 \rightarrow  
 \text{polygon filtering}  
 \rightarrow  
 \text{candidate metabolite subset}  
 $$
-
 This is useful for:
 
 - extracting peaks from a manually selected region;
@@ -13243,10 +13491,10 @@ The workflow can also be used on dimensional-reduction coordinates.
 
 For example, PCA produces points:
 
-$$  
+
+$$
 Q_i=(PC1_i,PC2_i)  
 $$
-
 Users may define a polygon around a sample cluster and extract all samples falling inside that region.
 
 This can be useful for exploratory data organization or downstream examination of selected samples.
@@ -13303,10 +13551,10 @@ The workflow performs geometric classification rather than biological or statist
 
 A point located inside the polygon means only:
 
-$$  
+
+$$
 \text{its coordinates fall within the user-defined spatial boundary}  
 $$
-
 It does not automatically imply that the point:
 
 - belongs to a statistically defined cluster;
@@ -13390,26 +13638,26 @@ If the input FASTA sequences have not yet been aligned, ImageGP first calls MAFF
 
 Conceptually:
 
-$$  
+
+$$
 \text{Unaligned FASTA}  
 \rightarrow  
 \text{MAFFT alignment}  
 \rightarrow  
 \text{D3.js MSA visualization}  
 $$
-
 **Mode 2: Already aligned sequences**
 
 If the input sequences already contain alignment gaps and have equal aligned lengths, the workflow skips MAFFT and directly visualizes the supplied alignment.
 
 Conceptually:
 
-$$  
+
+$$
 \text{Aligned FASTA}  
 \rightarrow  
 \text{D3.js MSA visualization}  
 $$
-
 A major feature of the ImageGP implementation is flexible display of long alignments.
 
 Users can control how many nucleotides or amino acids are displayed per line. Long sequences can therefore be wrapped into multiple blocks, making local sequence differences easier to inspect without requiring horizontal scrolling across thousands of residues.
@@ -13452,42 +13700,37 @@ When sequences are not already aligned, the workflow uses MAFFT to construct a m
 
 Let the input sequences be:
 
-$$  
+
+$$
 S_1,S_2,\ldots,S_n  
 $$
-
 where the original sequence lengths may differ.
 
 The objective of multiple sequence alignment is to introduce gap characters so that homologous residues are placed into common alignment columns.
 
 The resulting aligned sequences are:
 
-$$  
+
+$$
 S'_1,S'_2,\ldots,S'_n  
 $$
-
 with equal aligned length:
 
-$$  
+
+$$
 |S'_1| =
-
 |S'_2| =
-
  \cdots =
-
 |S'_n| =
-
 L  
 $$
-
 Each alignment column:
 
-$$  
-C_j = 
 
+$$
+C_j = 
 (S'_{1j},S'_{2j},\ldots,S'_{nj})  
 $$
-
 represents a proposed homologous position across the analyzed sequences.
 
 A column may contain:
@@ -13568,14 +13811,12 @@ A gap-opening penalty controls the cost of introducing a new gap.
 
 Conceptually, the alignment score may contain a term such as:
 
-$$  
+
+$$
 S_{\mathrm{gap}}
-
 = -g_{\mathrm{open}} *
-
 k * g_{\mathrm{extend}}  
 $$
-
 where:
 
 - $g_{\mathrm{open}}$ is the gap-opening penalty;
@@ -13634,21 +13875,21 @@ The main outputs include:
 - **Already aligned sequences** — Specify whether the input FASTA file already contains a valid multiple sequence alignment.
     
     When `FALSE` is selected:
-    $$  
+    
+$$
     \text{Input FASTA}  
     \rightarrow  
     \text{MAFFT}  
     \rightarrow  
     \text{Visualization}  
-    $$
-    
+$$
     When `TRUE` is selected:
-    $$  
+    
+$$
     \text{Aligned FASTA}  
     \rightarrow  
     \text{Visualization}  
-    $$
-    
+$$
     If `TRUE` is selected, the supplied aligned sequences should normally have the same alignment length and contain explicit gap characters where needed.
     
 - **Output order** — Determine the order in which aligned sequences are returned or displayed.
@@ -13718,20 +13959,19 @@ Users can define how many aligned nucleotides or amino acids are displayed on ea
 
 For an alignment of length $L$ and a display width of $w$ residues per line, the number of displayed blocks is approximately:
 
-$$  
-N_{\mathrm{blocks}} = 
 
+$$
+N_{\mathrm{blocks}} = 
 \left\lceil  
 \frac{L}{w}  
 \right\rceil  
 $$
-
 For example, a 1,000-residue protein alignment displayed at 50 residues per line produces approximately:
 
-$$  
+
+$$
 \frac{1000}{50}=20  
 $$
-
 alignment blocks.
 
 This wrapped representation is useful for:
@@ -13773,16 +14013,16 @@ This is useful for inspecting:
 
 Thus, users can move between:
 
-$$  
+
+$$
 \text{global alignment overview}  
 $$
-
 and:
 
-$$  
+
+$$
 \text{local residue-level inspection}  
 $$
-
 simply by adjusting the number of displayed residues per line.
 
 #### Complete analysis workflow
@@ -13909,14 +14149,14 @@ Clusters of conserved residues may indicate functional motifs.
 
 For example:
 
-$$  
+
+$$
 \text{conserved motif}  
 +  
 \text{structural evidence}  
 +  
 \text{functional annotation}  
 $$
-
 provides stronger evidence than sequence conservation alone.
 
 ##### Long-sequence overview
@@ -13939,44 +14179,44 @@ The aligned sequences may subsequently be used for:
 
 ##### Phylogenetic analysis
 
-$$  
+
+$$
 \text{MSA}  
 \rightarrow  
 \text{phylogenetic tree}  
 $$
-
 Only homologous and reliably aligned regions should be used for evolutionary inference.
 
 ##### Conserved-site analysis
 
-$$  
+
+$$
 \text{MSA}  
 \rightarrow  
 \text{conservation analysis}  
 \rightarrow  
 \text{candidate functional residues}  
 $$
-
 ##### Motif discovery
 
-$$  
+
+$$
 \text{MSA}  
 \rightarrow  
 \text{conserved regions}  
 \rightarrow  
 \text{motif identification}  
 $$
-
 ##### Protein engineering
 
-$$  
+
+$$
 \text{MSA}  
 \rightarrow  
 \text{conserved/variable positions}  
 \rightarrow  
 \text{mutation design}  
 $$
-
 ##### Domain and structure interpretation
 
 Sequence alignment can be combined with domain or structural information to distinguish:
@@ -14041,14 +14281,14 @@ The tool is designed primarily to convert transcript-level genome annotations in
 
 Conceptually:
 
-$$  
+
+$$
 \text{GTF/GFF/GFF3 annotation}  
 \rightarrow  
 \text{AGAT parsing}  
 \rightarrow  
 \text{transcript-level BED12}  
 $$
-
 The conversion focuses on level-2 annotation features such as:
 
 - mRNA;
@@ -14090,14 +14330,14 @@ These six columns form a BED6-style representation of the transcript genomic int
 
 Therefore:
 
-$$  
+
+$$
 \text{BED12}  
 \rightarrow  
 \text{first 6 columns}  
 \rightarrow  
 \text{transcript position BED6}  
 $$
-
 The BED6 representation is useful when downstream analysis only requires the overall genomic span, identity, and strand of each transcript and does not require exon-level structure.
 
 In contrast, the complete BED12 output should be retained when exon organization or coding-region information is important.
@@ -14125,14 +14365,14 @@ The workflow uses AGAT to parse the hierarchical relationships in GTF/GFF/GFF3 a
 
 A typical GTF or GFF annotation contains hierarchical features such as:
 
-$$  
+
+$$
 \text{gene}  
 \rightarrow  
 \text{transcript/mRNA}  
 \rightarrow  
 \text{exon/CDS/UTR}  
 $$
-
 For example:
 
 ```text
@@ -14147,48 +14387,45 @@ AGAT converts each transcript into one BED12 record.
 
 The overall transcript span is determined from its genomic coordinates:
 
-$$  
+
+$$
 [\text{transcript start},\text{transcript end})  
 $$
-
 while individual exons are represented as BED blocks.
 
 Suppose a transcript contains $n$ exons:
 
-$$  
+
+$$
 E_1,E_2,\ldots,E_n  
 $$
-
 Then:
 
-$$  
+
+$$
 \text{blockCount}=n  
 $$
-
 The lengths of the exons are stored as:
 
-$$  
-\text{blockSizes} = 
 
+$$
+\text{blockSizes} = 
 (l_1,l_2,\ldots,l_n)  
 $$
-
 and their positions relative to the transcript start are stored as:
 
-$$  
-\text{blockStarts} = 
 
+$$
+\text{blockStarts} = 
 (o_1,o_2,\ldots,o_n)  
 $$
-
 where:
 
-$$  
-o_i = 
 
+$$
+o_i = 
 \text{exonStart}_i-\text{chromStart}  
 $$
-
 This allows BED12 to preserve exon structure while representing the complete transcript as one genomic feature.
 
 #### Important coordinate-system conversion
@@ -14210,12 +14447,12 @@ in BED.
 
 Thus:
 
-$$  
+
+$$
 \text{GTF/GFF start}=1  
 \rightarrow  
 \text{BED chromStart}=0  
 $$
-
 while the BED `chromEnd` coordinate is excluded from the represented interval.
 
 This coordinate-system difference is important when BED output is combined with:
@@ -14290,7 +14527,8 @@ or:
 
 The first six columns therefore provide:
 
-$$  
+
+$$
 \text{chromosome}  
 +  
 \text{interval}  
@@ -14301,7 +14539,6 @@ $$
 +  
 \text{strand}  
 $$
-
 and can be extracted as a transcript-level BED6 file.
 
 ##### 7. thickStart
@@ -14326,12 +14563,11 @@ Number of blocks.
 
 When exon is used as the subfeature:
 
-$$  
-\text{blockCount} = 
 
+$$
+\text{blockCount} = 
 \text{number of exons}  
 $$
-
 ##### 11. blockSizes
 
 Comma-separated lengths of individual exon blocks.
@@ -14344,10 +14580,10 @@ Example:
 
 indicates three exons with lengths:
 
-$$  
+
+$$
 120,\ 80,\ 150  
 $$
-
 bases.
 
 ##### 12. blockStarts
@@ -14370,9 +14606,9 @@ The complete BED12 file represents both the transcript span and its internal exo
 
 Conceptually:
 
-$$  
-\text{BED12} = 
 
+$$
+\text{BED12} = 
 \text{transcript interval}  
 +  
 \text{strand}  
@@ -14381,12 +14617,11 @@ $$
 +  
 \text{exon structure}  
 $$
-
 The first six columns represent only the overall transcript interval:
 
- $$  
+ 
+$$
 \text{BED6} = 
-
 \text{chrom}  
 +  
 \text{start}  
@@ -14399,7 +14634,6 @@ The first six columns represent only the overall transcript interval:
 +  
 \text{strand}  
 $$
-
 For example:
 
 ```text
@@ -14510,24 +14744,24 @@ A frequent use of this workflow is to generate a simple position file for all an
 
 Starting from:
 
-$$  
+
+$$
 \text{GTF/GFF}  
 $$
-
 the workflow first produces:
 
-$$  
+
+$$
 \text{BED12}  
 $$
-
 and the first six columns can then be extracted:
 
-$$  
+
+$$
 \text{BED12 columns 1--6}  
 \rightarrow  
 \text{transcript BED6}  
 $$
-
 The resulting table contains:
 
 ```text
@@ -14581,12 +14815,12 @@ AGAT provides explicit handling strategies for non-coding records, including ret
 
 Therefore, users should be aware that:
 
-$$  
+
+$$
 \text{transcript span}  
 \neq  
 \text{CDS span}  
 $$
-
 for protein-coding genes.
 
 For example, a transcript may include:
@@ -14625,30 +14859,28 @@ When only columns 1–6 are retained, intronic sequence lying between exons is i
 
 Thus, for a multi-exon transcript:
 
-$$  
+
+$$
 \text{BED6 interval length}  
 \neq  
 \text{spliced transcript length}  
 $$
-
 In general:
 
-$$  
-\text{genomic transcript span} = 
 
+$$
+\text{genomic transcript span} = 
 \text{exons}  
 +  
 \text{introns}  
 $$
-
 whereas:
 
-$$  
-\text{spliced transcript length} = 
 
+$$
+\text{spliced transcript length} = 
 \sum_i \text{exon length}_i  
 $$
-
 This distinction is important when using BED6 for sequence extraction.
 
 Extracting the BED6 genomic interval directly from the genome will include introns and will not reconstruct the mature transcript sequence.
@@ -14701,7 +14933,8 @@ AGAT's sequence-extraction utility can extract sequences for feature types defin
 
 Conceptually:
 
-$$  
+
+$$
 \text{Reference genome FASTA}  
 +  
 \text{GTF/GFF annotation}  
@@ -14710,7 +14943,6 @@ $$
 \rightarrow  
 \text{gene/transcript/CDS/protein FASTA}  
 $$
-
 The genome FASTA provides the nucleotide sequence, while the GTF/GFF annotation specifies:
 
 - chromosome or scaffold;
@@ -14740,22 +14972,19 @@ Gene
 
 can generate several different sequence representations:
 
-$$  
+
+$$
 \text{Gene genomic sequence}  
 $$
-
-$$  
+$$
 \text{Spliced transcript sequence}  
 $$
-
-$$  
+$$
 \text{Merged CDS sequence}  
 $$
-
-$$  
+$$
 \text{Translated protein sequence}  
 $$
-
 These sequences represent different biological entities and should not be treated as interchangeable.
 
 Typical applications include:
@@ -14781,38 +15010,38 @@ The workflow performs deterministic coordinate-based sequence extraction.
 
 Let the reference genome contain chromosome or scaffold sequence:
 
-$$  
+
+$$
 G_c  
 $$
-
 and let a feature be annotated on chromosome $c$ between genomic coordinates:
 
-$$  
+
+$$
 [s,e]  
 $$
-
 The corresponding nucleotide segment is extracted from:
 
-$$  
+
+$$
 G_c[s:e]  
 $$
-
 with coordinate interpretation handled according to the GTF/GFF annotation convention.
 
 The annotation strand determines sequence orientation.
 
 For a feature on the positive strand:
 
-$$  
+
+$$
 S=G_c[s:e]  
 $$
-
 For a feature on the negative strand:
 
-$$  
+
+$$
 S=\operatorname{revcomp}(G_c[s:e])  
 $$
-
 AGAT normally reverse-complements extracted minus-strand features automatically, so the resulting sequence is reported in the biological 5′→3′ orientation rather than simply in reference-genome left-to-right orientation.
 
 #### Gene sequence extraction
@@ -14821,12 +15050,11 @@ For a gene feature, the workflow can extract the genomic interval occupied by th
 
 Conceptually:
 
-$$  
-S_{\text{gene}} = 
 
+$$
+S_{\text{gene}} = 
 G[\text{gene start}:\text{gene end}]  
 $$
-
 For a conventional eukaryotic protein-coding gene, this genomic interval may contain:
 
 - exons;
@@ -14837,12 +15065,12 @@ For a conventional eukaryotic protein-coding gene, this genomic interval may con
 
 Therefore:
 
-$$  
+
+$$
 \text{gene genomic sequence}  
 \neq  
 \text{mature transcript sequence}  
 $$
-
 For example:
 
 ```text
@@ -14859,15 +15087,15 @@ A mature transcript is reconstructed by joining its exons in transcript order.
 
 If transcript $T$ contains exons:
 
-$$  
+
+$$
 E_1,E_2,\ldots,E_n  
 $$
-
 then the mature transcript sequence can be represented as:
 
-$$  
-T = 
 
+$$
+T = 
 E_1  
 \oplus  
 E_2  
@@ -14876,7 +15104,6 @@ E_2
 \oplus  
 E_n  
 $$
-
 where $\oplus$ denotes sequence concatenation.
 
 Thus:
@@ -14895,16 +15122,15 @@ AGAT explicitly documents biological mRNA extraction as the extraction and mergi
 
 Therefore:
 
-$$  
-\text{mature mRNA} = 
 
+$$
+\text{mature mRNA} = 
 5'UTR  
 +  
 CDS  
 +  
 3'UTR  
 $$
-
 when these components are annotated.
 
 This distinction is important because directly extracting the genomic span of an `mRNA` feature is not necessarily equivalent to reconstructing the mature spliced transcript. The ImageGP tool uses exon-aware reconstruction when the requested biological output is a mature transcript.
@@ -14915,15 +15141,15 @@ A coding sequence may consist of multiple CDS segments distributed across severa
 
 Let the CDS segments be:
 
-$$  
+
+$$
 C_1,C_2,\ldots,C_k  
 $$
-
 The biological CDS is reconstructed as:
 
-$$  
-CDS = 
 
+$$
+CDS = 
 C_1  
 \oplus  
 C_2  
@@ -14932,17 +15158,16 @@ C_2
 \oplus  
 C_k  
 $$
-
 in transcriptional orientation.
 
 AGAT treats features such as CDS that span several genomic locations as multipart biological features and merges the corresponding sequence chunks by default unless split output is requested.
 
 For a conventional complete coding sequence:
 
-$$  
+
+$$
 L_{CDS}\bmod 3=0  
 $$
-
 although incomplete or fragmented gene models may not satisfy this condition.
 
 The CDS sequence normally excludes:
@@ -14953,12 +15178,12 @@ The CDS sequence normally excludes:
 
 Thus:
 
-$$  
+
+$$
 \text{CDS}  
 \subseteq  
 \text{mature transcript}  
 $$
-
 for a conventional protein-coding transcript.
 
 #### Protein sequence extraction
@@ -14967,25 +15192,25 @@ Protein sequences are generated by translating the reconstructed CDS.
 
 If the CDS contains codons:
 
-$$  
+
+$$
 c_1,c_2,\ldots,c_m  
 $$
-
 then the protein sequence is:
 
-$$ 
-P = 
 
+$$
+P = 
 G(c_1)G(c_2)\cdots G(c_m)  
 $$
-
 where $G$ is the selected genetic code.
 
 AGAT supports direct translation of extracted CDS sequences using its protein option, with the standard genetic code as the default and alternative codon tables available.
 
 Conceptually:
 
-$$  
+
+$$
 \text{Genome}  
 \rightarrow  
 \text{CDS coordinates}  
@@ -14996,7 +15221,6 @@ $$
 \rightarrow  
 \text{protein}  
 $$
-
 This makes the workflow useful for constructing protein FASTA files directly from genome annotation.
 
 #### CDS phase and translation
@@ -15005,10 +15229,10 @@ CDS annotations contain phase information that defines how the coding frame cont
 
 The phase can be:
 
-$$  
+
+$$
 0,\ 1,\ 2  
 $$
-
 and specifies how many bases at the beginning of a CDS segment must be accounted for to maintain the correct coding frame.
 
 This is particularly important for:
@@ -15028,15 +15252,14 @@ Annotation coordinates are reported relative to the reference genome, but biolog
 
 For a negative-strand feature:
 
-$$  
-\text{biological sequence} = 
 
+$$
+\text{biological sequence} = 
 \operatorname{reverse\ complement}  
 (  
 \text{reference genomic sequence}  
 )  
 $$
-
 AGAT automatically reverse-complements minus-strand features during standard extraction.
 
 For a multi-exon negative-strand transcript, this also means that exons must effectively be assembled in biological 5′→3′ order.
@@ -15109,14 +15332,14 @@ Represents the genomic interval occupied by the gene.
 
 Typical content:
 
-$$  
+
+$$
 \text{exons}  
 +  
 \text{introns}  
 +  
 \text{UTRs}  
 $$
-
 depending on the annotation.
 
 Suitable for:
@@ -15132,14 +15355,14 @@ Represents the spliced transcript reconstructed from exons.
 
 Typical content:
 
-$$  
+
+$$
 5'UTR  
 +  
 CDS  
 +  
 3'UTR  
 $$
-
 without introns.
 
 Suitable for:
@@ -15155,14 +15378,14 @@ Represents the protein-coding nucleotide region after joining all CDS fragments.
 
 Typical content:
 
-$$  
+
+$$
 \text{start codon}  
 +  
 \text{coding codons}  
 +  
 \text{stop codon}  
 $$
-
 when a complete coding model is annotated.
 
 Suitable for:
@@ -15194,45 +15417,42 @@ These outputs should not be treated as synonyms.
 
 For a typical protein-coding eukaryotic gene:
 
-$$  
+
+$$
 \boxed{\text{Gene genomic sequence}}  
 $$
-
 contains:
 
-$$  
+
+$$
 \large{exons} \tiny{(5'UTR  +  CDS  +  3'UTR)}  
 + \large{ introns} 
 $$
-
 After splicing:
 
-$$  
-\boxed{\text{Transcript}} = 
 
+$$
+\boxed{\text{Transcript}} = 
 5'UTR  
 +  
 CDS  
 +  
 3'UTR  
 $$
-
 After extracting only coding regions:
 
-$$  
-\boxed{\text{CDS}} = 
 
+$$
+\boxed{\text{CDS}} = 
 \text{coding nucleotides}  
 $$
-
 After translation:
 
-$$  
-\boxed{\text{Protein}} = 
 
+$$
+\boxed{\text{Protein}} = 
 \text{amino-acid sequence translated from CDS}  
 $$
-
 Thus, the tool provides several biologically distinct representations of the same annotated gene locus.
 
 #### Complete analysis workflow
@@ -15249,14 +15469,14 @@ Thus, the tool provides several biologically distinct representations of the sam
 4. **Parse annotation hierarchy with AGAT**  
     Reconstruct relationships such as:
 
-$$  
+
+$$
 \text{gene}  
 \rightarrow  
 \text{transcript}  
 \rightarrow  
 \text{exon/CDS/UTR}  
 $$
-
 5. **Select the requested sequence type**  
     Determine whether gene, transcript, CDS, protein, exon, UTR, or another feature should be extracted.
     
@@ -15349,15 +15569,16 @@ AGAT is specifically designed to parse and standardize heterogeneous GTF/GFF ann
 
 For a newly assembled and annotated genome, this workflow can generate the major reference sequence sets in one consistent framework:
 
-$$  
+
+$$
 \text{Genome FASTA}  
 +  
 \text{GFF3}  
 $$
-$$  
+$$
 \Downarrow  
 $$
-$$  
+$$
 \begin{aligned}  
 &\text{Gene FASTA}\  
 &\text{Transcript FASTA}\  
@@ -15365,7 +15586,6 @@ $$
 &\text{Protein FASTA}  
 \end{aligned}  
 $$
-
 These outputs can then support:
 
 - genome annotation;
@@ -15381,7 +15601,8 @@ These outputs can then support:
 
 Protein FASTA generation follows:
 
-$$  
+
+$$
 \text{Genome}  
 \rightarrow  
 \text{CDS annotation}  
@@ -15392,25 +15613,24 @@ $$
 \rightarrow  
 \text{Protein FASTA}  
 $$
-
 This is preferable to simply translating the genomic gene region because eukaryotic genes commonly contain introns and UTRs.
 
 The correct relationship is:
 
-$$  
+
+$$
 \text{protein}  
 \leftarrow  
 \text{CDS}  
 $$
-
 rather than:
 
-$$  
+
+$$
 \text{protein}  
 \leftarrow  
 \text{whole gene genomic sequence}  
 $$
-
 #### Interpretation notes
 
 This workflow extracts sequences according to existing genome annotations. It does not evaluate whether the annotation itself is biologically correct.
@@ -15433,36 +15653,35 @@ A genomic gene sequence generally contains introns.
 
 Therefore:
 
-$$  
+
+$$
 \text{gene sequence}  
 \neq  
 \text{mRNA sequence}  
 $$
-
 for most multi-exon eukaryotic genes.
 
 ##### Transcript sequence is not CDS sequence
 
 A mature transcript may include untranslated regions:
 
-$$  
-\text{mRNA} = 
 
+$$
+\text{mRNA} = 
 5'UTR  
 +  
 CDS  
 +  
 3'UTR  
 $$
-
 Therefore:
 
-$$  
+
+$$
 \text{mRNA length}  
 \geq  
 \text{CDS length}  
 $$
-
 for a conventional protein-coding transcript.
 
 ##### CDS sequence is not automatically a valid protein
@@ -15490,7 +15709,8 @@ They should not automatically be removed without biological justification.
 
 One gene may contain several annotated transcripts:
 
-$$  
+
+$$
 Gene_A  
 \rightarrow  
 \begin{cases}  
@@ -15499,7 +15719,6 @@ Transcript_{A2} \\
 Transcript_{A3}  
 \end{cases}  
 $$
-
 Each transcript can have a different:
 
 - exon structure;
@@ -15546,7 +15765,8 @@ It does not describe how different two samples are from one another; that is the
 
 Conceptually:
 
-$$  
+
+$$
 \text{OTU/ASV abundance table}  
 \rightarrow  
 \text{one abundance vector per sample}  
@@ -15555,13 +15775,12 @@ $$
 \rightarrow  
 \text{one diversity value per sample}  
 $$
-
 For sample $j$, let the microbial abundance vector be:
 
-$$  
+
+$$
 \mathbf{x}_j=(x_{1j},x_{2j},\ldots,x_{Sj})  
 $$
-
 where $x_{ij}$ is the observed count of taxon or feature $i$ in sample $j$.
 
 The tool summarizes this abundance distribution using metrics that describe different aspects of community structure.
@@ -15646,24 +15865,24 @@ Alpha-diversity metrics operate on the abundance distribution within one sample.
 
 Let the total abundance in a sample be:
 
-$$  
+
+$$
 N=\sum_{i=1}^{S}x_i  
 $$
-
 and the relative abundance of taxon $i$ be:
 
-$$  
+
+$$
 p_i=\frac{x_i}{N}  
 $$
-
 where $S$ is the number of observed taxa or features with non-zero abundance.
 
 Different alpha-diversity metrics emphasize different properties of the vector:
 
-$$  
+
+$$
 (p_1,p_2,\ldots,p_S)  
 $$
-
 #### 1. Richness metrics
 
 Richness measures focus primarily on the number of taxa present rather than their relative abundance distribution.
@@ -15672,12 +15891,11 @@ Richness measures focus primarily on the number of taxa present rather than thei
 
 `observed_otus` counts the number of features with non-zero abundance:
 
-$$  
-S_{obs} = 
 
+$$
+S_{obs} = 
 \sum_i I(x_i>0)  
 $$
-
 where $I(\cdot)$ is an indicator function.
 
 This is the simplest measure of observed richness.
@@ -15698,25 +15916,23 @@ Let:
 
 The classical Chao1 estimator is:
 
-$$  
-S_{Chao1} = 
 
+$$
+S_{Chao1} = 
 S_{obs}  
 +  
 \frac{F_1^2}{2F_2}  
 $$
-
 scikit-bio uses the bias-corrected form by default:
 
-$$  
-S_{Chao1} = 
 
+$$
+S_{Chao1} = 
 S_{obs}  
 +  
 \frac{F_1(F_1-1)}  
 {2(F_2+1)}  
 $$
-
 unless configured otherwise.
 
 A large difference between Chao1 and observed richness suggests that additional rare taxa may remain unsampled.
@@ -15735,24 +15951,22 @@ ACE is therefore particularly influenced by low-abundance community members.
 
 Margalef's index adjusts observed richness according to total sample size:
 
-$$  
-D_{Margalef} = 
 
+$$
+D_{Margalef} = 
 \frac{S-1}{\ln N}  
 $$
-
 It describes richness relative to the number of observed individuals or reads.
 
 ##### Menhinick richness
 
 Menhinick's index similarly adjusts richness for total abundance:
 
-$$  
-D_{Menhinick} = 
 
+$$
+D_{Menhinick} = 
 \frac{S}{\sqrt{N}}  
 $$
-
 ##### Fisher's alpha
 
 `fisher_alpha` estimates the alpha parameter of Fisher's log-series model.
@@ -15765,12 +15979,11 @@ It is a richness-oriented metric that accounts for both observed species number 
 
 Conceptually:
 
-$$  
-S(n) = 
 
+$$
+S(n) = 
 \frac{S_{max}n}{B+n}  
 $$
-
 where $S_{max}$ represents estimated asymptotic richness.
 
 #### 2. Shannon diversity
@@ -15779,12 +15992,12 @@ Shannon diversity combines richness and evenness.
 
 It is defined as:
 
-$$  
+
+$$
 H = 
 -\sum_{i=1}^{S}  
 p_i\ln p_i  
 $$
-
 A community generally has a larger Shannon value when:
 
 - more taxa are present;
@@ -15809,45 +16022,45 @@ Simpson-based metrics emphasize abundant taxa more strongly than Shannon diversi
 
 scikit-bio's `dominance` implements Simpson's dominance index:
 
-$$  
+
+$$
 D = \sum_{i=1}^{S}p_i^2  
 $$
-
 A larger $D$ means that abundance is concentrated among fewer taxa and therefore indicates **greater dominance**, not greater diversity.
 
 ##### Simpson diversity
 
 `simpson` is generally expressed as:
 
-$$  
+
+$$
 1-D  
 $$
-
 Thus, larger values correspond to greater diversity.
 
 Users should distinguish carefully between:
 
-$$  
+
+$$
 D  
 $$
-
 and:
 
-$$  
+
+$$
 1-D  
 $$
-
 because their interpretation is reversed.
 
 ##### ENS PIE
 
 `enspie` represents the effective number of species derived from the probability of interspecific encounter and is equivalent to inverse Simpson:
 
-$$  
+
+$$
 ENS_{PIE} = 
 \frac{1}{\sum_i p_i^2}  
 $$
-
 It can be interpreted as the effective number of equally abundant taxa that would generate the observed Simpson diversity.
 
 ##### Simpson evenness
@@ -15860,10 +16073,10 @@ It can be interpreted as the effective number of equally abundant taxa that woul
 
 The Berger–Parker dominance index is:
 
-$$  
+
+$$
 d = \frac{n_{max}}{N}  
 $$
-
 where $n_{max}$ is the abundance of the most abundant taxon.
 
 It therefore answers:
@@ -15894,13 +16107,12 @@ Evenness describes how evenly abundance is distributed among the taxa detected i
 
 Pielou's evenness is based on Shannon diversity:
 
-$$  
-J = 
 
+$$
+J = 
 \frac{H}  
 {\ln S}  
 $$
-
 where:
 
 - $H$ is Shannon diversity;
@@ -15908,10 +16120,10 @@ where:
 
 Its typical range is:
 
-$$  
+
+$$
 0\leq J\leq1  
 $$
-
 A value approaching 1 indicates that taxa have similar abundances.
 
 A smaller value indicates stronger abundance imbalance.
@@ -15920,13 +16132,12 @@ A smaller value indicates stronger abundance imbalance.
 
 Heip's evenness is:
 
-$$  
-E_{Heip} = 
 
+$$
+E_{Heip} = 
 \frac{e^H-1}  
 {S-1}  
 $$
-
 where $H$ is Shannon diversity and $S$ is observed richness.
 
 ##### McIntosh evenness
@@ -15945,12 +16156,11 @@ Different evenness indices have different sensitivities to dominant and rare tax
 
 `singles` returns the number of taxa observed exactly once:
 
-$$  
-F_1 = 
 
+$$
+F_1 = 
 |i:x_i=1|  
 $$
-
 scikit-bio defines this as the count of single-occurrence taxa.
 
 A large number of singletons can indicate:
@@ -15966,22 +16176,21 @@ Interpretation therefore depends on upstream sequencing and denoising quality.
 
 `doubles` returns the number of taxa observed exactly twice:
 
-$$  
+
+$$
 F_2 = |i:x_i=2|  
 $$
-
 Singleton and doubleton counts are used by several richness estimators, including Chao1.
 
 ##### Good's coverage
 
 Good's coverage estimates the proportion of the underlying community represented by the observed sample:
 
-$$  
-C = 
 
+$$
+C = 
 1-\frac{F_1}{N}  
 $$
-
 where:
 
 - $F_1$ is the number of singleton taxa;
@@ -15991,10 +16200,10 @@ A value approaching 1 suggests that most of the sampled population is represente
 
 For example:
 
-$$  
+
+$$
 C=0.99  
 $$
-
 indicates high estimated sampling coverage.
 
 However, high Good's coverage does not imply that all biological diversity has been recovered.
@@ -16035,12 +16244,12 @@ A low value indicates a more even distribution.
 
 Therefore, for the Gini index:
 
-$$  
+
+$$
 \text{higher value}  
 \Rightarrow  
 \text{greater abundance inequality}  
 $$
-
 rather than greater alpha diversity.
 
 ##### OSD
@@ -16254,10 +16463,10 @@ Question answered:
     Represent each sample as:
     
 
-$$  
+
+$$
 \mathbf{x}_s=(x_1,x_2,\ldots,x_p)  
 $$
-
 9. **Calculate alpha diversity independently for every sample**  
     Apply the selected scikit-bio function to each sample vector. scikit-bio's `alpha_diversity` driver likewise computes a selected alpha metric for one or multiple samples.
     
@@ -16282,16 +16491,16 @@ Alpha diversity is strongly affected by sampling effort, especially richness-bas
 
 Suppose two biologically identical communities are sequenced at:
 
-$$  
+
+$$
 10,000  
 $$
-
 and:
 
-$$  
+
+$$
 1,000,000  
 $$
-
 reads.
 
 The deeper-sequenced sample has a greater opportunity to detect rare taxa and may therefore show higher:
@@ -16304,12 +16513,11 @@ The deeper-sequenced sample has a greater opportunity to detect rare taxa and ma
 
 Thus:
 
-$$  
-\text{observed richness} = 
 
+$$
+\text{observed richness} = 
 f(\text{biological richness},\text{sampling depth})  
 $$
-
 rather than biological richness alone.
 
 For comparisons among samples, users should therefore consider:
@@ -16323,28 +16531,27 @@ Relative-abundance normalization alone is **not appropriate for metrics that dep
 
 For example, Chao1 depends explicitly on:
 
-$$  
+
+$$
 F_1  
 $$
-
 and:
 
-$$  
+
+$$
 F_2  
 $$
-
 so raw count structure is biologically and statistically important.
 
 #### Alpha diversity versus beta diversity
 
 Alpha diversity describes diversity **within** one sample:
 
-$$  
-\alpha = 
 
+$$
+\alpha = 
 \text{within-sample diversity}  
 $$
-
 For example:
 
 ```text
@@ -16354,12 +16561,11 @@ Sample B → Shannon = 3.1
 
 Beta diversity instead describes differences **between** samples:
 
-$$  
-\beta = 
 
+$$
+\beta = 
 \text{between-sample dissimilarity}  
 $$
-
 using metrics such as:
 
 - Bray–Curtis;
@@ -16368,20 +16574,20 @@ using metrics such as:
 
 Therefore:
 
-$$  
+
+$$
 \text{Alpha diversity}  
 \rightarrow  
 \text{How diverse is each sample?}  
 $$
-
 whereas:
 
-$$  
+
+$$
 \text{Beta diversity}  
 \rightarrow  
 \text{How different are the samples?}  
 $$
-
 Alpha diversity alone cannot reveal which microbial taxa are responsible for differences between samples.
 
 #### Interpretation notes
@@ -16394,12 +16600,12 @@ Two samples can have identical Shannon diversity while containing completely dif
 
 Therefore:
 
-$$  
+
+$$
 \text{similar alpha diversity}  
 \not\Rightarrow  
 \text{similar community composition}  
 $$
-
 ##### Higher values do not always mean greater diversity
 
 Interpretation depends on the selected metric.
@@ -16457,10 +16663,10 @@ Alpha-diversity calculation itself generally produces one number per sample.
 
 For example:
 
-$$  
+
+$$
 H_1,H_2,\ldots,H_n  
 $$
-
 Testing whether groups differ is a separate statistical question.
 
 Depending on the design, users may apply:
@@ -16500,7 +16706,8 @@ The tool reads a phylogenetic tree in Newick format and arranges its tips around
 
 Conceptually:
 
-$$  
+
+$$
 \text{Newick tree}  
 +  
 \text{annotation matrix}  
@@ -16511,7 +16718,6 @@ $$
 +  
 \text{multi-track annotations}  
 $$
-
 The tree topology provides the evolutionary or similarity-based framework, while annotation tracks provide additional biological information for each terminal node.
 
 The workflow supports flexible visual encoding of phylogenetic and biological properties, including:
@@ -16564,7 +16770,8 @@ The circular layout is particularly useful for large phylogenetic trees because 
 
 For example:
 
-$$  
+
+$$
 \text{Tree}  
 \rightarrow  
 \text{taxonomy color}  
@@ -16575,7 +16782,6 @@ $$
 \rightarrow  
 \text{protein domains}  
 $$
-
 can be displayed as successive annotation tracks around the tree.
 
 The tool is primarily a visualization tool. It does not infer a phylogenetic tree from sequences unless another upstream workflow is used, and it does not test whether an annotation is statistically associated with a clade.
@@ -16586,30 +16792,30 @@ The input Newick tree defines the hierarchical relationships among terminal node
 
 Let the tree contain tips:
 
-$$  
+
+$$
 T={t_1,t_2,\ldots,t_n}  
 $$
-
 and let the annotation matrix contain identifiers:
 
-$$  
+
+$$
 A={a_1,a_2,\ldots,a_m}  
 $$
-
 Annotations are mapped by identifier matching:
 
-$$  
+
+$$
 t_i \leftrightarrow a_j  
 $$
-
 when the tree-tip identifier and annotation identifier correspond.
 
 For a quantitative annotation variable $x$, each tip may be associated with:
 
-$$  
+
+$$
 x_i  
 $$
-
 which can be represented graphically using:
 
 - bar length;
@@ -16628,10 +16834,10 @@ The circular layout transforms the ordered tree tips into angular positions arou
 
 For $n$ terminal nodes, the approximate angular interval between neighboring tips is:
 
-$$  
+
+$$
 \Delta\theta=\frac{2\pi}{n}  
 $$
-
 while the radial coordinate represents the tree structure and, when branch lengths are used, evolutionary or distance information.
 
 Changing the circular layout does not alter tree topology.
@@ -16697,12 +16903,12 @@ Branches can be colored to emphasize predefined clades, evolutionary groups, tax
 
 For example:
 
-$$  
+
+$$
 \text{branch color}  
 \rightarrow  
 \text{gene family or taxonomic clade}  
 $$
-
 Branch color is a visual annotation and does not itself establish statistical support for the clade.
 
 ##### Tip or node colors
@@ -16735,10 +16941,10 @@ Examples include:
 
 For tip $i$ with value $x_i$, bar length is proportional to the plotted value:
 
-$$  
+
+$$
 L_i \propto x_i  
 $$
-
 Multiple bar tracks can be displayed when several quantitative variables are available.
 
 ##### Heatmap annotations
@@ -16747,7 +16953,8 @@ A matrix of quantitative or categorical attributes can be displayed as one or mo
 
 For example:
 
-$$  
+
+$$
 X=  
 \begin{bmatrix}  
 x_{11} & x_{12} & \cdots & x_{1p} \\  
@@ -16756,7 +16963,6 @@ x_{21} & x_{22} & \cdots & x_{2p} \\
 x_{n1} & x_{n2} & \cdots & x_{np}  
 \end{bmatrix}  
 $$
-
 where rows correspond to tree tips and columns correspond to samples, conditions, traits, or molecular measurements.
 
 Typical applications include:
@@ -16818,30 +17024,30 @@ The tree provides the structural framework for displaying annotations. Annotatio
 
 Therefore:
 
-$$  
+
+$$
 \text{visual co-localization on a tree}  
 \neq  
 \text{statistical association}  
 $$
-
 For example, if one clade appears to have higher expression, the tree visualization can reveal the pattern but does not itself test whether expression differs significantly among clades.
 
 Likewise:
 
-$$  
+
+$$
 \text{similar domain architecture}  
 \neq  
 \text{proof of identical biological function}  
 $$
-
 and:
 
-$$  
+
+$$
 \text{similar abundance pattern}  
 \neq  
 \text{proof of ecological interaction}  
 $$
-
 Branch length should only be interpreted quantitatively when the Newick tree contains meaningful branch-length information.
 
 The ordering of tips around a circular tree can often be rotated around internal nodes without changing topology. Adjacent visual positions therefore should not automatically be interpreted as stronger evolutionary relatedness unless they share a more recent common ancestor.
@@ -16881,7 +17087,8 @@ The tool reads a phylogenetic tree in Newick format and arranges its tips around
 
 Conceptually:
 
-$$  
+
+$$
 \text{Newick tree}  
 +  
 \text{annotation matrix}  
@@ -16892,7 +17099,6 @@ $$
 +  
 \text{multi-track annotations}  
 $$
-
 The tree topology provides the evolutionary or similarity-based framework, while annotation tracks provide additional biological information for each terminal node.
 
 The workflow supports flexible visual encoding of phylogenetic and biological properties, including:
@@ -16945,7 +17151,8 @@ Typical categorical annotations include:
 
 For example:
 
-$$  
+
+$$
 \text{Tree}  
 \rightarrow  
 \text{taxonomy color}  
@@ -16956,7 +17163,6 @@ $$
 \rightarrow  
 \text{protein domains}  
 $$
-
 can be displayed as successive annotation tracks around the tree.
 
 The tool is primarily a visualization tool. It does not infer a phylogenetic tree from sequences unless another upstream workflow is used, and it does not test whether an annotation is statistically associated with a clade.
@@ -16967,30 +17173,30 @@ The input Newick tree defines the hierarchical relationships among terminal node
 
 Let the tree contain tips:
 
-$$  
+
+$$
 T={t_1,t_2,\ldots,t_n}  
 $$
-
 and let the annotation matrix contain identifiers:
 
-$$  
+
+$$
 A={a_1,a_2,\ldots,a_m}  
 $$
-
 Annotations are mapped by identifier matching:
 
-$$  
+
+$$
 t_i \leftrightarrow a_j  
 $$
-
 when the tree-tip identifier and annotation identifier correspond.
 
 For a quantitative annotation variable $x$, each tip may be associated with:
 
-$$  
+
+$$
 x_i  
 $$
-
 which can be represented graphically using:
 
 - bar length;
@@ -17068,12 +17274,12 @@ Branches can be colored to emphasize predefined clades, evolutionary groups, tax
 
 For example:
 
-$$  
+
+$$
 \text{branch color}  
 \rightarrow  
 \text{gene family or taxonomic clade}  
 $$
-
 Branch color is a visual annotation and does not itself establish statistical support for the clade.
 
 ##### Tip or node colors
@@ -17106,10 +17312,10 @@ Examples include:
 
 For tip $i$ with value $x_i$, bar length is proportional to the plotted value:
 
-$$  
+
+$$
 L_i \propto x_i  
 $$
-
 Multiple bar tracks can be displayed when several quantitative variables are available.
 
 ##### Heatmap annotations
@@ -17118,7 +17324,8 @@ A matrix of quantitative or categorical attributes can be displayed as one or mo
 
 For example:
 
-$$  
+
+$$
 X=  
 \begin{bmatrix}  
 x_{11} & x_{12} & \cdots & x_{1p} \\  
@@ -17127,7 +17334,6 @@ x_{21} & x_{22} & \cdots & x_{2p} \\
 x_{n1} & x_{n2} & \cdots & x_{np}  
 \end{bmatrix}  
 $$
-
 where rows correspond to tree tips and columns correspond to samples, conditions, traits, or molecular measurements.
 
 Typical applications include:
@@ -17154,12 +17360,12 @@ This can be used to examine:
 
 The combination:
 
-$$  
+
+$$
 \text{phylogenetic tree}  
 +  
 \text{sequence variation}  
 $$
-
 helps users connect sequence-level changes with evolutionary relationships.
 
 ##### Protein-domain information
@@ -17238,30 +17444,30 @@ The tree provides the structural framework for displaying annotations. Annotatio
 
 Therefore:
 
-$$  
+
+$$
 \text{visual co-localization on a tree}  
 \neq  
 \text{statistical association}  
 $$
-
 For example, if one clade appears to have higher expression, the tree visualization can reveal the pattern but does not itself test whether expression differs significantly among clades.
 
 Likewise:
 
-$$  
+
+$$
 \text{similar domain architecture}  
 \neq  
 \text{proof of identical biological function}  
 $$
-
 and:
 
-$$  
+
+$$
 \text{similar abundance pattern}  
 \neq  
 \text{proof of ecological interaction}  
 $$
-
 Branch length should only be interpreted quantitatively when the Newick tree contains meaningful branch-length information.
 
 The ordering of tips around a circular tree can often be rotated around internal nodes without changing topology. Adjacent visual positions therefore should not automatically be interpreted as stronger evolutionary relatedness unless they share a more recent common ancestor.
@@ -17305,7 +17511,8 @@ The workflow associates user-provided attribute values with geographic locations
 
 Conceptually:
 
-$$  
+
+$$
 \text{Geographic location}  
 +  
 \text{attribute value}  
@@ -17314,7 +17521,6 @@ $$
 \rightarrow  
 \text{map visualization}  
 $$
-
 Two major visualization strategies are supported.
 
 **Point-based map**
@@ -17323,10 +17529,10 @@ Geographic observations are represented by points placed at known longitude and 
 
 A quantitative variable is mapped to point size:
 
-$$  
+
+$$
 r_i \propto f(x_i)  
 $$
-
 where:
 
 - $x_i$ is the attribute value associated with location $i$;
@@ -17350,24 +17556,24 @@ Attribute values associated with geographic regions are mapped to region fill co
 
 For example:
 
-$$  
+
+$$
 \text{Country}  
 \rightarrow  
 \text{value}  
 \rightarrow  
 \text{fill color}  
 $$
-
 or:
 
-$$  
+
+$$
 \text{Chinese province}  
 \rightarrow  
 \text{value}  
 \rightarrow  
 \text{fill color}  
 $$
-
 A continuous color scale can be used to represent low-to-high values, while categorical colors can distinguish different classes.
 
 This type of map is often referred to as a **choropleth map**.
@@ -17415,22 +17621,22 @@ World/China Map performs deterministic geographic matching and visual encoding.
 
 Let geographic units be:
 
-$$  
+
+$$
 G_1,G_2,\ldots,G_n  
 $$
-
 and let each unit have an associated quantitative value:
 
-$$  
+
+$$
 x_1,x_2,\ldots,x_n  
 $$
-
 For point-based mapping, each observation may have coordinates:
 
-$$  
+
+$$
 P_i=(\lambda_i,\phi_i)  
 $$
-
 where:
 
 - $\lambda_i$ is longitude;
@@ -17440,18 +17646,18 @@ Each point is projected onto the map and represented using a visual variable.
 
 For point-size mapping:
 
-$$  
+
+$$
 S_i=f(x_i)  
 $$
-
 where $S_i$ is the displayed symbol size.
 
 For region-color mapping:
 
-$$  
+
+$$
 C_i=g(x_i)  
 $$
-
 where $C_i$ is the color assigned to geographic region $G_i$.
 
 The functions $f(\cdot)$ and $g(\cdot)$ determine how quantitative values are converted into visual properties.
@@ -17483,22 +17689,22 @@ Kunming     102.83       24.88       210
 
 The map places each observation at:
 
-$$  
+
+$$
 (\text{Longitude},\text{Latitude})  
 $$
-
 and maps `Sample_number` to point size.
 
 This can generate:
 
-$$  
+
+$$
 \text{sampling location}  
 +  
 \text{sample number}  
 \rightarrow  
 \text{geographic bubble map}  
 $$
-
 Typical point-size variables include:
 
 - number of samples;
@@ -17515,20 +17721,18 @@ A second variable may be represented by point color.
 
 For example:
 
-$$  
-\text{point size} \sim
 
+$$
+\text{point size} \sim
 \text{number of samples}  
 $$
-
 and:
 
-$$  
-\text{point color} \sim
 
+$$
+\text{point color} \sim
 \text{sample type}  
 $$
-
 This allows two biological attributes to be visualized simultaneously.
 
 #### Region-based geographic visualization
@@ -17561,14 +17765,14 @@ can be mapped onto Chinese provincial boundaries.
 
 Conceptually:
 
-$$  
+
+$$
 \text{region name}  
 \rightarrow  
 \text{map polygon}  
 \rightarrow  
 \text{attribute color}  
 $$
-
 The fill color represents the corresponding value.
 
 This is particularly suitable for variables summarized at the regional level, such as:
@@ -17599,17 +17803,18 @@ Typical applications include:
 
 For country-level data:
 
-$$  
+
+$$
 \text{country name/code}  
 +  
 \text{attribute}  
 \rightarrow  
 \text{country fill color}  
 $$
-
 For coordinate-level data:
 
-$$  
+
+$$
 \text{longitude}  
 +  
 \text{latitude}  
@@ -17618,7 +17823,6 @@ $$
 \rightarrow  
 \text{point size/color}  
 $$
-
 World Map is particularly useful for showing broad spatial patterns and geographic coverage.
 
 #### China Map
@@ -17645,24 +17849,24 @@ Typical applications include:
 
 For example:
 
-$$  
+
+$$
 \text{Province}  
 +  
 \text{medicinal plant species richness}  
 \rightarrow  
 \text{provincial choropleth}  
 $$
-
 or:
 
-$$  
+
+$$
 \text{sampling coordinates}  
 +  
 \text{sample number}  
 \rightarrow  
 \text{bubble map}  
 $$
-
 #### Demo data, acceptable input formats, biological objective, parameters, and outputs
 
 Use this workflow when the biological objective is to visualize the spatial distribution or geographic variation of biological attributes.
@@ -17769,26 +17973,26 @@ Typical examples include:
 
 Conceptually:
 
-$$  
+
+$$
 \text{larger value}  
 \rightarrow  
 \text{larger point}  
 $$
-
 Point-size scaling should be chosen carefully when values span several orders of magnitude.
 
 For strongly skewed variables, transformations such as:
 
-$$  
+
+$$
 \log_{10}(x+1)  
 $$
-
 or:
 
-$$  
+
+$$
 \sqrt{x}  
 $$
-
 may improve readability.
 
 ##### Attribute mapped to point color
@@ -17818,19 +18022,20 @@ Select a quantitative or categorical variable used to fill countries or province
 
 For continuous data:
 
-$$  
+
+$$
 x_i  
 \rightarrow  
 \text{continuous color gradient}  
 $$
 For categorical data:
 
-$$  
+
+$$
 c_i  
 \rightarrow  
 \text{discrete region color}  
 $$
-
 The legend should clearly indicate the attribute and units.
 
 #### Complete analysis workflow
@@ -17887,22 +18092,22 @@ A common use is to visualize the geographic distribution of collected samples.
 
 For each sampling location:
 
-$$  
+
+$$
 P_i=(longitude_i,latitude_i)  
 $$
-
 and sample count:
 
-$$  
+
+$$
 N_i  
 $$
-
 point size can represent:
 
-$$  
+
+$$
 S_i\propto N_i  
 $$
-
 The map can therefore simultaneously show:
 
 - where samples were collected;
@@ -17920,10 +18125,10 @@ This is useful for examining geographic sampling bias in:
 
 For ecological studies, each sampling location may have a measured abundance:
 
-$$  
+
+$$
 A_i  
 $$
-
 The abundance can be mapped to:
 
 - point size;
@@ -17943,22 +18148,22 @@ For medicinal-plant or biodiversity studies, one quantitative value can be assig
 
 For example:
 
-$$  
+
+$$
 \text{Province}  
 \rightarrow  
 \text{number of medicinal species}  
 $$
-
 The resulting China map can reveal regions with comparatively high or low resource richness.
 
 Similarly, a world map may show:
 
-$$  
+
+$$
 \text{Country}  
 \rightarrow  
 \text{number of genome resources}  
 $$
-
 to summarize global database coverage.
 
 #### Point map versus region map
@@ -17976,12 +18181,12 @@ is most appropriate when:
 
 Conceptually:
 
-$$  
+
+$$
 \text{observation}  
 \rightarrow  
 \text{coordinate point}  
 $$
-
 **Region map**
 
 is most appropriate when:
@@ -17992,12 +18197,12 @@ is most appropriate when:
 
 Conceptually:
 
-$$  
+
+$$
 \text{region}  
 \rightarrow  
 \text{one summarized value}  
 $$
-
 Aggregating point observations into regions and plotting region colors changes the unit of interpretation and should therefore be done explicitly.
 
 #### Interpretation notes
@@ -18015,12 +18220,12 @@ It does not itself establish:
 
 Therefore:
 
-$$  
+
+$$
 \text{visual geographic pattern}  
 \neq  
 \text{statistically significant spatial pattern}  
 $$
-
 Additional methods are required to formally test geographic structure.
 
 ##### Point size represents magnitude, not geographic area
@@ -18041,10 +18246,10 @@ For categorical variables, discrete colors should be used.
 
 A geographic region without an observation does not necessarily have:
 
-$$  
+
+$$
 x=0  
 $$
-
 It may simply have no available data.
 
 Maps should therefore distinguish:
@@ -18059,12 +18264,11 @@ Areas with more samples may appear to contain more species, genes, disease cases
 
 For example:
 
-$$  
-\text{observed species number} = 
 
+$$
+\text{observed species number} = 
 f(\text{true diversity},\text{sampling effort})  
 $$
-
 Maps of counts should therefore be interpreted together with sampling coverage.
 
 ##### Map projections distort geographic geometry
@@ -18103,7 +18307,8 @@ The workflow connects users to the SynCoIV comparative-genomics platform and use
 
 Conceptually:
 
-$$  
+
+$$
 \text{Genome annotation}  
 +  
 \text{gene/CDS sequences}  
@@ -18116,7 +18321,6 @@ $$
 \rightarrow  
 \text{comparative-genome visualization}  
 $$
-
 The core biological objective is to determine whether genes that are homologous between genomes also retain similar relative order and genomic context.
 
 Synteny analysis can be performed between:
@@ -18149,14 +18353,14 @@ The ImageGP/SynCoIV workflow can take advantage of genome annotations already av
 
 The workflow should therefore be regarded not only as a plotting utility but as an entry point for:
 
-$$  
+
+$$
 \text{comparative genomics}  
 \rightarrow  
 \text{synteny detection}  
 \rightarrow  
 \text{evolutionary interpretation}  
 $$
-
 #### Statistical model or algorithmic principle
 
 Synteny analysis is based on two related types of information:
@@ -18166,56 +18370,55 @@ Synteny analysis is based on two related types of information:
 
 Suppose genome $A$ contains ordered genes:
 
-$$  
+
+$$
 A_1,A_2,\ldots,A_m  
 $$
-
 and genome $B$ contains:
 
-$$  
+
+$$
 B_1,B_2,\ldots,B_n  
 $$
-
 Sequence-comparison methods first identify candidate homologous pairs:
 
-$$  
+
+$$
 (A_i,B_j)  
 $$
-
 These homologous pairs are candidate **anchors**.
 
 JCVI's standard MCscan workflow uses sequence and coordinate information, filters weak or redundant similarity hits, and clusters retained anchors into synteny blocks. In its documented pairwise workflow, LAST is used for sequence comparison, C-score filtering removes weaker hits, tandem/local duplicates are filtered, and anchor pairs are clustered into syntenic blocks.
 
 A syntenic block can be represented conceptually as:
- $$  
+ 
+$$
 \mathcal{B}
-
 {(A_{i_1},B_{j_1}),  
 (A_{i_2},B_{j_2}),  
 \ldots,  
 (A_{i_k},B_{j_k})}  
 $$
-
 where the anchor genes preserve a sufficiently consistent genomic order.
 
 For a conserved block:
 
-$$  
+
+$$
 i_1<i_2<\cdots<i_k  
 $$
-
 and the corresponding genes in genome $B$ may show either:
 
-$$  
+
+$$
 j_1<j_2<\cdots<j_k  
 $$
-
 for conserved orientation, or:
 
-$$  
+
+$$
 j_1>j_2>\cdots>j_k  
 $$
-
 for an inverted region.
 
 Thus, synteny analysis captures both:
@@ -18228,22 +18431,22 @@ Thus, synteny analysis captures both:
 Sequence similarity alone does not establish synteny.
 
 For example:
-$$  
+
+$$
 Gene_A \sim Gene_B  
 $$
-
 indicates that two genes are homologous or sequence-similar.
 
 Synteny additionally requires genomic context:
 
-$$  
+
+$$
 \text{homologous genes}  
 +  
 \text{conserved neighborhood/order}  
 \rightarrow  
 \text{syntenic relationship}  
 $$
-
 Therefore, isolated homologous genes may not belong to a syntenic block.
 
 This distinction is particularly important for large gene families, in which many paralogs may share high sequence similarity but occur in different genomic contexts.
@@ -18262,18 +18465,16 @@ Genome B:  B7 — B8 — B9 — B10 — B11
 
 if:
 
-$$  
+
+$$
 A_2 \leftrightarrow B_8  
 $$
-
-$$  
+$$
 A_3 \leftrightarrow B_9  
 $$
-
-$$  
+$$
 A_4 \leftrightarrow B_{10}  
 $$
-
 these pairs can act as anchors supporting a syntenic block.
 
 JCVI outputs anchor relationships in `.anchors` files; its documented workflow distinguishes initial high-quality anchor blocks and additional lifted anchors recruited into final blocks.
@@ -18284,14 +18485,14 @@ A synteny block is a genomic region containing multiple ordered anchor relations
 
 Conceptually:
 
-$$  
+
+$$
 \text{individual homologous genes}  
 \rightarrow  
 \text{ordered anchors}  
 \rightarrow  
 \text{synteny block}  
 $$
-
 Long blocks containing many anchors generally provide stronger evidence of conserved chromosomal organization than isolated gene pairs.
 
 However, block size depends on:
@@ -18334,12 +18535,12 @@ The main biological questions include:
 
 Pairwise synteny analysis compares two genomes:
 
-$$  
+
+$$
 Genome_A  
 \leftrightarrow  
 Genome_B  
 $$
-
 The workflow identifies homologous genes and then evaluates whether they form ordered anchor chains.
 
 SynColv pairwise synteny workflow produces anchor files and supports dot-plot visualization directly from the resulting synteny relationships.
@@ -18358,14 +18559,14 @@ Multiple genomes can be placed into a shared comparative layout.
 
 For example:
 
-$$  
+
+$$
 Genome_A  
 \leftrightarrow  
 Genome_B  
 \leftrightarrow  
 Genome_C  
 $$
-
 This allows users to determine whether one genomic region is conserved across several species.
 
 SynColv supports macro-synteny layouts containing multiple genome tracks and connections between selected genome pairs.
@@ -18410,20 +18611,20 @@ A synteny dot plot places gene or genomic positions from one genome on the $x$ a
 
 Each point represents an anchor relationship:
 
-$$  
+
+$$
 (x_i,y_j)  
 $$
-
 where $x_i$ and $y_j$ are the genomic positions of homologous genes.
 
 A diagonal pattern indicates conserved order.
 
 For example:
 
-$$  
+
+$$
 y\approx x  
 $$
-
 may represent conserved collinearity, whereas an opposite-slope pattern may suggest inversion.
 
 Dot plots are especially useful for recognizing:
@@ -18494,7 +18695,8 @@ Synteny is particularly informative for identifying genomic signatures left by w
 
 Suppose one region in species $A$ corresponds to two regions in species $B$:
 
-$$  
+
+$$
 A_1  
 \rightarrow  
 \begin{cases}  
@@ -18502,21 +18704,20 @@ B_1\
 B_2  
 \end{cases}  
 $$
-
 This one-to-two relationship may reflect genome duplication followed by gene loss or fractionation.
 
 Similarly, more complex patterns such as:
 
-$$  
+
+$$
 1:3  
 $$
-
 or:
 
-$$  
+
+$$
 3:3  
 $$
-
 can indicate ancient genome multiplication events.
 
 
@@ -18535,7 +18736,8 @@ Suppose a candidate biosynthetic gene is identified in one medicinal plant.
 
 The workflow can proceed as:
 
-$$  
+
+$$
 \text{Candidate gene}  
 \rightarrow  
 \text{locate genomic region}  
@@ -18544,7 +18746,6 @@ $$
 \rightarrow  
 \text{find orthologous regions in other species}  
 $$
-
 The resulting micro-synteny plot can reveal:
 
 - conserved orthologs;
@@ -18562,7 +18763,8 @@ For genomes represented in IMP (https://www.bic.ac.cn/IMP), standardized genome 
 
 Thus, the workflow can conceptually operate as:
 
-$$  
+
+$$
 \text{Select IMP genomes}  
 \rightarrow  
 \text{retrieve annotation and sequence data}  
@@ -18571,7 +18773,6 @@ $$
 \rightarrow  
 \text{SynCoIV visualization}  
 $$
-
 This reduces the need for manual preparation of FASTA, GFF, and BED files when appropriate genome resources are already available in the platform.
 
 The SynCoIV page acts as the comparative-genomics entry interface associated with this workflow.
@@ -18634,7 +18835,8 @@ It does not necessarily mean that:
 
 Genome evolution can modify an ancestral syntenic region through:
 
-$$  
+
+$$
 \text{duplication}  
 +  
 \text{gene loss}  
@@ -18645,7 +18847,6 @@ $$
 +  
 \text{insertion/deletion}  
 $$
-
 while enough anchor relationships remain for the region to be recognized as syntenic.
 
 #### Important factors affecting synteny analysis
@@ -18674,12 +18875,12 @@ Closely related genomes usually retain clearer gene-order conservation.
 
 For very distant species:
 
-$$  
+
+$$
 \text{evolutionary distance}\uparrow  
 \Rightarrow  
 \text{detectable synteny}\downarrow  
 $$
-
 because rearrangements, gene loss, duplication, and sequence divergence accumulate.
 
 ##### Similarity thresholds
@@ -18700,38 +18901,38 @@ Synteny analysis provides evidence for conserved genome organization and evoluti
 
 For ortholog identification:
 
-$$  
+
+$$
 \text{sequence similarity}  
 +  
 \text{synteny}  
 +  
 \text{phylogeny}  
 $$
-
 is stronger evidence than sequence similarity alone.
 
 For whole-genome duplication:
 
-$$  
+
+$$
 \text{synteny depth}  
 +  
 K_s  
 +  
 \text{phylogenetic evidence}  
 $$
-
 provides stronger support than visually duplicated blocks alone.
 
 For gene-family evolution:
 
-$$  
+
+$$
 \text{gene tree}  
 +  
 \text{syntenic context}  
 +  
 \text{domain/function}  
 $$
-
 provides a more complete interpretation of duplication and divergence.
 
 Synteny visualization is descriptive unless formal statistical or evolutionary modeling is performed separately.
@@ -18762,7 +18963,8 @@ The visualization uses a simple graphical grammar:
 
 Conceptually:
 
-$$  
+
+$$
 \text{Linear biological feature}  
 +  
 \text{region annotations}  
@@ -18771,19 +18973,18 @@ $$
 \rightarrow  
 \text{integrated lollipop plot}  
 $$
-
 The most common application is mutation visualization on a protein.
 
 In this case:
 
-$$  
+
+$$
 \text{protein sequence}  
 \rightarrow  
 \text{protein domains as rectangles}  
 +  
 \text{mutations as lollipops}  
 $$
-
 For example:
 
 ```text
@@ -18810,14 +19011,14 @@ The same visualization principle can also be applied to genomic or regulatory se
 
 For example, transcription-factor binding sites can be displayed along a gene or promoter:
 
-$$  
+
+$$
 \text{gene region}  
 \rightarrow  
 \text{exons/regulatory regions}  
 +  
 \text{TF binding sites}  
 $$
-
 where rectangles may represent:
 
 - exons;
@@ -18830,10 +19031,10 @@ and lollipops may represent individual transcription-factor binding positions.
 
 Thus, Lolliplot is best understood as a general visualization for:
 
-$$  
+
+$$
 \boxed{\text{continuous regions + discrete sites on a linear coordinate}}  
 $$
-
 rather than a mutation-specific plotting method.
 
 Typical applications include:
@@ -18867,24 +19068,24 @@ Lolliplot maps biological annotations onto a shared one-dimensional coordinate s
 
 Let a biological feature have length:
 
-$$  
+
+$$
 L  
 $$
-
 and let its coordinate range be:
 
-$$  
+
+$$
 1,\ldots,L  
 $$
-
 for a protein or sequence-based coordinate system.
 
 A continuous region $R_j$ is defined by:
 
-$$  
+
+$$
 R_j=[s_j,e_j]  
 $$
-
 where:
 
 - $s_j$ is the region start;
@@ -18892,30 +19093,30 @@ where:
 
 This region is represented by a rectangle whose horizontal extent corresponds to:
 
-$$  
+
+$$
 [s_j,e_j]  
 $$
-
 A discrete site $P_i$ is defined by coordinate:
 
-$$  
+
+$$
 p_i  
 $$
-
 and is displayed as a lollipop marker centered at:
 
-$$  
+
+$$
 x=p_i  
 $$
-
 Thus:
 
-$$  
+
+$$
 \text{biological coordinate}  
 \rightarrow  
 \text{graphical x-position}  
 $$
-
 while the vertical dimension is mainly used to display:
 
 - lollipop height;
@@ -18932,20 +19133,19 @@ One of the most common applications is displaying mutations relative to protein 
 
 Suppose a protein contains domains:
 
-$$  
+
+$$
 D_1=[50,180]  
 $$
-
-$$  
+$$
 D_2=[260,420]  
 $$
-
 and mutations at:
 
-$$  
+
+$$
 M={72,105,105,287,355}  
 $$
-
 The domains are represented as rectangular blocks along the protein sequence.
 
 Each mutation is represented at its amino-acid coordinate.
@@ -18960,10 +19160,10 @@ If the same amino-acid site is observed multiple times, its frequency may be rep
 
 For mutation $i$ with recurrence count $n_i$:
 
-$$  
+
+$$
 h_i \propto n_i  
 $$
-
 may be used, where $h_i$ is the lollipop height.
 
 This makes recurrent mutation hotspots visually prominent.
@@ -18988,24 +19188,24 @@ Lolliplot can also visualize regulatory sites along genes or genomic regions.
 
 The horizontal axis may represent:
 
-$$  
+
+$$
 \text{genomic coordinate}  
 $$
-
 or coordinates relative to:
 
-$$  
+
+$$
 \text{TSS}=0  
 $$
-
 For example:
 
-$$  
+
+$$
 -2000\ \text{bp}  
 \rightarrow  
 +500\ \text{bp}  
 $$
-
 relative to the transcription start site.
 
 Continuous regions can include:
@@ -19054,20 +19254,18 @@ Different modification types may be distinguished using different lollipop color
 
 For example:
 
-$$  
-\text{color} \sim
 
+$$
+\text{color} \sim
 \text{PTM type}  
 $$
-
 while:
 
- $$  
+ 
+$$
 \text{lollipop height} \sim
-
 \text{confidence or frequency}  
 $$
-
 when a quantitative measure is available.
 
 This can reveal whether modifications cluster within particular protein domains or disordered regions.
@@ -19272,20 +19470,20 @@ A cluster of mutations within one protein domain may suggest that the region is 
 
 Therefore:
 
-$$  
+
+$$
 \text{visual mutation clustering}  
 \neq  
 \text{statistically significant hotspot}  
 $$
-
 Likewise:
 
-$$  
+
+$$
 \text{TF motif occurrence}  
 \neq  
 \text{confirmed TF binding}  
 $$
-
 unless the site is supported by experimental evidence such as ChIP-seq, ChIP-qPCR, EMSA, or another appropriate assay.
 
 ##### Coordinate systems must be consistent
@@ -19294,24 +19492,24 @@ All site and region annotations must refer to the same coordinate system.
 
 For protein data:
 
-$$  
+
+$$
 \text{amino-acid coordinates}  
 $$
-
 should be used consistently.
 
 For genomic data:
 
-$$  
+
+$$
 \text{genomic coordinates}  
 $$
-
 or:
 
-$$  
+
+$$
 \text{gene-relative coordinates}  
 $$
-
 should be clearly specified.
 
 Mixing transcript, genomic, CDS, and protein coordinates can produce incorrect site placement.
@@ -19344,20 +19542,18 @@ If lollipop height varies, the corresponding quantity should be clearly defined.
 
 For example:
 
-$$  
-\text{height} = 
 
+$$
+\text{height} = 
 \text{mutation frequency}  
 $$
-
 or:
 
-$$  
-\text{height} = 
 
+$$
+\text{height} = 
 \text{binding score}  
 $$
-
 Without such a definition, taller lollipops should not be interpreted as biologically more important.
 
 ##### Absence of a site does not necessarily indicate absence of biology
@@ -19372,7 +19568,6 @@ A region without a lollipop may simply have:
 - filtering-related omission.
 
 It should not automatically be interpreted as functionally inactive.
-
 
 
 <!--chapter:end:14.Overview.Rmd-->
