@@ -853,7 +853,7 @@ multiple-isoforms-require-caution
 domain-boundaries-depend-on-annotation-source
 lollipop-height-requires-an-explicit-meaning
 absence-of-a-site-does-not-necessarily-indicate-absence-of-biology
-imagegp-web-server-environment
+imagegp-run-time-environment
 configure-the-imagegp-web-server-environment
 option-1.-install-dependencies-with-the-r-script
 option-2.-reproduce-the-r-environment-with-renv

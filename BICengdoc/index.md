@@ -20440,7 +20440,7 @@ It should not automatically be interpreted as functionally inactive.
 
 <!--chapter:end:14.Overview.Rmd-->
 
-# ImageGP Web Server Environment
+# ImageGP Run-time Environment
 
 ImageGP provides several ways to reproduce or deploy its runtime environment, including direct R package installation, `renv`, Conda, Docker, and Apptainer/Singularity. Users can choose the method that best fits their local system, server environment, or institutional computing platform.
 
