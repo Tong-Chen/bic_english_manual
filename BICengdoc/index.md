@@ -20721,7 +20721,7 @@ Apptainer, formerly closely associated with the Singularity container ecosystem,
 
 A pre-built ImageGP `.sif` image is provided so that users can run the same environment without rebuilding it locally.
 
-### Option 7. Use the pre-built Apptainer image
+### Option 8. Use the pre-built Apptainer image
 
 Download the SIF image:
 

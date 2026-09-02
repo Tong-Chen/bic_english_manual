@@ -865,5 +865,5 @@ option-5.-pull-the-docker-image-from-docker-hub
 option-6.-build-the-docker-image-locally
 option-7.-use-the-pre-built-docker-image
 apptainer-singularity
-option-7.-use-the-pre-built-apptainer-image
+option-8.-use-the-pre-built-apptainer-image
 which-installation-method-should-i-use
