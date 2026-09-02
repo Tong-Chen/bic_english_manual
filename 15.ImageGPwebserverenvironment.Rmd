@@ -149,8 +149,41 @@ Docker provides a fully isolated and portable runtime environment and is recomme
 
 Two approaches are available: building the Docker image locally or loading the pre-built ImageGP Docker image.
 
+### Option 5. Pull the Docker image from Docker hub
 
-### Option 5. Build the Docker image locally
+For users who do not want to rebuild the environment locally, a pre-built Docker image is provided in Docker hub.
+
+```bash
+docker pull ct5869/imagegp:r4.4.2_renv
+```
+
+Check that the image has been imported successfully:
+
+```bash
+docker images
+```
+
+Then start an interactive container:
+
+```bash
+docker run --rm -it \
+  ct5869/imagegp:r4.4.2_renv \
+  bash
+```
+
+To test ImageGP directly without entering the container interactively:
+
+```bash
+docker run --rm \
+  ct5869/imagegp:r4.4.2_renv \
+  R -q -e "library(ImageGP); print(packageVersion('ImageGP'))"
+```
+
+A successful command should print the installed ImageGP package version.
+
+> Note: `--rm` automatically removes the temporary container after it exits. The Docker image itself is not removed.
+
+### Option 6. Build the Docker image locally
 
 The Docker image can be reconstructed using the provided `Dockerfile` and `renv.lock`.
 
@@ -197,7 +230,7 @@ R -q -e "library(ImageGP); print(packageVersion('ImageGP'))"
 ```
 
 
-### Option 6. Use the pre-built Docker image
+### Option 7. Use the pre-built Docker image
 
 For users who do not want to rebuild the environment locally, a pre-built Docker image is provided as a `.tar` archive.
 

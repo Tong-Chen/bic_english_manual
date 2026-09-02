@@ -27,7 +27,7 @@
 <meta name="author" content="chent@nrc.ac.cn" />
 
 
-<meta name="date" content="2026-08-27" />
+<meta name="date" content="2026-09-02" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -279,8 +279,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="6.3" data-path="imagegp-web-server-environment.html"><a href="imagegp-web-server-environment.html#docker"><i class="fa fa-check"></i><b>6.3</b> Docker</a>
 <ul>
-<li class="chapter" data-level="6.3.1" data-path="imagegp-web-server-environment.html"><a href="imagegp-web-server-environment.html#option-5.-build-the-docker-image-locally"><i class="fa fa-check"></i><b>6.3.1</b> Option 5. Build the Docker image locally</a></li>
-<li class="chapter" data-level="6.3.2" data-path="imagegp-web-server-environment.html"><a href="imagegp-web-server-environment.html#option-6.-use-the-pre-built-docker-image"><i class="fa fa-check"></i><b>6.3.2</b> Option 6. Use the pre-built Docker image</a></li>
+<li class="chapter" data-level="6.3.1" data-path="imagegp-web-server-environment.html"><a href="imagegp-web-server-environment.html#option-5.-pull-the-docker-image-from-docker-hub"><i class="fa fa-check"></i><b>6.3.1</b> Option 5. Pull the Docker image from Docker hub</a></li>
+<li class="chapter" data-level="6.3.2" data-path="imagegp-web-server-environment.html"><a href="imagegp-web-server-environment.html#option-6.-build-the-docker-image-locally"><i class="fa fa-check"></i><b>6.3.2</b> Option 6. Build the Docker image locally</a></li>
+<li class="chapter" data-level="6.3.3" data-path="imagegp-web-server-environment.html"><a href="imagegp-web-server-environment.html#option-7.-use-the-pre-built-docker-image"><i class="fa fa-check"></i><b>6.3.3</b> Option 7. Use the pre-built Docker image</a></li>
 </ul></li>
 <li class="chapter" data-level="6.4" data-path="imagegp-web-server-environment.html"><a href="imagegp-web-server-environment.html#apptainer-singularity"><i class="fa fa-check"></i><b>6.4</b> Apptainer / Singularity</a>
 <ul>
@@ -393,15 +394,34 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <h2><span class="header-section-number">6.3</span> Docker<a href="imagegp-web-server-environment.html#docker" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Docker provides a fully isolated and portable runtime environment and is recommended when users want a reproducible deployment without manually configuring R and system-level dependencies.</p>
 <p>Two approaches are available: building the Docker image locally or loading the pre-built ImageGP Docker image.</p>
-<div id="option-5.-build-the-docker-image-locally" class="section level3 hasAnchor" number="6.3.1">
-<h3><span class="header-section-number">6.3.1</span> Option 5. Build the Docker image locally<a href="imagegp-web-server-environment.html#option-5.-build-the-docker-image-locally" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="option-5.-pull-the-docker-image-from-docker-hub" class="section level3 hasAnchor" number="6.3.1">
+<h3><span class="header-section-number">6.3.1</span> Option 5. Pull the Docker image from Docker hub<a href="imagegp-web-server-environment.html#option-5.-pull-the-docker-image-from-docker-hub" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>For users who do not want to rebuild the environment locally, a pre-built Docker image is provided in Docker hub.</p>
+<div class="sourceCode" id="cb167"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb167-1"><a href="imagegp-web-server-environment.html#cb167-1" tabindex="-1"></a><span class="ex">docker</span> pull ct5869/imagegp:r4.4.2_renv</span></code></pre></div>
+<p>Check that the image has been imported successfully:</p>
+<div class="sourceCode" id="cb168"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb168-1"><a href="imagegp-web-server-environment.html#cb168-1" tabindex="-1"></a><span class="ex">docker</span> images</span></code></pre></div>
+<p>Then start an interactive container:</p>
+<div class="sourceCode" id="cb169"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb169-1"><a href="imagegp-web-server-environment.html#cb169-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> <span class="dt">\</span></span>
+<span id="cb169-2"><a href="imagegp-web-server-environment.html#cb169-2" tabindex="-1"></a>  ct5869/imagegp:r4.4.2_renv <span class="dt">\</span></span>
+<span id="cb169-3"><a href="imagegp-web-server-environment.html#cb169-3" tabindex="-1"></a>  bash</span></code></pre></div>
+<p>To test ImageGP directly without entering the container interactively:</p>
+<div class="sourceCode" id="cb170"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb170-1"><a href="imagegp-web-server-environment.html#cb170-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="dt">\</span></span>
+<span id="cb170-2"><a href="imagegp-web-server-environment.html#cb170-2" tabindex="-1"></a>  ct5869/imagegp:r4.4.2_renv <span class="dt">\</span></span>
+<span id="cb170-3"><a href="imagegp-web-server-environment.html#cb170-3" tabindex="-1"></a>  R <span class="at">-q</span> <span class="at">-e</span> <span class="st">&quot;library(ImageGP); print(packageVersion(&#39;ImageGP&#39;))&quot;</span></span></code></pre></div>
+<p>A successful command should print the installed ImageGP package version.</p>
+<blockquote>
+<p>Note: <code>--rm</code> automatically removes the temporary container after it exits. The Docker image itself is not removed.</p>
+</blockquote>
+</div>
+<div id="option-6.-build-the-docker-image-locally" class="section level3 hasAnchor" number="6.3.2">
+<h3><span class="header-section-number">6.3.2</span> Option 6. Build the Docker image locally<a href="imagegp-web-server-environment.html#option-6.-build-the-docker-image-locally" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The Docker image can be reconstructed using the provided <code>Dockerfile</code> and <code>renv.lock</code>.</p>
 <p>Ensure that the required files are available in the build context, then run:</p>
-<div class="sourceCode" id="cb167"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb167-1"><a href="imagegp-web-server-environment.html#cb167-1" tabindex="-1"></a><span class="ex">docker</span> buildx build <span class="dt">\</span></span>
-<span id="cb167-2"><a href="imagegp-web-server-environment.html#cb167-2" tabindex="-1"></a>  <span class="at">--platform</span> linux/amd64 <span class="dt">\</span></span>
-<span id="cb167-3"><a href="imagegp-web-server-environment.html#cb167-3" tabindex="-1"></a>  <span class="at">--progress</span><span class="op">=</span>plain <span class="dt">\</span></span>
-<span id="cb167-4"><a href="imagegp-web-server-environment.html#cb167-4" tabindex="-1"></a>  <span class="at">-t</span> imagegp:r4.4.2_renv <span class="dt">\</span></span>
-<span id="cb167-5"><a href="imagegp-web-server-environment.html#cb167-5" tabindex="-1"></a>  <span class="at">--load</span> .</span></code></pre></div>
+<div class="sourceCode" id="cb171"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb171-1"><a href="imagegp-web-server-environment.html#cb171-1" tabindex="-1"></a><span class="ex">docker</span> buildx build <span class="dt">\</span></span>
+<span id="cb171-2"><a href="imagegp-web-server-environment.html#cb171-2" tabindex="-1"></a>  <span class="at">--platform</span> linux/amd64 <span class="dt">\</span></span>
+<span id="cb171-3"><a href="imagegp-web-server-environment.html#cb171-3" tabindex="-1"></a>  <span class="at">--progress</span><span class="op">=</span>plain <span class="dt">\</span></span>
+<span id="cb171-4"><a href="imagegp-web-server-environment.html#cb171-4" tabindex="-1"></a>  <span class="at">-t</span> imagegp:r4.4.2_renv <span class="dt">\</span></span>
+<span id="cb171-5"><a href="imagegp-web-server-environment.html#cb171-5" tabindex="-1"></a>  <span class="at">--load</span> .</span></code></pre></div>
 <p>The command:</p>
 <ul>
 <li>builds the image for the <code>linux/amd64</code> platform;</li>
@@ -415,31 +435,31 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li><a href="environment/docker/renv.lock">renv.lock</a></li>
 </ul>
 <p>After building, verify that the image is available:</p>
-<div class="sourceCode" id="cb168"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb168-1"><a href="imagegp-web-server-environment.html#cb168-1" tabindex="-1"></a><span class="ex">docker</span> images</span></code></pre></div>
+<div class="sourceCode" id="cb172"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb172-1"><a href="imagegp-web-server-environment.html#cb172-1" tabindex="-1"></a><span class="ex">docker</span> images</span></code></pre></div>
 <p>Then start an interactive shell:</p>
-<div class="sourceCode" id="cb169"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb169-1"><a href="imagegp-web-server-environment.html#cb169-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> <span class="dt">\</span></span>
-<span id="cb169-2"><a href="imagegp-web-server-environment.html#cb169-2" tabindex="-1"></a>  imagegp:r4.4.2_renv <span class="dt">\</span></span>
-<span id="cb169-3"><a href="imagegp-web-server-environment.html#cb169-3" tabindex="-1"></a>  bash</span></code></pre></div>
+<div class="sourceCode" id="cb173"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb173-1"><a href="imagegp-web-server-environment.html#cb173-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> <span class="dt">\</span></span>
+<span id="cb173-2"><a href="imagegp-web-server-environment.html#cb173-2" tabindex="-1"></a>  imagegp:r4.4.2_renv <span class="dt">\</span></span>
+<span id="cb173-3"><a href="imagegp-web-server-environment.html#cb173-3" tabindex="-1"></a>  bash</span></code></pre></div>
 <p>Inside the container, the ImageGP R package can be tested using:</p>
-<div class="sourceCode" id="cb170"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb170-1"><a href="imagegp-web-server-environment.html#cb170-1" tabindex="-1"></a><span class="ex">R</span> <span class="at">-q</span> <span class="at">-e</span> <span class="st">&quot;library(ImageGP); print(packageVersion(&#39;ImageGP&#39;))&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb174"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb174-1"><a href="imagegp-web-server-environment.html#cb174-1" tabindex="-1"></a><span class="ex">R</span> <span class="at">-q</span> <span class="at">-e</span> <span class="st">&quot;library(ImageGP); print(packageVersion(&#39;ImageGP&#39;))&quot;</span></span></code></pre></div>
 </div>
-<div id="option-6.-use-the-pre-built-docker-image" class="section level3 hasAnchor" number="6.3.2">
-<h3><span class="header-section-number">6.3.2</span> Option 6. Use the pre-built Docker image<a href="imagegp-web-server-environment.html#option-6.-use-the-pre-built-docker-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="option-7.-use-the-pre-built-docker-image" class="section level3 hasAnchor" number="6.3.3">
+<h3><span class="header-section-number">6.3.3</span> Option 7. Use the pre-built Docker image<a href="imagegp-web-server-environment.html#option-7.-use-the-pre-built-docker-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>For users who do not want to rebuild the environment locally, a pre-built Docker image is provided as a <code>.tar</code> archive.</p>
 <p>Download it:</p>
-<div class="sourceCode" id="cb171"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb171-1"><a href="imagegp-web-server-environment.html#cb171-1" tabindex="-1"></a><span class="fu">wget</span> https://www.bic.ac.cn/BIC/imagegp-r4.4.2_renv.tar</span></code></pre></div>
+<div class="sourceCode" id="cb175"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb175-1"><a href="imagegp-web-server-environment.html#cb175-1" tabindex="-1"></a><span class="fu">wget</span> https://www.bic.ac.cn/BIC/imagegp-r4.4.2_renv.tar</span></code></pre></div>
 <p>Load the image into Docker:</p>
-<div class="sourceCode" id="cb172"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb172-1"><a href="imagegp-web-server-environment.html#cb172-1" tabindex="-1"></a><span class="ex">docker</span> load <span class="at">-i</span> imagegp-r4.4.2_renv.tar</span></code></pre></div>
+<div class="sourceCode" id="cb176"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb176-1"><a href="imagegp-web-server-environment.html#cb176-1" tabindex="-1"></a><span class="ex">docker</span> load <span class="at">-i</span> imagegp-r4.4.2_renv.tar</span></code></pre></div>
 <p>Check that the image has been imported successfully:</p>
-<div class="sourceCode" id="cb173"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb173-1"><a href="imagegp-web-server-environment.html#cb173-1" tabindex="-1"></a><span class="ex">docker</span> images</span></code></pre></div>
+<div class="sourceCode" id="cb177"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb177-1"><a href="imagegp-web-server-environment.html#cb177-1" tabindex="-1"></a><span class="ex">docker</span> images</span></code></pre></div>
 <p>Then start an interactive container:</p>
-<div class="sourceCode" id="cb174"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb174-1"><a href="imagegp-web-server-environment.html#cb174-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> <span class="dt">\</span></span>
-<span id="cb174-2"><a href="imagegp-web-server-environment.html#cb174-2" tabindex="-1"></a>  imagegp:r4.4.2_renv <span class="dt">\</span></span>
-<span id="cb174-3"><a href="imagegp-web-server-environment.html#cb174-3" tabindex="-1"></a>  bash</span></code></pre></div>
+<div class="sourceCode" id="cb178"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb178-1"><a href="imagegp-web-server-environment.html#cb178-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> <span class="dt">\</span></span>
+<span id="cb178-2"><a href="imagegp-web-server-environment.html#cb178-2" tabindex="-1"></a>  imagegp:r4.4.2_renv <span class="dt">\</span></span>
+<span id="cb178-3"><a href="imagegp-web-server-environment.html#cb178-3" tabindex="-1"></a>  bash</span></code></pre></div>
 <p>To test ImageGP directly without entering the container interactively:</p>
-<div class="sourceCode" id="cb175"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb175-1"><a href="imagegp-web-server-environment.html#cb175-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="dt">\</span></span>
-<span id="cb175-2"><a href="imagegp-web-server-environment.html#cb175-2" tabindex="-1"></a>  imagegp:r4.4.2_renv <span class="dt">\</span></span>
-<span id="cb175-3"><a href="imagegp-web-server-environment.html#cb175-3" tabindex="-1"></a>  R <span class="at">-q</span> <span class="at">-e</span> <span class="st">&quot;library(ImageGP); print(packageVersion(&#39;ImageGP&#39;))&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb179"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb179-1"><a href="imagegp-web-server-environment.html#cb179-1" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="dt">\</span></span>
+<span id="cb179-2"><a href="imagegp-web-server-environment.html#cb179-2" tabindex="-1"></a>  imagegp:r4.4.2_renv <span class="dt">\</span></span>
+<span id="cb179-3"><a href="imagegp-web-server-environment.html#cb179-3" tabindex="-1"></a>  R <span class="at">-q</span> <span class="at">-e</span> <span class="st">&quot;library(ImageGP); print(packageVersion(&#39;ImageGP&#39;))&quot;</span></span></code></pre></div>
 <p>A successful command should print the installed ImageGP package version.</p>
 <blockquote>
 <p>Note: <code>--rm</code> automatically removes the temporary container after it exits. The Docker image itself is not removed.</p>
@@ -453,17 +473,17 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="option-7.-use-the-pre-built-apptainer-image" class="section level3 hasAnchor" number="6.4.1">
 <h3><span class="header-section-number">6.4.1</span> Option 7. Use the pre-built Apptainer image<a href="imagegp-web-server-environment.html#option-7.-use-the-pre-built-apptainer-image" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Download the SIF image:</p>
-<div class="sourceCode" id="cb176"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb176-1"><a href="imagegp-web-server-environment.html#cb176-1" tabindex="-1"></a><span class="fu">wget</span> https://www.bic.ac.cn/BIC/imagegp-r4.4.2_renv.sif</span></code></pre></div>
+<div class="sourceCode" id="cb180"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb180-1"><a href="imagegp-web-server-environment.html#cb180-1" tabindex="-1"></a><span class="fu">wget</span> https://www.bic.ac.cn/BIC/imagegp-r4.4.2_renv.sif</span></code></pre></div>
 <p>Test the ImageGP installation directly:</p>
-<div class="sourceCode" id="cb177"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb177-1"><a href="imagegp-web-server-environment.html#cb177-1" tabindex="-1"></a><span class="ex">apptainer</span> exec imagegp-r4.4.2_renv.sif <span class="dt">\</span></span>
-<span id="cb177-2"><a href="imagegp-web-server-environment.html#cb177-2" tabindex="-1"></a>  R <span class="at">-q</span> <span class="at">-e</span> <span class="st">&quot;library(ImageGP); print(packageVersion(&#39;ImageGP&#39;))&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb181"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb181-1"><a href="imagegp-web-server-environment.html#cb181-1" tabindex="-1"></a><span class="ex">apptainer</span> exec imagegp-r4.4.2_renv.sif <span class="dt">\</span></span>
+<span id="cb181-2"><a href="imagegp-web-server-environment.html#cb181-2" tabindex="-1"></a>  R <span class="at">-q</span> <span class="at">-e</span> <span class="st">&quot;library(ImageGP); print(packageVersion(&#39;ImageGP&#39;))&quot;</span></span></code></pre></div>
 <p>To open an interactive shell inside the container:</p>
-<div class="sourceCode" id="cb178"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb178-1"><a href="imagegp-web-server-environment.html#cb178-1" tabindex="-1"></a><span class="ex">apptainer</span> shell imagegp-r4.4.2_renv.sif</span></code></pre></div>
+<div class="sourceCode" id="cb182"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb182-1"><a href="imagegp-web-server-environment.html#cb182-1" tabindex="-1"></a><span class="ex">apptainer</span> shell imagegp-r4.4.2_renv.sif</span></code></pre></div>
 <p>Then, for example:</p>
-<div class="sourceCode" id="cb179"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb179-1"><a href="imagegp-web-server-environment.html#cb179-1" tabindex="-1"></a><span class="ex">R</span></span></code></pre></div>
+<div class="sourceCode" id="cb183"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb183-1"><a href="imagegp-web-server-environment.html#cb183-1" tabindex="-1"></a><span class="ex">R</span></span></code></pre></div>
 <p>or:</p>
-<div class="sourceCode" id="cb180"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb180-1"><a href="imagegp-web-server-environment.html#cb180-1" tabindex="-1"></a><span class="fu">library</span>(ImageGP)</span>
-<span id="cb180-2"><a href="imagegp-web-server-environment.html#cb180-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;ImageGP&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb184"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb184-1"><a href="imagegp-web-server-environment.html#cb184-1" tabindex="-1"></a><span class="fu">library</span>(ImageGP)</span>
+<span id="cb184-2"><a href="imagegp-web-server-environment.html#cb184-2" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">&quot;ImageGP&quot;</span>)</span></code></pre></div>
 <p>Apptainer is particularly suitable for shared servers and HPC systems because <code>.sif</code> files are portable and can generally be executed by ordinary users without requiring a Docker daemon.</p>
 </div>
 </div>

@@ -861,8 +861,9 @@ conda-environment
 option-3.-create-the-environment-from-the-yaml-file
 option-4.-use-the-pre-built-conda-environment
 docker
-option-5.-build-the-docker-image-locally
-option-6.-use-the-pre-built-docker-image
+option-5.-pull-the-docker-image-from-docker-hub
+option-6.-build-the-docker-image-locally
+option-7.-use-the-pre-built-docker-image
 apptainer-singularity
 option-7.-use-the-pre-built-apptainer-image
 which-installation-method-should-i-use
